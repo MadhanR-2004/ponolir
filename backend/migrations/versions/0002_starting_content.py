@@ -18,7 +18,7 @@ def downgrade():
 
 SQL = r"""
 -- Starting data, taken from the mockup and design spec. The admin can change all of it.
--- No login is created here: run "python -m app.cli create-admin" in backend/.
+-- No login is created here: run "python create_admin.py" in backend/.
 insert into category(name, slug, sort_order) values
  ('Rings','rings',1),('Earrings','earrings',2),('Neckwear','neckwear',3),('Wristwear','wristwear',4),
  ('Footwear','footwear',5),('Others','others',6);

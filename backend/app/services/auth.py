@@ -29,7 +29,8 @@ class AuthService:
         to, purpose = data.contact, data.purpose
         await limit("otp-send-ip", ip, 20, 3600, strict=True)
         await limit("otp-send", to, 5, 600, strict=True)
-        sender, code = get_sender(), f"{secrets.randbelow(1_000_000):06d}"
+        channel = "email" if "@" in to else "phone"
+        sender, code = get_sender(channel), f"{secrets.randbelow(1_000_000):06d}"
         await self.otps.remove_expired()
         await self.otps.add(
             destination=to,
@@ -38,7 +39,7 @@ class AuthService:
             expires_at=utcnow() + timedelta(minutes=get_settings().otp_minutes),
         )
         await self.db.commit()
-        await sender.send_code("email" if "@" in to else "phone", to, code)
+        await sender.send_code(channel, to, code)
 
     async def check_code(self, destination: str, purpose: OtpPurpose, code: str) -> None:
         await limit("otp-check", destination, 15, 600, strict=True)

@@ -25,7 +25,7 @@ cp .env.example .env                    # then fill in the database password and
 uv sync
 uv run alembic upgrade head
 uv run python -m app.cli load-demo      # optional: 28 demo products
-uv run python -m app.cli create-admin
+uv run python create_admin.py
 uv run uvicorn app.main:app --reload
 
 # second terminal
@@ -43,7 +43,8 @@ Categories and sub-categories, products with photos, sizes, stock, prices and of
 
 ## Before the shop opens
 
-- Choose an SMS and an email service for sign-in codes and connect them in `backend/app/core/notify.py`. Until then no codes are sent in production, so new customers cannot join and nobody can reset a password. Admins can still sign in with their email and password.
+- Set up the email service: [docs/EMAIL.md](docs/EMAIL.md). Until then no codes are sent in production, so new customers cannot join and nobody can reset a password. Admins can still sign in with their email and password.
+- Choose an SMS service and connect it in `backend/app/core/notify.py`. Until then customers can only sign in with an email address, not a mobile number.
 - Write and publish the pages (Privacy, Terms, Shipping, Returns and the others). In a new shop they are empty drafts, so their links show "not found". The demo products fill in all of them except Privacy and Terms.
 - Payments and orders are not built yet. Customers send an enquiry instead.
 

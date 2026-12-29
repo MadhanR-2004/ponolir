@@ -29,6 +29,7 @@ The API reads these from the environment or from `backend/.env`:
 | `PONOLIR_S3_ENDPOINT_URL` | Only for services other than AWS |
 | `PONOLIR_S3_ACCESS_KEY_ID`, `PONOLIR_S3_SECRET_ACCESS_KEY` | A key that can only use this bucket |
 | `PONOLIR_MEDIA_BASE_URL` | The CDN address of the bucket |
+| `PONOLIR_EMAIL_...` | The email service, see [EMAIL.md](EMAIL.md). Without it nobody can get a sign-in code |
 
 In production the API refuses to start if Redis, S3 storage, https origins or a real secret key is missing.
 
@@ -50,7 +51,7 @@ Admins upload photos from the browser straight to the bucket. The bucket's CORS 
 cd backend
 uv sync --frozen --no-dev
 uv run --no-dev alembic upgrade head
-uv run --no-dev python -m app.cli create-admin      # the first time only
+uv run --no-dev python create_admin.py      # the first time only
 FORWARDED_ALLOW_IPS=127.0.0.1 uv run --no-dev uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2 --proxy-headers
 
 # website

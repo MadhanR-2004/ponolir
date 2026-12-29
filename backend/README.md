@@ -12,8 +12,9 @@ The API for the shop and the admin screens. To install it, see [docs/SETUP.md](.
 | `app/crud` | The database queries |
 | `app/models` | The tables, and the enums in `enums.py` |
 | `app/db` | The database connection and shared table parts |
-| `app/core` | Settings, errors, security, photo storage, request limits, sending codes |
-| `app/cli.py` | Commands: `create-admin`, `load-demo`, `cleanup`, `openapi` |
+| `app/core` | Settings, errors, security, photo storage, request limits, sending emails and codes |
+| `create_admin.py` | Makes an admin login: `uv run python create_admin.py` |
+| `app/cli.py` | Commands: `load-demo`, `test-email`, `cleanup`, `openapi` |
 | `migrations` | The database's history. `0001` makes the tables, `0002` adds the starting content |
 | `demo` | Demo products and photos, for development only |
 | `tests` | The tests |

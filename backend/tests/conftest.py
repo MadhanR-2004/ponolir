@@ -29,6 +29,9 @@ def database(tmp_path_factory):
         "PONOLIR_MEDIA_BASE_URL": "http://test/local-media",
         "PONOLIR_ALLOWED_ORIGINS": '["http://shop.test"]',
     }
+    from app.core.config import Settings
+
+    Settings.model_config["env_file"] = None  # a developer's own .env must never make the tests send real emails
     asyncio.run(recreate(URL))
     asyncio.run(recreate(RULES_URL))
     command(["alembic", "upgrade", "head"], URL)

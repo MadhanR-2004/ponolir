@@ -39,7 +39,7 @@ Then:
 uv sync                                 # installs the packages
 uv run alembic upgrade head             # makes the tables and the starting content
 uv run python -m app.cli load-demo      # optional: 28 demo products with photos
-uv run python -m app.cli create-admin   # asks for a name, an email and a password of 12 characters or more
+uv run python create_admin.py   # asks for a name, an email and a password of 12 characters or more
 uv run uvicorn app.main:app --reload    # keeps running; stop it with Ctrl+C
 ```
 
@@ -60,7 +60,7 @@ Open http://localhost:3000 for the shop, and http://localhost:3000/admin to sign
 
 ## 5. Try signing in as a customer
 
-Sign-in codes are not sent on your own computer. They appear in the backend's terminal, in a line that starts with `DEVELOPMENT ONLY`.
+Until you set up email, sign-in codes are not sent. They appear in the backend's terminal, in a line that starts with `DEVELOPMENT ONLY`. To send real emails, follow [EMAIL.md](EMAIL.md). Codes for mobile numbers always appear in the terminal.
 
 ## If something goes wrong
 
