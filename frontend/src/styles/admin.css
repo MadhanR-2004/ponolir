@@ -1,0 +1,299 @@
+/* The admin screens: the same colours and type as the website, set tighter for daily work. */
+.admin {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100dvh;
+  font-weight: 400;
+}
+.admin-nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: 28px 24px;
+  background: var(--plum);
+  color: var(--pearl);
+}
+.admin-nav .logo {
+  font-size: 21px;
+}
+.admin-nav ul {
+  margin-top: 28px;
+}
+.admin-nav li a,
+.admin-nav li button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  margin-inline: -12px;
+  text-align: left;
+}
+.admin-nav li a:hover,
+.admin-nav [aria-current] {
+  background: rgba(251, 248, 245, 0.12);
+}
+.admin-main {
+  width: 100%;
+  max-width: 1120px;
+  padding: 36px clamp(16px, 3.5vw, 48px) 96px;
+}
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.admin-head h1 {
+  font-size: 38px;
+  line-height: 1.1;
+}
+.admin .btn,
+.modal.admin-modal .btn {
+  padding: 12px 22px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.admin .btn.small {
+  padding: 6px 12px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.admin .btn.danger {
+  border-color: var(--error);
+  background: transparent;
+  color: var(--error);
+}
+.tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.tools-row .field {
+  min-width: 180px;
+}
+.table-box {
+  overflow-x: auto;
+  border: 1px solid #e6dcd6;
+  background: var(--white);
+}
+.table-box table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table-box th {
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--plum-soft);
+  white-space: nowrap;
+}
+.table-box td {
+  padding: 10px 14px;
+  border-top: 1px solid #eee6e1;
+  vertical-align: middle;
+}
+.table-box .end {
+  text-align: right;
+  white-space: nowrap;
+}
+.table-box .number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.table-box a.name,
+.table-box button.name {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--rosegold);
+  text-align: left;
+}
+.mini {
+  width: 44px;
+  height: 55px;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  background: var(--lavender);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.tag.good {
+  background: var(--sage);
+}
+.tag.wait {
+  background: var(--sandal);
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+.panel {
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid #e6dcd6;
+  background: var(--white);
+}
+.panel + .panel {
+  margin-top: 20px;
+}
+.panel > h2 {
+  margin-bottom: 18px;
+  font-size: 24px;
+}
+.modal.admin-modal {
+  width: min(680px, calc(100vw - 24px));
+  font-weight: 400;
+}
+.save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rosegold);
+  background: var(--pearl);
+}
+.group-box {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e6dcd6;
+  background: var(--pearl);
+}
+.group-box > .title {
+  font-weight: 500;
+}
+.item {
+  display: grid;
+  gap: 14px;
+}
+.item + .item {
+  padding-top: 16px;
+  border-top: 1px solid #e6dcd6;
+}
+.item .cells {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+.item .with-photo {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+}
+.item .with-photo .photo {
+  height: 120px;
+}
+.move {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.photo-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.photo-field > .photo {
+  flex: none;
+  width: 120px;
+  height: 150px;
+}
+.photo-field > div:last-child {
+  flex: 1;
+  min-width: 200px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.file {
+  position: relative;
+  display: inline-block;
+}
+.file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.file:focus-within {
+  outline: 2px solid var(--plum);
+  outline-offset: 3px;
+}
+.ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.cards {
+  display: grid;
+  gap: 16px;
+}
+.enquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 24px;
+}
+.enquiry .message {
+  margin-top: 8px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.enquiry a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quiet {
+  color: var(--plum-soft);
+}
+.preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  background: var(--sandal);
+  font-weight: 400;
+}
+@media (max-width: 860px) {
+  .admin {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .admin-nav {
+    z-index: 10;
+    height: auto;
+    padding: 12px 16px;
+  }
+  .admin-nav ul {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+  .admin-nav li a,
+  .admin-nav li button {
+    margin: 0;
+    white-space: nowrap;
+  }
+  .enquiry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
