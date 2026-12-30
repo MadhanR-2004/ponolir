@@ -27,6 +27,8 @@ test('wrong form fields each get a message', () => {
   });
   const product = { name: 'x', categoryId: crypto.randomUUID(), sizes: [{ size: '12' }] };
   assert.deepEqual(Object.keys(check(zProductIn, product).errors ?? {}), ['sizes[0].quantity']);
+  const weight = (weightGrams: unknown) => check(zProductIn, { ...product, sizes: [], weightGrams }).errors?.weightGrams;
+  assert.deepEqual([weight(10.5), weight(null), weight(85)], ['Enter a whole number', 'This is required', undefined]);
 });
 
 test('errors from the API land on their fields', () => {

@@ -92,6 +92,7 @@ The most important table. One row holds everything about one piece except its ph
 |---|---|---|---|---|
 | `sizes` | list | Yes, can be empty | See below | Size buttons. A size with 0 is crossed out |
 | `quantity` | number | Yes | 5 | Total in stock. Added up automatically when there are sizes |
+| `weight_grams` | number | Yes | 100 | Admin only. The packed parcel with its box, for the delivery charge. 1 to 30000 |
 
 Each size in the list has:
 
@@ -330,16 +331,19 @@ Always exactly one row.
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `store_name` | text | Yes | Ponolir |
-| `company_name` | text | Yes | Ponolir Jewellers Pvt. Ltd. |
+| `company_name` | text | Yes | Ponolir |
 | `tagline` | text | No | Footer text |
 | `phone` | text | No | |
 | `email` | text | No | |
-| `price_note` | text | No | "Inclusive of GST · Free shipping" |
+| `price_note` | text | No | "Delivery charge added at checkout" |
 | `trust_line` | list of text | Yes | Can be an empty list. "Certified stones" |
+| `material_text` | text | No | "Material" on product pages |
 | `shipping_text` | text | No | "Shipping" on product pages |
 | `newsletter_text` | text | No | "One quiet note each month." |
 | `footer_menu` | JSON | Yes | Can be an empty list. Footer columns and their links |
-| `shipping_fee_paise` | whole number | Yes | 0 = free |
+| `shipping_fee_paise` | whole number | Yes | For all states, or for all but `home_state`. 0 = free |
+| `home_state` | indian_state | No | The state with its own shipping price. Empty = one price for India |
+| `home_shipping_fee_paise` | whole number | No | Shipping inside `home_state`. Filled together with it |
 | `free_shipping_above_paise` | whole number | No | Orders of this amount or more ship free |
 | `gst_rate` | decimal | Yes | Percent, already inside the prices. 0 = not shown |
 | `hsn_code` | text | No | 4 to 8 digits |

@@ -14,7 +14,7 @@ import { Confirm, Head, Waiting } from './ui';
 import { act, useLoad } from './useLoad';
 
 const START: Values = {
-  sized: 'no', pricing: 'same', status: 'draft', sizes: [], occasions: [], images: [], quantity: 0, isNewArrival: false,
+  sized: 'no', pricing: 'same', status: 'draft', sizes: [], occasions: [], images: [], quantity: 0, weightGrams: 100, isNewArrival: false,
 }; // prettier-ignore
 const SIZES = { type: 'list', name: 'sizes', label: 'Sizes', add: 'Add a size', max: 50, table: true, must: true } as const;
 const SIZE: FieldSpec = { type: 'text', name: 'size', label: 'Size' };
@@ -71,6 +71,7 @@ function panels(categories: CategoryOut[]): Panel[] {
         },
         { type: 'time', name: 'saleEndsAt', label: 'Offer ends', hint: 'Leave empty for no end', when: hasOffer },
         { type: 'number', name: 'quantity', label: 'In stock', when: (v) => !hasSizes(v) },
+        { type: 'number', name: 'weightGrams', label: 'Parcel weight in grams', hint: 'The packed piece with its box. Used for delivery, not shown in the shop.' },
       ],
     },
     {

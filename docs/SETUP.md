@@ -38,7 +38,7 @@ Then:
 ```bash
 uv sync                                 # installs the packages
 uv run alembic upgrade head             # makes the tables and the starting content
-uv run python -m app.cli load-demo      # optional: 28 demo products with photos
+uv run python -m app.cli load-demo      # the products, photos and settings kept in backend/demo
 uv run python create_admin.py   # asks for a name, an email and a password of 12 characters or more
 uv run uvicorn app.main:app --reload    # keeps running; stop it with Ctrl+C
 ```
@@ -74,7 +74,7 @@ Give a product a price and stock, then buy it. Until you set up Razorpay, a pret
 | `role "ponolir" does not exist`, or `gen_random_uuid() does not exist` | You may have more than one PostgreSQL. `pg_lsclusters` lists them with their ports. Use one of version 13 or newer: add `-p` and its port to both commands in step 2, and put that port in `PONOLIR_DATABASE_URL` |
 | `relation "..." does not exist` | Run `uv run alembic upgrade head` |
 | `PONOLIR_SECRET_KEY must be at least 32 characters` | Make a longer key as shown in step 3 |
-| `This shop already has products, so nothing was added` | The demo products are only added to an empty shop |
+| `This shop already has products, so nothing was added` | `load-demo` fills only an empty shop, so that it can never overwrite products. To delete everything except the admins and load the newest demo: `uv run python -m app.cli replace-demo` |
 | The website opens but shows an error or no products | Check that the backend is running on port 8000 |
 | Photos do not load | `PONOLIR_MEDIA_BASE_URL` must be the same in `backend/.env` and `frontend/.env.local` |
 

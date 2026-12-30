@@ -1,0 +1,67 @@
+# The whole shop on one computer: docker compose up --build
+# The settings come from backend/.env. See docs/DOCKER.md.
+name: ponolir
+
+x-api: &api
+  build: ./backend
+  image: ponolir-api
+  env_file: ./backend/.env
+  environment:
+    # These two replace the ones in backend/.env, because here the database and Redis are containers too.
+    PONOLIR_DATABASE_URL: postgresql+asyncpg://ponolir:ponolir@db:5432/ponolir
+    PONOLIR_REDIS_URL: redis://redis:6379/0
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ponolir
+      POSTGRES_PASSWORD: ponolir # only the containers can reach this database
+      POSTGRES_DB: ponolir
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: pg_isready -U ponolir -d ponolir -h 127.0.0.1
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    command: redis-server --save ""
+    restart: unless-stopped
+
+  tables: # makes or updates the tables, then stops
+    <<: *api
+    command: alembic upgrade head
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *api
+    volumes: [photos:/srv/media]
+    ports: # 3000 belongs to the website, which shares this container's network
+      - 127.0.0.1:8000:8000
+      - 127.0.0.1:3000:3000
+    depends_on:
+      tables: { condition: service_completed_successfully }
+      redis: { condition: service_started }
+    healthcheck:
+      test: python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/readyz', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      start_interval: 1s
+    restart: unless-stopped
+
+  website:
+    build: ./frontend
+    image: ponolir-website
+    network_mode: service:api # so that localhost:8000 is the API for the website and for the browser alike
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  database:
+  photos:

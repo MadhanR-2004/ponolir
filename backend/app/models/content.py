@@ -5,7 +5,7 @@ from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, Id, Paise, Timestamps, enum
-from app.models.enums import PublishStatus, SectionType
+from app.models.enums import IndianState, PublishStatus, SectionType
 
 
 class HomepageSection(Timestamps, Base):
@@ -38,10 +38,13 @@ class SiteSetting(Timestamps, Base):
     email: Mapped[str | None]
     price_note: Mapped[str | None]
     trust_line: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list)
+    material_text: Mapped[str | None]
     shipping_text: Mapped[str | None]
     newsletter_text: Mapped[str | None]
     footer_menu: Mapped[list[dict]] = mapped_column(JSONB, default=list)
     shipping_fee_paise: Mapped[Paise] = mapped_column(default=0)
+    home_state: Mapped[IndianState | None] = mapped_column(enum(IndianState, "indian_state"))
+    home_shipping_fee_paise: Mapped[Paise | None]
     free_shipping_above_paise: Mapped[Paise | None]
     gst_rate: Mapped[float] = mapped_column(Numeric(4, 2, asdecimal=False), default=0)
     hsn_code: Mapped[str | None]

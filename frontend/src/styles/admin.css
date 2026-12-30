@@ -18,24 +18,46 @@
 .admin-nav .logo {
   font-size: 21px;
 }
-.admin-nav ul {
+.admin-links ul {
   margin-top: 26px;
 }
-.admin-nav .label {
+.admin-links .label {
   margin-bottom: 4px;
   color: var(--rosegold);
 }
-.admin-nav li a,
-.admin-nav li button {
+.admin-links li a,
+.admin-links li button {
   display: block;
   width: 100%;
   padding: 10px 12px;
   margin-inline: -12px;
   text-align: left;
 }
-.admin-nav li a:hover,
-.admin-nav [aria-current] {
+.admin-links li a:hover,
+.admin-links [aria-current] {
   background: rgba(251, 248, 245, 0.12);
+}
+.admin-bar {
+  display: none;
+}
+.admin-drawer {
+  width: min(320px, 88vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  background: var(--plum);
+  color: var(--pearl);
+}
+.admin-drawer::backdrop {
+  background: rgba(58, 49, 55, 0.5);
+}
+.admin-drawer .close {
+  color: inherit;
+}
+.admin-drawer .close + ul {
+  margin-top: 0;
 }
 .admin-main {
   width: 100%;
@@ -599,31 +621,31 @@
     align-content: start;
   }
   .admin-nav {
-    z-index: 10;
-    height: auto;
-    padding: 12px 16px;
-  }
-  .admin-nav {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    overflow-x: auto;
-  }
-  .admin-nav .logo {
-    margin-right: 12px;
-  }
-  .admin-nav .label {
     display: none;
   }
-  .admin-nav ul {
-    display: flex;
-    gap: 4px;
-    margin-top: 0;
+  .admin-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 6px 16px;
+    background: var(--plum);
+    color: var(--pearl);
   }
-  .admin-nav li a,
-  .admin-nav li button {
-    margin: 0;
-    white-space: nowrap;
+  .admin-bar .logo {
+    font-size: 21px;
+  }
+  .admin-bar .bars {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -10px;
+    border: 0;
+    background: none;
+    color: inherit;
   }
   .enquiry {
     grid-template-columns: minmax(0, 1fr);
@@ -680,6 +702,7 @@
 }
 @media print {
   .admin-nav,
+  .admin-bar,
   .no-print {
     display: none !important;
   }

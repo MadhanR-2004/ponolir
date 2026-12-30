@@ -10,7 +10,7 @@ The Ponolir jewellery website: the shop, and the admin screens that run it.
 
 ## Documents
 
-- [Set it up on your computer](docs/SETUP.md)
+- [Set it up on your computer](docs/SETUP.md), or [run everything with Docker](docs/DOCKER.md)
 - [Put it on a real server](docs/DEPLOYMENT.md)
 - [Set up email](docs/EMAIL.md) and [online payment](docs/PAYMENTS.md)
 - [Every table and field in the database](backend/docs/DATABASE.md), and [the tables for orders and payments](backend/docs/ORDERS.md)
@@ -25,7 +25,7 @@ cd backend
 cp .env.example .env                    # then fill in the database password and the secret key
 uv sync
 uv run alembic upgrade head
-uv run python -m app.cli load-demo      # optional: 28 demo products
+uv run python -m app.cli load-demo      # the shop's products, photos and settings
 uv run python create_admin.py
 uv run uvicorn app.main:app --reload
 
@@ -46,9 +46,21 @@ Categories and sub-categories, products with photos, sizes, stock, prices and of
 
 - Set up the email service: [docs/EMAIL.md](docs/EMAIL.md). Until then no codes are sent in production, so new customers cannot join and nobody can reset a password. Admins can still sign in with their email and password.
 - Choose an SMS service and connect it in `backend/app/core/notify.py`. Until then customers can only sign in with an email address, not a mobile number.
-- Write and publish the pages (Privacy, Terms, Shipping, Cancellation and refunds, and the others). In a new shop they are empty drafts, so their links show "not found". The demo products fill in all of them except Privacy and Terms.
+- Write and publish the pages (Privacy, Terms, Shipping, Cancellation and refunds, and the others). Drafts show "not found" to visitors.
 - Give every piece a price and stock. A piece without them cannot be bought, and offers "Book a call" instead.
 - Set up Razorpay: [docs/PAYMENTS.md](docs/PAYMENTS.md). Until then nobody can pay on a real server.
+
+## Products and photos are not in the code
+
+They live in the database and in `backend/media`, which git leaves out. The folder `backend/demo` holds a copy for a new computer or server:
+
+```bash
+cd backend
+uv run python -m app.cli save-demo      # puts the shop as it is now into backend/demo; then commit it
+uv run python -m app.cli load-demo      # fills a new, empty shop from it
+```
+
+`load-demo` refuses when the shop already has products. To delete everything except the admin logins and start again from the newest copy, use `replace-demo`. It asks first, and never works on a real server. The copy has no customers, orders, messages or passwords, so it is not a backup: see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for that.
 
 ## Making a change
 

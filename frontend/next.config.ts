@@ -6,6 +6,7 @@ const local = ['localhost', '127.0.0.1'].includes(media.hostname);
 
 const config: NextConfig = {
   poweredByHeader: false,
+  output: process.env.PONOLIR_STANDALONE ? 'standalone' : undefined, // only for the Dockerfile
   // The browser talks to the API on the website's own address, so the sign-in cookie simply works.
   rewrites: async () => [{ source: '/api/v1/:path*', destination: `${api}/api/v1/:path*` }],
   images: {

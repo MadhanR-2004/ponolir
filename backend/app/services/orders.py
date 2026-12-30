@@ -124,7 +124,7 @@ class OrderService:
         for o in old:  # someone who starts again does not have to compete with their own unpaid order
             await self.cancel(o, "A new order was started", me.id)
 
-        shown = await self.cart.priced(wanted, products, {})
+        shown = await self.cart.priced(wanted, products, {}, address)
         if wrong := next((x for x in shown.items if x.problem), None):
             raise ApiError(409, f"{wrong.name}: {wrong.problem}", code="BAG_CHANGED")
         if shown.total_paise != data.total_paise:

@@ -6,7 +6,7 @@ import '@/styles/shop.css';
 
 export const metadata: Metadata = {
   title: { default: 'Ponolir', template: '%s | Ponolir' },
-  description: 'Fine jewellery, made one piece at a time. Bengaluru & Jaipur.',
+  description: 'Anti-tarnish jewellery in 316 stainless steel. Chennai.',
 };
 export const viewport: Viewport = { themeColor: '#fbf8f5' };
 

@@ -8,7 +8,7 @@
 - Online payment only. No cash on delivery.
 - No returns for now. An admin can still cancel an order before it is sent, and send back part or all of the money.
 - "Book a call" and the contact form stay.
-- Shipping is free until an admin changes it in Settings. Addresses are in India only.
+- Shipping has a price inside the shop's own state and a price for other states, both in Settings. The state of the address decides. Addresses are in India only.
 
 ## How it works
 
@@ -67,6 +67,8 @@ Saved addresses of a customer. Changing one never changes an old order.
 | `state` | indian_state | Yes | Decides which GST applies |
 | `pincode` | text | Yes | 6 digits |
 | `is_default` | yes/no | Yes | At most one for each customer |
+
+The form fills in the city and state from the pincode, or from the customer's position when they press "Use my location". Both can still be changed. The list of pincodes is a file, [app/data/pincodes.csv](../app/data/README.md), on our own server: a customer's position is used once, is not saved, and never goes to another company. From a position the closest pincode is often not the right one, so the customer picks it.
 
 ### 2. cart_item
 

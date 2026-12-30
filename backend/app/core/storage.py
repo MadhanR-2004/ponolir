@@ -45,6 +45,7 @@ class Storage(Protocol):
     def upload_url(self, key: str, mime: str, size: int) -> str: ...
     def head(self, key: str) -> tuple[str, int, bytes]: ...
     def save(self, key: str, mime: str, data: bytes) -> None: ...
+    def read(self, key: str) -> bytes: ...
     def delete(self, key: str) -> None: ...
     def older_than(self, moment: datetime) -> list[str]: ...
 
@@ -89,6 +90,12 @@ class S3Storage:
     def save(self, key: str, mime: str, data: bytes) -> None:
         self.client.put_object(Bucket=self.bucket, Key=key, Body=data, ContentType=mime)
 
+    def read(self, key: str) -> bytes:
+        try:
+            return self.client.get_object(Bucket=self.bucket, Key=key)["Body"].read()
+        except (ClientError, BotoCoreError) as e:
+            raise StorageError(key) from e
+
     def delete(self, key: str) -> None:
         try:
             self.client.delete_object(Bucket=self.bucket, Key=key)
@@ -126,6 +133,12 @@ class LocalStorage:
         path = self.root / key
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
+
+    def read(self, key: str) -> bytes:
+        try:
+            return (self.root / key).read_bytes()
+        except FileNotFoundError as e:
+            raise FileMissing(key) from e
 
     def delete(self, key: str) -> None:
         (self.root / key).unlink(missing_ok=True)
@@ -166,6 +179,10 @@ async def upload_url(key: str, mime: str, size: int) -> str:
 
 async def save(key: str, mime: str, data: bytes) -> None:
     await run_in_threadpool(get_storage().save, key, mime, data)
+
+
+async def read(key: str) -> bytes:
+    return await run_in_threadpool(get_storage().read, key)
 
 
 async def delete(key: str) -> None:

@@ -19,7 +19,7 @@ insert into users(email) values ('a@example.com'); insert into users(phone) valu
 insert into results select pg_temp.rejects(label, format('update product set %s where slug = ''test-ring''', change)) from (values
  ('price of zero','price_paise=0'), ('offer price above the price','sale_price_paise=2450000'),
  ('offer without a price','price_paise=null, sizes=''[]'', sale_price_paise=5'), ('size price without a product price','price_paise=null'),
- ('stock below zero','sizes=''[]'', quantity=-1'),
+ ('stock below zero','sizes=''[]'', quantity=-1'), ('parcel weight of zero','weight_grams=0'), ('parcel over 30 kg','weight_grams=30001'),
  ('same size twice','sizes=''[{"size":"S","quantity":1},{"size":"s","quantity":1}]'''), ('size without a quantity','sizes=''[{"size":"12"}]'''),
  ('size with an unknown field','sizes=''[{"size":"12","quantity":1,"x":1}]'''), ('size quantity as text','sizes=''[{"size":"12","quantity":"1"}]'''),
  ('empty size name','sizes=''[{"size":"","quantity":1}]'''), ('size offer above its price','sizes=''[{"size":"12","quantity":1,"price_paise":5,"sale_price_paise":6}]'''),
@@ -94,7 +94,9 @@ insert into results select pg_temp.rejects(label, stmt) from (values
  ('deleting a product that was ordered', $$delete from product where slug='test-ring'$$),
  ('deleting a customer who ordered', $$delete from users where email='a@example.com'$$),
  ('photo shape that is far too tall', $$insert into product_image(product_id,image_key,image_alt,role,aspect_ratio) select id,'media/2026/01/'||repeat('a',32)||'.jpg','x','gallery',0.1 from product where slug='test-ring'$$),
- ('GST number in the wrong form', $$update site_setting set gstin='123'$$)) x(label, stmt);
+ ('GST number in the wrong form', $$update site_setting set gstin='123'$$),
+ ('own state without its shipping price', $$update site_setting set home_state='Karnataka'$$),
+ ('shipping price of no state', $$update site_setting set home_shipping_fee_paise=4000$$)) x(label, stmt);
 update payment set status='captured', paid_at=now(), gateway_payment_id='pay_1';
 update orders set status='confirmed', invoice_number='26-27/00001', expires_at=null;
 insert into refund(payment_id,amount_paise,reason) select id,600,'x' from payment;

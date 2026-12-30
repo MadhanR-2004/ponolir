@@ -22,6 +22,7 @@ export function useLeaving(changed: boolean): { question: ReactNode; leave: (to:
       if (!link || link.target || link.origin !== location.origin || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       e.stopPropagation();
+      link.closest<HTMLDialogElement>('.admin-drawer')?.close(); // the menu on a phone would cover the page
       setGoing({ to: link.pathname + link.search });
     };
     addEventListener('beforeunload', warn);

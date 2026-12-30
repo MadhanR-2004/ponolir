@@ -51,7 +51,7 @@ async def test_the_database_enforces_its_own_rules():
         await work.rollback()
         await c.close()
     assert [x for x in lines if not x.startswith("PASS")] == []
-    assert len(lines) == 70
+    assert len(lines) == 74
 
 
 def test_autogenerate_has_nothing_to_suggest():

@@ -99,15 +99,22 @@ function Line({ line: x, busy, run }: { line: CartLine; busy: boolean; run: (cal
   );
 }
 
-export function Totals({ of }: { of: Pick<CartOut, 'subtotalPaise' | 'shippingPaise' | 'totalPaise'> }) {
+type Sum = Pick<CartOut, 'subtotalPaise' | 'shippingPaise' | 'totalPaise'> & { shippingFromPaise?: number };
+
+export function Totals({ of }: { of: Sum }) {
+  const saves = of.shippingPaise - (of.shippingFromPaise ?? of.shippingPaise); // not 0 until the address is known
+  const range = (most: number) => (saves ? `${most > saves ? rupees(most - saves) : 'Free'} to ${rupees(most)}` : rupees(most));
   return (
-    <dl className="totals">
-      <dt>Pieces</dt>
-      <dd>{rupees(of.subtotalPaise)}</dd>
-      <dt>Shipping</dt>
-      <dd>{of.shippingPaise ? rupees(of.shippingPaise) : 'Free'}</dd>
-      <dt className="last">Total</dt>
-      <dd className="last">{rupees(of.totalPaise)}</dd>
-    </dl>
+    <>
+      <dl className="totals">
+        <dt>Pieces</dt>
+        <dd>{rupees(of.subtotalPaise)}</dd>
+        <dt>Shipping</dt>
+        <dd>{of.shippingPaise ? range(of.shippingPaise) : 'Free'}</dd>
+        <dt className="last">Total</dt>
+        <dd className="last">{range(of.totalPaise)}</dd>
+      </dl>
+      {saves > 0 && <p className="fine">Shipping depends on your state. You see the exact amount when you choose the address.</p>}
+    </>
   );
 }

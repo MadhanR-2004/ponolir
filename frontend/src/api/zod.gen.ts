@@ -269,7 +269,9 @@ export const zCartOut = z.object({
     items: z.array(zCartLine),
     subtotalPaise: z.int(),
     shippingPaise: z.int(),
+    shippingFromPaise: z.int(),
     totalPaise: z.int(),
+    addressId: z.uuid().nullable(),
     ready: z.boolean()
 });
 
@@ -470,6 +472,15 @@ export const zAddressPatch = z.object({
     state: zIndianState.optional(),
     pincode: z.string().regex(/^[1-9][0-9]{5}$/).optional(),
     isDefault: z.boolean().optional()
+});
+
+/**
+ * NearbyOut
+ */
+export const zNearbyOut = z.object({
+    city: z.string(),
+    state: zIndianState,
+    pincodes: z.array(z.string())
 });
 
 /**
@@ -729,6 +740,23 @@ export const zPaymentRow = z.object({
     method: z.string().nullable(),
     error: z.string().nullable(),
     paidAt: z.iso.datetime().nullable()
+});
+
+/**
+ * PincodeOut
+ */
+export const zPincodeOut = z.object({
+    pincode: z.string(),
+    city: z.string(),
+    state: zIndianState
+});
+
+/**
+ * PositionIn
+ */
+export const zPositionIn = z.object({
+    latitude: z.number().gte(-90).lte(90),
+    longitude: z.number().gte(-180).lte(180)
 });
 
 /**
@@ -1075,10 +1103,13 @@ export const zSettingsOut = z.object({
     email: z.string().nullable(),
     priceNote: z.string().nullable(),
     trustLine: z.array(z.string()),
+    materialText: z.string().nullable(),
     shippingText: z.string().nullable(),
     newsletterText: z.string().nullable(),
     footerMenu: z.array(zFooterColumn),
     shippingFeePaise: z.int(),
+    homeState: zIndianState.nullable(),
+    homeShippingFeePaise: z.int().nullable(),
     freeShippingAbovePaise: z.int().nullable(),
     gstRate: z.number(),
     hsnCode: z.string().nullable(),
@@ -1096,10 +1127,13 @@ export const zSettingsPatch = z.object({
     email: z.email().max(254).nullish(),
     priceNote: z.string().max(300).regex(/^[^\x00]*$/).nullish(),
     trustLine: z.array(z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/)).max(6).optional(),
+    materialText: z.string().max(20000).regex(/^[^\x00]*$/).nullish(),
     shippingText: z.string().max(20000).regex(/^[^\x00]*$/).nullish(),
     newsletterText: z.string().max(300).regex(/^[^\x00]*$/).nullish(),
     footerMenu: z.array(zFooterColumn).max(6).optional(),
     shippingFeePaise: z.int().gte(0).lte(1000000000000).optional(),
+    homeState: zIndianState.nullish(),
+    homeShippingFeePaise: z.int().gte(0).lte(1000000000000).nullish(),
     freeShippingAbovePaise: z.int().gte(1).lte(1000000000000).nullish(),
     gstRate: z.number().gte(0).lte(99).optional(),
     hsnCode: z.string().regex(/^[0-9]{4,8}$/).nullish(),
@@ -1138,6 +1172,7 @@ export const zProductAdminOut = z.object({
     status: zPublishStatus,
     sizes: z.array(zSizeIn),
     quantity: z.int(),
+    weightGrams: z.int(),
     pricePaise: z.int().nullable(),
     salePricePaise: z.int().nullable(),
     saleEndsAt: z.iso.datetime().nullable(),
@@ -1160,6 +1195,7 @@ export const zProductIn = z.object({
     status: zPublishStatus.optional().default('draft'),
     sizes: z.array(zSizeIn).max(50).optional().default([]),
     quantity: z.int().gte(0).lte(1000000).optional().default(0),
+    weightGrams: z.int().gte(1).lte(30000).optional().default(100),
     pricePaise: z.int().gte(1).lte(1000000000000).nullish(),
     salePricePaise: z.int().gte(1).lte(1000000000000).nullish(),
     saleEndsAt: z.iso.datetime().nullish(),
@@ -1180,6 +1216,7 @@ export const zProductPatch = z.object({
     status: zPublishStatus.optional(),
     sizes: z.array(zSizeIn).max(50).optional(),
     quantity: z.int().gte(0).lte(1000000).optional(),
+    weightGrams: z.int().gte(1).lte(30000).optional(),
     pricePaise: z.int().gte(1).lte(1000000000000).nullish(),
     salePricePaise: z.int().gte(1).lte(1000000000000).nullish(),
     saleEndsAt: z.iso.datetime().nullish(),
@@ -1464,7 +1501,9 @@ export const zCartOutWritable = z.object({
     items: z.array(zCartLineWritable),
     subtotalPaise: z.int(),
     shippingPaise: z.int(),
+    shippingFromPaise: z.int(),
     totalPaise: z.int(),
+    addressId: z.uuid().nullable(),
     ready: z.boolean()
 });
 
@@ -1754,6 +1793,7 @@ export const zProductAdminOutWritable = z.object({
     status: zPublishStatus,
     sizes: z.array(zSizeIn),
     quantity: z.int(),
+    weightGrams: z.int(),
     pricePaise: z.int().nullable(),
     salePricePaise: z.int().nullable(),
     saleEndsAt: z.iso.datetime().nullable(),

@@ -14,7 +14,7 @@ URL = os.environ.get("PONOLIR_TEST_DATABASE_URL", "postgresql+asyncpg://ponolir:
 if not URL.rsplit("/", 1)[1].endswith("_test"):
     raise SystemExit("The test database name must end in _test")
 
-RULES_URL = URL.removesuffix("_test") + "_rules_test"  # a second one without demo products
+RULES_URL = URL.removesuffix("_test") + "_rules_test"  # a second one without products
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -35,7 +35,7 @@ def database(tmp_path_factory):
     asyncio.run(recreate(URL))
     asyncio.run(recreate(RULES_URL))
     command(["alembic", "upgrade", "head"], URL)
-    command(["app.cli", "load-demo"], URL)
+    command(["tests.design.load"], URL)
     command(["alembic", "upgrade", "head"], RULES_URL)
 
 

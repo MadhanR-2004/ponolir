@@ -7,7 +7,7 @@
 | PostgreSQL 13 or newer | With daily backups |
 | Redis | Shares the request limits between API processes |
 | S3-compatible storage and a CDN | For photos: AWS S3, Cloudflare R2 or similar |
-| A front server | Nginx, a load balancer or a CDN. It handles https and passes visitors to the website |
+| A front server | Nginx, a load balancer or a CDN. It handles https and passes visitors to the website. Without https, browsers do not allow "Use my location" |
 | The API | Python, port 8000. **Not reachable from the internet** |
 | The website | Node.js, port 3000. Only the front server talks to it |
 
@@ -52,6 +52,7 @@ Admins upload photos from the browser straight to the bucket. The bucket's CORS 
 cd backend
 uv sync --frozen --no-dev
 uv run --no-dev alembic upgrade head
+uv run --no-dev python -m app.cli load-demo # the first time only: the products and photos kept in backend/demo. Check the prices first
 uv run --no-dev python create_admin.py      # the first time only
 FORWARDED_ALLOW_IPS=127.0.0.1 uv run --no-dev uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2 --proxy-headers
 

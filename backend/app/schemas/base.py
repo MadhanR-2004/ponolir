@@ -85,6 +85,7 @@ AspectRatio = Annotated[float, Field(ge=0.4, le=3), AfterValidator(lambda v: rou
 Money = Annotated[int, Field(ge=1, le=10**12)]
 MoneyOrZero = Annotated[int, Field(ge=0, le=10**12)]
 Stock = Annotated[int, Field(ge=0, le=1_000_000)]
+Grams = Annotated[int, Field(ge=1, le=30_000)]
 SortOrder = Annotated[int, Field(ge=0, le=100_000)]
 Email = Annotated[EmailStr, Field(max_length=254), AfterValidator(str.lower)]
 OtpCode = Annotated[str, StringConstraints(pattern=r"^[0-9]{6}$")]

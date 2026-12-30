@@ -3,7 +3,7 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, Request
+from fastapi import APIRouter, Depends, Header, Query, Request
 
 from app.core.errors import ApiError, not_found
 from app.core.payments import PretendGateway, get_gateway
@@ -48,8 +48,11 @@ async def quote_cart(data: CartIn, request: Request, s: Cart) -> CartOut:
 
 
 @router.get("/account/cart", tags=B)
-async def show_cart(user: SignedIn, s: Cart) -> CartOut:
-    return await s.show(user)
+async def show_cart(
+    user: SignedIn, s: Cart, address_id: Annotated[uuid.UUID | None, Query(alias="addressId")] = None
+) -> CartOut:
+    """With an address, the shipping is exact."""
+    return await s.show(user, address_id)
 
 
 @router.post("/account/cart", tags=B)

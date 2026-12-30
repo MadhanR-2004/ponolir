@@ -1,769 +1,3304 @@
 {
- "photos": {
-  "trio-ring": "Three gold rings set with small stones",
-  "amber-earring": "Amber drop earring on a gold wire",
-  "daisy-pendant": "Daisy pendant on a fine chain",
-  "raw-stone-rings": "Rings set with raw stones",
-  "petal-ring": "Slim gold ring with a petal shape",
-  "turquoise-ring": "Gold ring with a turquoise stone",
-  "bead-flowers": "Bead jewellery laid among flowers",
-  "jhumka": "Gold jhumka earring with pearl drops"
- },
- "care": "Wipe with a dry cotton cloth after wear. Keep away from perfume, chlorine and salt water. Free annual cleaning at our Bengaluru atelier for the life of the piece.",
- "offerEnds": "2027-03-31T18:29:59Z",
- "products": [
+ "category": [
   {
-   "name": "Shalini Trio Ring",
-   "category": "rings/daily-wear",
-   "photos": [
-    "trio-ring",
-    "raw-stone-rings"
-   ],
-   "price": 38400,
-   "offerPercent": 20,
-   "sizes": [
-    {
-     "size": "11",
-     "quantity": 1
-    },
-    {
-     "size": "12",
-     "quantity": 1
-    },
-    {
-     "size": "13",
-     "quantity": 1
-    },
-    {
-     "size": "14",
-     "quantity": 1
-    }
-   ],
-   "quantity": 0,
-   "occasions": [
-    "gifting"
-   ],
-   "shortDescription": "Three slim bands, each with a hand-set stone.",
-   "description": "Three slim bands, each with a hand-set stone. Set with moss agate.",
-   "firstTwelve": true,
-   "newArrival": true
-  },
-  {
-   "name": "Amber Drop Earring",
-   "category": "earrings/drops",
-   "photos": [
-    "amber-earring"
-   ],
-   "price": 14900,
-   "offerPercent": 15,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "gifting",
-    "everyday"
-   ],
-   "shortDescription": "A single amber drop on a fine wire frame.",
-   "description": "A single amber drop on a fine wire frame. Set with citrine.",
-   "firstTwelve": true,
-   "newArrival": true
-  },
-  {
-   "name": "Daisy Pendant",
-   "category": "neckwear/pendants",
-   "photos": [
-    "daisy-pendant"
-   ],
-   "price": 22500,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday",
-    "gifting"
-   ],
-   "shortDescription": "A small daisy that sits close to the collarbone.",
-   "description": "A small daisy that sits close to the collarbone. Set with sapphire.",
-   "firstTwelve": true,
-   "newArrival": true
-  },
-  {
-   "name": "Stone-Set Trio",
-   "category": "rings/daily-wear",
-   "photos": [
-    "raw-stone-rings"
-   ],
-   "price": 54000,
-   "offerPercent": null,
-   "sizes": [
-    {
-     "size": "12",
-     "quantity": 1
-    },
-    {
-     "size": "14",
-     "quantity": 1
-    }
-   ],
-   "quantity": 0,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": "Raw stones, left as they were found and set by hand.",
-   "description": "Raw stones, left as they were found and set by hand. Set with raw stones.",
-   "firstTwelve": true,
-   "newArrival": true
-  },
-  {
-   "name": "Shalini Jhumka",
-   "category": "earrings/jhumkas",
-   "photos": [
-    "jhumka"
-   ],
-   "price": 48000,
-   "offerPercent": 25,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "bridal",
-    "gifting"
-   ],
-   "shortDescription": "A light jhumka with pearl drops.",
-   "description": "A light jhumka with pearl drops. Set with pearl.",
-   "firstTwelve": true,
-   "newArrival": false
-  },
-  {
-   "name": "Petal Ring",
-   "category": "rings/daily-wear",
-   "photos": [
-    "petal-ring",
-    "trio-ring",
-    "turquoise-ring",
-    "amber-earring",
-    "daisy-pendant"
-   ],
-   "price": 24500,
-   "offerPercent": 10,
-   "sizes": [
-    {
-     "size": "10",
-     "quantity": 1
-    },
-    {
-     "size": "11",
-     "quantity": 1
-    },
-    {
-     "size": "12",
-     "quantity": 1
-    },
-    {
-     "size": "13",
-     "quantity": 1
-    },
-    {
-     "size": "14",
-     "quantity": 0
-    },
-    {
-     "size": "15",
-     "quantity": 1
-    },
-    {
-     "size": "16",
-     "quantity": 1
-    }
-   ],
-   "quantity": 0,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": "One petal, folded over a slim band.",
-   "description": "One petal, folded over a slim band. Made light enough to wear every day and finished by hand in Jaipur.",
-   "firstTwelve": true,
-   "newArrival": false,
-   "worn": {
-    "photo": "bead-flowers",
-    "caption": "Internal diameter\nSize 12 · 18 mm"
-   }
-  },
-  {
-   "name": "Thread Hoop",
-   "category": "earrings/hoops",
-   "photos": [
-    "turquoise-ring"
-   ],
-   "price": 8900,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 12,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": "A hoop as fine as thread.",
-   "description": "A hoop as fine as thread.",
-   "firstTwelve": true,
-   "newArrival": false
-  },
-  {
-   "name": "Three-bead Chain",
-   "category": "neckwear/chains",
-   "photos": [
-    "bead-flowers"
-   ],
-   "price": 62000,
-   "offerPercent": null,
-   "sizes": [
-    {
-     "size": "16\"",
-     "quantity": 1
-    },
-    {
-     "size": "18\"",
-     "quantity": 1,
-     "price": 68500
-    }
-   ],
-   "quantity": 0,
-   "occasions": [
-    "bridal",
-    "gifting"
-   ],
-   "shortDescription": "Three beads on a fine chain.",
-   "description": "Three beads on a fine chain.",
-   "firstTwelve": true,
-   "newArrival": false
-  },
-  {
-   "name": "Half-moon Ring",
-   "category": "rings/daily-wear",
-   "photos": [
-    "amber-earring"
-   ],
-   "price": 21900,
-   "offerPercent": null,
-   "sizes": [
-    {
-     "size": "11",
-     "quantity": 1
-    },
-    {
-     "size": "12",
-     "quantity": 1
-    },
-    {
-     "size": "13",
-     "quantity": 1
-    }
-   ],
-   "quantity": 0,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": null,
+   "id": "de97e196-33a3-495b-8943-58102f4e4998",
+   "parent_id": null,
+   "name": "Earrings",
+   "slug": "earrings",
    "description": null,
-   "firstTwelve": true,
-   "newArrival": false
+   "image_key": "media/2026/12/4f4cdb160acb4e02b547f4892847e22c.jpg",
+   "image_alt": "Pair of dolphin earrings on cream satin",
+   "sort_order": 2,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
   },
   {
-   "name": "Bead Band",
-   "category": "rings/wedding-bands",
-   "photos": [
-    "turquoise-ring"
-   ],
-   "price": 18400,
-   "offerPercent": null,
-   "sizes": [
-    {
-     "size": "11",
-     "quantity": 1
-    },
-    {
-     "size": "12",
-     "quantity": 1
-    },
-    {
-     "size": "14",
-     "quantity": 1
-    }
-   ],
-   "quantity": 0,
-   "occasions": [
-    "bridal"
-   ],
-   "shortDescription": null,
+   "id": "c816c359-bac9-4620-9ec8-d389b10188cb",
+   "parent_id": null,
+   "name": "Neckwear",
+   "slug": "neckwear",
    "description": null,
-   "firstTwelve": true,
-   "newArrival": false
+   "image_key": "media/2026/12/cd766eb433ee405088bd879ce293017c.jpg",
+   "image_alt": "Chain with a red tulip pendant and green leaves",
+   "sort_order": 3,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
   },
   {
-   "name": "Solitaire Ring",
-   "category": "rings/engagement",
-   "photos": [
-    "jhumka"
-   ],
-   "price": 68200,
-   "offerPercent": null,
-   "sizes": [
-    {
-     "size": "11",
-     "quantity": 1
-    },
-    {
-     "size": "12",
-     "quantity": 1
-    },
-    {
-     "size": "13",
-     "quantity": 1
-    }
-   ],
-   "quantity": 0,
-   "occasions": [
-    "bridal"
-   ],
-   "shortDescription": null,
-   "description": "Set with 0.15 ct diamond.",
-   "firstTwelve": true,
-   "newArrival": false
-  },
-  {
-   "name": "Twin Band",
-   "category": "rings/wedding-bands",
-   "photos": [
-    "daisy-pendant"
-   ],
-   "price": 32000,
-   "offerPercent": null,
-   "sizes": [
-    {
-     "size": "12",
-     "quantity": 1
-    },
-    {
-     "size": "14",
-     "quantity": 1
-    },
-    {
-     "size": "16",
-     "quantity": 1
-    }
-   ],
-   "quantity": 0,
-   "occasions": [
-    "bridal"
-   ],
-   "shortDescription": null,
+   "id": "79cc79a2-2eeb-43e5-97d4-50b55ce20a4b",
+   "parent_id": null,
+   "name": "Wristwear",
+   "slug": "wristwear",
    "description": null,
-   "firstTwelve": true,
-   "newArrival": false
+   "image_key": "media/2026/12/bce1f79c8df04b2db82782b4e093df3d.jpg",
+   "image_alt": "Wide kada with floral openwork and lines of clear stones",
+   "sort_order": 4,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
   },
   {
-   "name": "Petal Stud",
-   "category": "earrings/studs",
-   "photos": [
-    "amber-earring"
-   ],
-   "price": 18500,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday",
-    "gifting"
-   ],
-   "shortDescription": null,
+   "id": "da67a394-a72b-4d2f-ad5f-8ccd49b737ec",
+   "parent_id": null,
+   "name": "Footwear",
+   "slug": "footwear",
    "description": null,
-   "firstTwelve": false,
-   "newArrival": false
+   "image_key": "media/2026/12/3dce58c5fbf14dd8a3e5e364b88a36ad.jpg",
+   "image_alt": "Fine chain anklet with red and green tulips",
+   "sort_order": 5,
+   "is_active": true,
+   "created_at": "2026-12-29T17:27:09.021661+05:30"
   },
   {
-   "name": "Thread Hoop Small",
-   "category": "earrings/hoops",
-   "photos": [
-    "daisy-pendant"
-   ],
-   "price": 24500,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": null,
+   "id": "d21705f4-d3de-4b2e-968e-628fbbdbb060",
+   "parent_id": "79cc79a2-2eeb-43e5-97d4-50b55ce20a4b",
+   "name": "Bracelets",
+   "slug": "bracelets",
    "description": null,
-   "firstTwelve": false,
-   "newArrival": false
+   "image_key": null,
+   "image_alt": null,
+   "sort_order": 2,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
   },
   {
-   "name": "Pearl Drop",
-   "category": "earrings/drops",
-   "photos": [
-    "turquoise-ring"
-   ],
-   "price": 32000,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday",
-    "gifting"
-   ],
-   "shortDescription": null,
-   "description": "Set with freshwater pearl.",
-   "firstTwelve": false,
-   "newArrival": false
-  },
-  {
-   "name": "Solitaire Stud",
-   "category": "earrings/studs",
-   "photos": [
-    "trio-ring"
-   ],
-   "price": 44800,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": null,
-   "description": "Set with 0.1 ct diamond.",
-   "firstTwelve": false,
-   "newArrival": false
-  },
-  {
-   "name": "Thread Hoop Medium",
-   "category": "earrings/hoops",
-   "photos": [
-    "jhumka"
-   ],
-   "price": 28900,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday",
-    "gifting"
-   ],
-   "shortDescription": null,
+   "id": "5ccdacaf-49ba-4c58-9210-0581be333999",
+   "parent_id": "91ea3a93-e425-40dc-bcb2-317132a7136a",
+   "name": "Tulip chain",
+   "slug": "tulip-chain",
    "description": null,
-   "firstTwelve": false,
-   "newArrival": false
+   "image_key": "media/2026/12/cd766eb433ee405088bd879ce293017c.jpg",
+   "image_alt": "Chain with a red tulip pendant and green leaves",
+   "sort_order": 1,
+   "is_active": true,
+   "created_at": "2026-12-29T17:32:01.579893+05:30"
   },
   {
-   "name": "Bead Stud",
-   "category": "earrings/studs",
-   "photos": [
-    "bead-flowers"
-   ],
-   "price": 14200,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": null,
+   "id": "91ea3a93-e425-40dc-bcb2-317132a7136a",
+   "parent_id": "c816c359-bac9-4620-9ec8-d389b10188cb",
+   "name": "Chains",
+   "slug": "chains",
    "description": null,
-   "firstTwelve": false,
-   "newArrival": false
+   "image_key": null,
+   "image_alt": null,
+   "sort_order": 2,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
   },
   {
-   "name": "Line Drop",
-   "category": "earrings/drops",
-   "photos": [
-    "amber-earring"
-   ],
-   "price": 36500,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday",
-    "gifting"
-   ],
-   "shortDescription": null,
+   "id": "c08c923e-8e6e-492d-993c-1d72b5fe740c",
+   "parent_id": "d21705f4-d3de-4b2e-968e-628fbbdbb060",
+   "name": "Chain bracelet",
+   "slug": "chain-bracelet",
    "description": null,
-   "firstTwelve": false,
-   "newArrival": false
+   "image_key": "media/2026/12/efe2e20dc90c415bbe378b290e464f59.jpg",
+   "image_alt": "Chain bracelet with three red clovers",
+   "sort_order": 1,
+   "is_active": true,
+   "created_at": "2026-12-29T17:32:01.579893+05:30"
   },
   {
-   "name": "Wide Hoop",
-   "category": "earrings/hoops",
-   "photos": [
-    "raw-stone-rings"
-   ],
-   "price": 41200,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": null,
+   "id": "7d150926-43d3-4e42-b19c-790bb5dc0b80",
+   "parent_id": "d21705f4-d3de-4b2e-968e-628fbbdbb060",
+   "name": "Kada bracelet",
+   "slug": "kada-bracelet",
    "description": null,
-   "firstTwelve": false,
-   "newArrival": false
+   "image_key": "media/2026/12/b206d11ed7444a4f93cf953da7c37d71.jpg",
+   "image_alt": "Kada with open and sparkling hearts on a green leaf",
+   "sort_order": 4,
+   "is_active": true,
+   "created_at": "2026-12-29T17:32:01.579893+05:30"
   },
   {
-   "name": "Half-moon Stud",
-   "category": "earrings/studs",
-   "photos": [
-    "petal-ring"
-   ],
-   "price": 22400,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday",
-    "gifting"
-   ],
-   "shortDescription": null,
+   "id": "3c08b66e-65c7-4ffd-b8b5-8c768bb2ff85",
+   "parent_id": "d21705f4-d3de-4b2e-968e-628fbbdbb060",
+   "name": "Solitaire bracelet",
+   "slug": "solitaire-bracelet",
    "description": null,
-   "firstTwelve": false,
-   "newArrival": false
+   "image_key": "media/2026/12/1d023f66b8bb4d3d9c1bac4dbde21bfa.jpg",
+   "image_alt": "Bracelet with a green heart-shaped stone on red satin",
+   "sort_order": 50,
+   "is_active": true,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
   },
   {
-   "name": "Pavé Stud",
-   "category": "earrings/studs",
-   "photos": [
-    "turquoise-ring"
-   ],
-   "price": null,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": null,
-   "description": "Set with 0.18 ct diamond.",
-   "firstTwelve": false,
-   "newArrival": false
-  },
-  {
-   "name": "Textured Hoop",
-   "category": "earrings/hoops",
-   "photos": [
-    "daisy-pendant"
-   ],
-   "price": 34800,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday",
-    "gifting"
-   ],
-   "shortDescription": null,
+   "id": "aa6856c2-1de9-4cca-a893-fdac2aa9285b",
+   "parent_id": "d21705f4-d3de-4b2e-968e-628fbbdbb060",
+   "name": "Statement kada",
+   "slug": "statement-kada",
    "description": null,
-   "firstTwelve": false,
-   "newArrival": false
+   "image_key": "media/2026/12/bce1f79c8df04b2db82782b4e093df3d.jpg",
+   "image_alt": "Wide kada with floral openwork and lines of clear stones",
+   "sort_order": 60,
+   "is_active": true,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
   },
   {
-   "name": "Shalini Drop",
-   "category": "earrings/drops",
-   "photos": [
-    "trio-ring"
-   ],
-   "price": 48000,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": null,
-   "description": "Set with pearl.",
-   "firstTwelve": false,
-   "newArrival": false
-  },
-  {
-   "name": "Raw Stone Bracelet",
-   "category": "wristwear/bracelets",
-   "photos": [
-    "raw-stone-rings"
-   ],
-   "price": 26800,
-   "offerPercent": null,
-   "sizes": [],
-   "quantity": 1,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": null,
-   "description": "Set with raw stones.",
-   "firstTwelve": false,
-   "newArrival": false
-  },
-  {
-   "name": "Bead Bangle",
-   "category": "wristwear/bangles",
-   "photos": [
-    "bead-flowers"
-   ],
-   "price": 88500,
-   "offerPercent": null,
-   "sizes": [
-    {
-     "size": "2.4",
-     "quantity": 1
-    },
-    {
-     "size": "2.6",
-     "quantity": 1
-    }
-   ],
-   "quantity": 0,
-   "occasions": [
-    "bridal"
-   ],
-   "shortDescription": null,
+   "id": "85aabe79-e21c-4198-8d3f-c5ed5d1fbbcf",
+   "parent_id": "d21705f4-d3de-4b2e-968e-628fbbdbb060",
+   "name": "Tulip bracelet",
+   "slug": "tulip-bracelet",
    "description": null,
-   "firstTwelve": false,
-   "newArrival": false
+   "image_key": "media/2026/12/613da2858c634b91800d708a76c80dae.jpg",
+   "image_alt": "Bracelet with red tulips and green leaves",
+   "sort_order": 70,
+   "is_active": true,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
   },
   {
-   "name": "Petal Ring Wide",
-   "category": "rings/daily-wear",
-   "photos": [
-    "petal-ring"
-   ],
-   "price": 31800,
-   "offerPercent": null,
-   "sizes": [
-    {
-     "size": "10",
-     "quantity": 1
-    },
-    {
-     "size": "11",
-     "quantity": 1
-    },
-    {
-     "size": "12",
-     "quantity": 1
-    },
-    {
-     "size": "13",
-     "quantity": 1
-    },
-    {
-     "size": "14",
-     "quantity": 0
-    },
-    {
-     "size": "15",
-     "quantity": 1
-    },
-    {
-     "size": "16",
-     "quantity": 1
-    }
-   ],
-   "quantity": 0,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": "One petal, folded over a slim band.",
-   "description": "One petal, folded over a slim band. Made light enough to wear every day and finished by hand in Jaipur.",
-   "firstTwelve": false,
-   "newArrival": false
+   "id": "b231f9dd-ba48-414b-a95e-550279aa3839",
+   "parent_id": "da67a394-a72b-4d2f-ad5f-8ccd49b737ec",
+   "name": "Anklets",
+   "slug": "anklets",
+   "description": null,
+   "image_key": "media/2026/12/3dce58c5fbf14dd8a3e5e364b88a36ad.jpg",
+   "image_alt": "Fine chain anklet with red and green tulips",
+   "sort_order": 1,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
   },
   {
-   "name": "Petal Ring Slim",
-   "category": "rings/daily-wear",
-   "photos": [
-    "petal-ring"
-   ],
-   "price": 8900,
-   "offerPercent": null,
-   "sizes": [
-    {
-     "size": "10",
-     "quantity": 1
-    },
-    {
-     "size": "11",
-     "quantity": 1
-    },
-    {
-     "size": "12",
-     "quantity": 1
-    },
-    {
-     "size": "13",
-     "quantity": 1
-    },
-    {
-     "size": "14",
-     "quantity": 0
-    },
-    {
-     "size": "15",
-     "quantity": 1
-    },
-    {
-     "size": "16",
-     "quantity": 1
-    }
-   ],
-   "quantity": 0,
-   "occasions": [
-    "everyday"
-   ],
-   "shortDescription": "One petal, folded over a slim band.",
-   "description": "One petal, folded over a slim band. Made light enough to wear every day and finished by hand in Jaipur.",
-   "firstTwelve": false,
-   "newArrival": false
+   "id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "parent_id": "de97e196-33a3-495b-8943-58102f4e4998",
+   "name": "Dainty earring",
+   "slug": "dainty-earring",
+   "description": null,
+   "image_key": "media/2026/12/4f4cdb160acb4e02b547f4892847e22c.jpg",
+   "image_alt": "Pair of dolphin earrings on cream satin",
+   "sort_order": 5,
+   "is_active": true,
+   "created_at": "2026-12-29T17:32:01.579893+05:30"
   }
  ],
- "categoryPhotos": {
-  "rings": "trio-ring",
-  "earrings": "amber-earring",
-  "neckwear": "daisy-pendant",
-  "wristwear": "raw-stone-rings"
- },
- "categoryText": {
-  "earrings": "Everyday earrings for pierced lobes — made light enough to forget, with secure push-backs."
- },
- "homepage": {
-  "Hero": {
-   "image": "trio-ring",
-   "card": {
-    "title": "Making of",
-    "length": "02 : 15",
-    "image": "turquoise-ring",
-    "url": "/pages/the-makers"
-   }
+ "product": [
+  {
+   "id": "a69eea37-f645-4599-83cd-dac32f48592f",
+   "name": "Lavender Tulip Chain",
+   "slug": "lavender-tulip-chain",
+   "category_id": "5ccdacaf-49ba-4c58-9210-0581be333999",
+   "short_description": "A pale pink tulip with purple leaves.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:07:40.915555+05:30"
   },
-  "Our edit": {
-   "images": [
-    "amber-earring",
-    "daisy-pendant"
-   ]
+  {
+   "id": "c3233d08-ace3-4ed6-965c-1f8be330bc13",
+   "name": "Red Tulip Chain",
+   "slug": "red-tulip-chain",
+   "category_id": "5ccdacaf-49ba-4c58-9210-0581be333999",
+   "short_description": "A red tulip with red leaves.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:07:41.915555+05:30"
   },
-  "The stones": {
-   "image": "raw-stone-rings"
+  {
+   "id": "41bac3db-1a3f-4e44-a937-3c94b460829c",
+   "name": "Green Tulip Chain",
+   "slug": "green-tulip-chain",
+   "category_id": "5ccdacaf-49ba-4c58-9210-0581be333999",
+   "short_description": "A green tulip with green leaves.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:07:42.915555+05:30"
   },
-  "Three things we commit to": {
-   "image": "turquoise-ring"
+  {
+   "id": "c3a92de7-6f1d-4643-a0db-ff633b5e674e",
+   "name": "White Tulip Chain",
+   "slug": "white-tulip-chain",
+   "category_id": "5ccdacaf-49ba-4c58-9210-0581be333999",
+   "short_description": "A clear tulip with clear leaves.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:07:43.915555+05:30"
   },
-  "Shop by moment": {
-   "tiles": [
-    "petal-ring",
-    "jhumka",
-    "bead-flowers"
-   ]
+  {
+   "id": "82ca013a-f904-419a-888e-1bd8cab05283",
+   "name": "White Tulip Bracelet",
+   "slug": "white-tulip-bracelet",
+   "category_id": "85aabe79-e21c-4198-8d3f-c5ed5d1fbbcf",
+   "short_description": "Clear tulips along the band.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:07:44.915555+05:30"
+  },
+  {
+   "id": "b579e25c-98fc-4f71-a9b3-fd1198b318ff",
+   "name": "Purple Tulip Bracelet",
+   "slug": "purple-tulip-bracelet",
+   "category_id": "85aabe79-e21c-4198-8d3f-c5ed5d1fbbcf",
+   "short_description": "Purple tulips with pale yellow leaves.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:07:45.915555+05:30"
+  },
+  {
+   "id": "72c68333-4a81-48a6-8534-7d4f0a12def3",
+   "name": "Red Tulip Bracelet",
+   "slug": "red-tulip-bracelet",
+   "category_id": "85aabe79-e21c-4198-8d3f-c5ed5d1fbbcf",
+   "short_description": "Red tulips with green leaves.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:07:46.915555+05:30"
+  },
+  {
+   "id": "fc945fbd-90f6-4a8a-bc20-be0331cc113b",
+   "name": "Black Ring Bamboo Kada",
+   "slug": "black-ring-bamboo-kada",
+   "category_id": "aa6856c2-1de9-4cca-a893-fdac2aa9285b",
+   "short_description": "A bamboo-shaped band with black rings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:07:47.915555+05:30"
+  },
+  {
+   "id": "45d8ba40-081e-48d6-8e61-13d8c3b8f041",
+   "name": "Leaf Kada",
+   "slug": "leaf-kada",
+   "category_id": "aa6856c2-1de9-4cca-a893-fdac2aa9285b",
+   "short_description": "A leaf branch set with clear stones.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "bridal"
+   ],
+   "created_at": "2026-12-30T10:07:48.915555+05:30"
+  },
+  {
+   "id": "caa52e62-8d70-41da-9325-2c172127da7b",
+   "name": "Crystal Line Kada",
+   "slug": "crystal-line-kada",
+   "category_id": "aa6856c2-1de9-4cca-a893-fdac2aa9285b",
+   "short_description": "A front covered in clear stones.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "bridal"
+   ],
+   "created_at": "2026-12-30T10:07:49.915555+05:30"
+  },
+  {
+   "id": "700bd782-a69f-4180-8492-d8c63416e11e",
+   "name": "Red Stone Line Kada",
+   "slug": "red-stone-line-kada",
+   "category_id": "aa6856c2-1de9-4cca-a893-fdac2aa9285b",
+   "short_description": "A line of deep red stones along the band.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "bridal"
+   ],
+   "created_at": "2026-12-30T10:07:50.915555+05:30"
+  },
+  {
+   "id": "657dec10-64e1-4f16-9c36-bfd784506510",
+   "name": "Crystal Bar Kada",
+   "slug": "crystal-bar-kada",
+   "category_id": "aa6856c2-1de9-4cca-a893-fdac2aa9285b",
+   "short_description": "Six bars of clear stones across an open band.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "bridal"
+   ],
+   "created_at": "2026-12-30T10:07:51.915555+05:30"
+  },
+  {
+   "id": "6570d9b3-87e6-46ce-849f-aa2d359ed71a",
+   "name": "Nail Kada",
+   "slug": "nail-kada",
+   "category_id": "aa6856c2-1de9-4cca-a893-fdac2aa9285b",
+   "short_description": "A bent nail with clear stones at both ends.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:07:52.915555+05:30"
+  },
+  {
+   "id": "2f5642c9-5922-49d3-8ae4-d185f8a43f7b",
+   "name": "Bamboo Kada",
+   "slug": "bamboo-kada",
+   "category_id": "aa6856c2-1de9-4cca-a893-fdac2aa9285b",
+   "short_description": "A round band shaped like bamboo.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:07:53.915555+05:30"
+  },
+  {
+   "id": "a2d0e03a-9a9b-41c2-bf89-7e42ca378e4a",
+   "name": "Evil Eye Kada",
+   "slug": "evil-eye-kada",
+   "category_id": "aa6856c2-1de9-4cca-a893-fdac2aa9285b",
+   "short_description": "Evil eye beads on a twisted band.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:07:54.915555+05:30"
+  },
+  {
+   "id": "e0395859-83da-47d5-8597-875d44af2876",
+   "name": "Greek Key Kada",
+   "slug": "greek-key-kada",
+   "category_id": "aa6856c2-1de9-4cca-a893-fdac2aa9285b",
+   "short_description": "Two bands with a Greek key pattern that cross.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "bridal"
+   ],
+   "created_at": "2026-12-30T10:07:55.915555+05:30"
+  },
+  {
+   "id": "f7313788-6eba-4025-ad8e-f23966272023",
+   "name": "Clear Heart Solitaire",
+   "slug": "clear-heart-solitaire",
+   "category_id": "3c08b66e-65c7-4ffd-b8b5-8c768bb2ff85",
+   "short_description": "One clear heart-shaped stone.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:07:56.915555+05:30"
+  },
+  {
+   "id": "544617be-95ef-488a-972c-7c2bffa2020c",
+   "name": "Green Square Solitaire",
+   "slug": "green-square-solitaire",
+   "category_id": "3c08b66e-65c7-4ffd-b8b5-8c768bb2ff85",
+   "short_description": "One square green stone on a twisted band.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:07:57.915555+05:30"
+  },
+  {
+   "id": "6d181155-3569-4ab5-96dc-604b75ff645a",
+   "name": "Black Round Solitaire",
+   "slug": "black-round-solitaire",
+   "category_id": "3c08b66e-65c7-4ffd-b8b5-8c768bb2ff85",
+   "short_description": "A round black centre on an open band.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:07:58.915555+05:30"
+  },
+  {
+   "id": "4a2bd998-65e4-476a-b845-70808f024064",
+   "name": "Pink Heart Solitaire",
+   "slug": "pink-heart-solitaire",
+   "category_id": "3c08b66e-65c7-4ffd-b8b5-8c768bb2ff85",
+   "short_description": "One pink heart-shaped stone.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:07:59.915555+05:30"
+  },
+  {
+   "id": "1a7bbe49-76f1-4e9c-a654-a86ea4aa0326",
+   "name": "Open Butterfly Kada",
+   "slug": "open-butterfly-kada",
+   "category_id": "7d150926-43d3-4e42-b19c-790bb5dc0b80",
+   "short_description": "An open butterfly on a wavy band.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:00.915555+05:30"
+  },
+  {
+   "id": "8aa8c37e-0f5f-4232-bf44-f7d30af925f4",
+   "name": "Butterfly and Crystal Kada",
+   "slug": "butterfly-and-crystal-kada",
+   "category_id": "7d150926-43d3-4e42-b19c-790bb5dc0b80",
+   "short_description": "Butterflies with a line of clear stones.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:01.915555+05:30"
+  },
+  {
+   "id": "c0496672-21df-45ed-b305-e8dfe168c606",
+   "name": "Slim Butterfly Kada",
+   "slug": "slim-butterfly-kada",
+   "category_id": "7d150926-43d3-4e42-b19c-790bb5dc0b80",
+   "short_description": "A butterfly resting on a slim ridged kada.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:02.915555+05:30"
+  },
+  {
+   "id": "3dac7cd6-75f6-4785-b35d-6df554552d70",
+   "name": "Butterfly Halo Kada",
+   "slug": "butterfly-halo-kada",
+   "category_id": "7d150926-43d3-4e42-b19c-790bb5dc0b80",
+   "short_description": "A butterfly inside a circle of clear stones.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:03.915555+05:30"
+  },
+  {
+   "id": "29a99221-e7e6-4e50-bb94-0c41d343958d",
+   "name": "Butterfly Garden Kada",
+   "slug": "butterfly-garden-kada",
+   "category_id": "7d150926-43d3-4e42-b19c-790bb5dc0b80",
+   "short_description": "A line of open butterflies.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:04.915555+05:30"
+  },
+  {
+   "id": "dc77d35d-e0db-4dcf-99c4-ef9c794c36df",
+   "name": "Single Butterfly Kada",
+   "slug": "single-butterfly-kada",
+   "category_id": "7d150926-43d3-4e42-b19c-790bb5dc0b80",
+   "short_description": "One open butterfly on a slim kada.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:05.915555+05:30"
+  },
+  {
+   "id": "a182b6a3-e14a-4aed-85f3-7f1591b2f184",
+   "name": "Two Butterfly Kada",
+   "slug": "two-butterfly-kada",
+   "category_id": "7d150926-43d3-4e42-b19c-790bb5dc0b80",
+   "short_description": "Two butterflies facing each other.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:06.915555+05:30"
+  },
+  {
+   "id": "4d7ec33e-074c-4573-aafa-4d2a111c5506",
+   "name": "Crystal Circle Kada",
+   "slug": "crystal-circle-kada",
+   "category_id": "7d150926-43d3-4e42-b19c-790bb5dc0b80",
+   "short_description": "Open circles edged with clear stones.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:07.915555+05:30"
+  },
+  {
+   "id": "1d2e4cbb-bc07-4397-8a91-939b10be2f3a",
+   "name": "Crown Earrings",
+   "slug": "crown-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small crown earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:08.915555+05:30"
+  },
+  {
+   "id": "b074d79f-6514-4bee-8c53-0852bb82b1d1",
+   "name": "Double Star Earrings",
+   "slug": "double-star-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small double star earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:09.915555+05:30"
+  },
+  {
+   "id": "e551b42a-d057-492d-bd74-4a952cd4adec",
+   "name": "Heartbeat Earrings",
+   "slug": "heartbeat-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small heartbeat earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:10.915555+05:30"
+  },
+  {
+   "id": "77dd0de8-39a7-48e0-ba3f-712e6103770f",
+   "name": "Dolphin Pair Earrings",
+   "slug": "dolphin-pair-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small two dolphins earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:11.915555+05:30"
+  },
+  {
+   "id": "f046c496-97bb-449f-b63d-28243d6d12fd",
+   "name": "Heart in Heart Earrings",
+   "slug": "heart-in-heart-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small heart in heart earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:12.915555+05:30"
+  },
+  {
+   "id": "0028831b-d343-4557-9ae1-f0e885fd2fec",
+   "name": "Flower Earrings",
+   "slug": "flower-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small five-petal flower earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:13.915555+05:30"
+  },
+  {
+   "id": "7183e2a0-ae05-4210-953a-143169050b67",
+   "name": "Open Dragonfly Earrings",
+   "slug": "open-dragonfly-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small open dragonfly earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:14.915555+05:30"
+  },
+  {
+   "id": "551bff00-f3f6-46fb-b180-edddf51bc03e",
+   "name": "Oval Earrings",
+   "slug": "oval-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small oval cut-out earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:15.915555+05:30"
+  },
+  {
+   "id": "7fad74aa-e0a0-41db-a04a-46df890eaffa",
+   "name": "Leaf Circle Earrings",
+   "slug": "leaf-circle-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small round leaf earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:16.915555+05:30"
+  },
+  {
+   "id": "92fec85f-ff01-4d50-a2f3-17f56c826462",
+   "name": "Wheel Earrings",
+   "slug": "wheel-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small wheel earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:17.915555+05:30"
+  },
+  {
+   "id": "73d1dd4e-aa59-4fe7-8818-ffed8fb0a085",
+   "name": "Heart Key Earrings",
+   "slug": "heart-key-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small heart key earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:18.915555+05:30"
+  },
+  {
+   "id": "e6b1981b-dce9-4e9d-a665-978ec3e2045f",
+   "name": "Dragonfly Earrings",
+   "slug": "dragonfly-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small dragonfly earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:19.915555+05:30"
+  },
+  {
+   "id": "4b2ac192-218e-45a4-9d0f-5c226ab50647",
+   "name": "Rose Earrings",
+   "slug": "rose-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small rose earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:20.915555+05:30"
+  },
+  {
+   "id": "0254da63-26ae-481a-b2b1-9b4dfe257711",
+   "name": "Open Butterfly Earrings",
+   "slug": "open-butterfly-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small open butterfly earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:21.915555+05:30"
+  },
+  {
+   "id": "d5ea83b2-c46e-4407-8f51-01d88f52291c",
+   "name": "Bow Earrings",
+   "slug": "bow-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small bow earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:22.915555+05:30"
+  },
+  {
+   "id": "f8cb9ac8-7630-4a4d-9f01-c3e67101601c",
+   "name": "Butterfly Cluster Earrings",
+   "slug": "butterfly-cluster-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small butterfly cluster earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:23.915555+05:30"
+  },
+  {
+   "id": "a7160760-8621-4225-a475-f5b0230c6325",
+   "name": "Butterfly Earrings",
+   "slug": "butterfly-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small butterfly earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:24.915555+05:30"
+  },
+  {
+   "id": "101446b5-9c92-4b33-9d59-abdc28d55e6b",
+   "name": "Butterfly Ring Earrings",
+   "slug": "butterfly-ring-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small butterfly and ring earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:25.915555+05:30"
+  },
+  {
+   "id": "f87c3e72-6312-495c-bf78-df02508063df",
+   "name": "Layered Heart Earrings",
+   "slug": "layered-heart-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small layered heart earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:26.915555+05:30"
+  },
+  {
+   "id": "1b33cf25-c366-43b0-9848-6786a2f69d87",
+   "name": "Dolphin Earrings",
+   "slug": "dolphin-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small dolphin earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:27.915555+05:30"
+  },
+  {
+   "id": "1a296c62-105d-41ab-b007-7cb773bb335e",
+   "name": "Green Square Bracelet",
+   "slug": "green-square-bracelet",
+   "category_id": "c08c923e-8e6e-492d-993c-1d72b5fe740c",
+   "short_description": "One square green stone on a fine chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:28.915555+05:30"
+  },
+  {
+   "id": "1cfc7435-639c-4ea0-9c6b-daf7e899551e",
+   "name": "Heart Link Bracelet",
+   "slug": "heart-link-bracelet",
+   "category_id": "c08c923e-8e6e-492d-993c-1d72b5fe740c",
+   "short_description": "A ridged heart between bar links.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:29.915555+05:30"
+  },
+  {
+   "id": "5eed13ab-6838-41ab-b273-ab1ac8891516",
+   "name": "Charm Bracelet",
+   "slug": "charm-bracelet",
+   "category_id": "c08c923e-8e6e-492d-993c-1d72b5fe740c",
+   "short_description": "Little hearts, bows and clear stones on a chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:30.915555+05:30"
+  },
+  {
+   "id": "06cd4c65-15de-4f7b-a450-a750b687eca0",
+   "name": "Cherry Bracelet",
+   "slug": "cherry-bracelet",
+   "category_id": "c08c923e-8e6e-492d-993c-1d72b5fe740c",
+   "short_description": "Red cherries on a fine chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:31.915555+05:30"
+  },
+  {
+   "id": "34eb4f74-b7bd-4f26-a774-3f773d55f4cd",
+   "name": "Butterfly Trio Bracelet",
+   "slug": "butterfly-trio-bracelet",
+   "category_id": "c08c923e-8e6e-492d-993c-1d72b5fe740c",
+   "short_description": "Three sparkling butterflies on a chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:32.915555+05:30"
+  },
+  {
+   "id": "93ec6015-2485-49ff-adec-8303fdb754b4",
+   "name": "Petite Infinity Anklet",
+   "slug": "petite-infinity-anklet",
+   "category_id": "b231f9dd-ba48-414b-a95e-550279aa3839",
+   "short_description": "A small infinity sign with a clear stone.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:33.915555+05:30"
+  },
+  {
+   "id": "63ffe0e7-357b-4430-9e0e-04fff62dae7d",
+   "name": "White Tulip Anklet",
+   "slug": "white-tulip-anklet",
+   "category_id": "b231f9dd-ba48-414b-a95e-550279aa3839",
+   "short_description": "Clear tulips on a fine chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:34.915555+05:30"
+  },
+  {
+   "id": "aa94230a-1580-4715-a287-70dcbb4e422f",
+   "name": "Pink Tulip Anklet",
+   "slug": "pink-tulip-anklet",
+   "category_id": "b231f9dd-ba48-414b-a95e-550279aa3839",
+   "short_description": "Pink tulips with green leaves on a fine chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:35.915555+05:30"
+  },
+  {
+   "id": "73230576-c157-4e7d-9780-27e9247a75de",
+   "name": "Evil Eye Anklet",
+   "slug": "evil-eye-anklet",
+   "category_id": "b231f9dd-ba48-414b-a95e-550279aa3839",
+   "short_description": "A row of beads with five blue evil eye drops.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:36.915555+05:30"
+  },
+  {
+   "id": "5ef633d7-9d5d-48f9-9020-1c5467468c3c",
+   "name": "Green Drop Anklet",
+   "slug": "green-drop-anklet",
+   "category_id": "b231f9dd-ba48-414b-a95e-550279aa3839",
+   "short_description": "Round green drops on a fine chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:37.915555+05:30"
+  },
+  {
+   "id": "0e787c56-5d03-4d0c-bad4-1ffd78ebf935",
+   "name": "Infinity Anklet",
+   "slug": "infinity-anklet",
+   "category_id": "b231f9dd-ba48-414b-a95e-550279aa3839",
+   "short_description": "One infinity sign on a fine chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:38.915555+05:30"
+  },
+  {
+   "id": "7be40944-d8ce-4950-877b-624a78f509c8",
+   "name": "Green Clover Anklet",
+   "slug": "green-clover-anklet",
+   "category_id": "b231f9dd-ba48-414b-a95e-550279aa3839",
+   "short_description": "Green clovers and pearly beads on a fine chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:39.915555+05:30"
+  },
+  {
+   "id": "4fc3aa00-a852-4d65-9396-3d1ad353247f",
+   "name": "Crystal Drop Anklet",
+   "slug": "crystal-drop-anklet",
+   "category_id": "b231f9dd-ba48-414b-a95e-550279aa3839",
+   "short_description": "Clear drops hanging from a fine chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:40.915555+05:30"
+  },
+  {
+   "id": "e2e1a435-3645-4f0f-8d75-a838e7c84d61",
+   "name": "Lilac Leaf Anklet",
+   "slug": "lilac-leaf-anklet",
+   "category_id": "b231f9dd-ba48-414b-a95e-550279aa3839",
+   "short_description": "Clear stones with lilac leaves on a fine chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": false,
+   "new_arrival_order": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:41.915555+05:30"
+  },
+  {
+   "id": "0d5b6e86-fa70-4c53-8a47-6f2f7ecef7cd",
+   "name": "Pink Tulip Chain",
+   "slug": "pink-tulip-chain",
+   "category_id": "5ccdacaf-49ba-4c58-9210-0581be333999",
+   "short_description": "A pink tulip with green leaves.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": true,
+   "new_arrival_order": 8,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:42.915555+05:30"
+  },
+  {
+   "id": "9dc21030-31be-41bd-82d2-b99cfeba0c21",
+   "name": "Sun Earrings",
+   "slug": "sun-earrings",
+   "category_id": "e29fbe67-501b-433d-95b3-3ec07136a630",
+   "short_description": "A pair of small sun earrings.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": true,
+   "new_arrival_order": 3,
+   "occasions": [
+    "everyday"
+   ],
+   "created_at": "2026-12-30T10:08:43.915555+05:30"
+  },
+  {
+   "id": "32f52884-fff0-40b9-981c-3f74064238f3",
+   "name": "Green Heart Solitaire",
+   "slug": "green-heart-solitaire",
+   "category_id": "3c08b66e-65c7-4ffd-b8b5-8c768bb2ff85",
+   "short_description": "One green heart-shaped stone.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": true,
+   "new_arrival_order": 7,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:44.915555+05:30"
+  },
+  {
+   "id": "6eabb23c-eece-483a-a8bb-0fd945e6608c",
+   "name": "Red Tulip Anklet",
+   "slug": "red-tulip-anklet",
+   "category_id": "b231f9dd-ba48-414b-a95e-550279aa3839",
+   "short_description": "Red tulips with green leaves on a fine chain.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": true,
+   "new_arrival_order": 4,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:45.915555+05:30"
+  },
+  {
+   "id": "ffa52f83-e089-4c32-9023-3957ed844570",
+   "name": "Floral Filigree Kada",
+   "slug": "floral-filigree-kada",
+   "category_id": "aa6856c2-1de9-4cca-a893-fdac2aa9285b",
+   "short_description": "Floral openwork between two lines of clear stones.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": true,
+   "new_arrival_order": 6,
+   "occasions": [
+    "bridal"
+   ],
+   "created_at": "2026-12-30T10:08:46.915555+05:30"
+  },
+  {
+   "id": "9d729172-6b90-4bbb-ac02-7b7e80dc6047",
+   "name": "Red Clover Bracelet",
+   "slug": "red-clover-bracelet",
+   "category_id": "c08c923e-8e6e-492d-993c-1d72b5fe740c",
+   "short_description": "Three red clovers with beaded edges.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": true,
+   "new_arrival_order": 2,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:47.915555+05:30"
+  },
+  {
+   "id": "7d14382e-0c4a-4d08-b8f2-62223704a301",
+   "name": "Heart Kada",
+   "slug": "heart-kada",
+   "category_id": "7d150926-43d3-4e42-b19c-790bb5dc0b80",
+   "short_description": "Open and sparkling hearts side by side.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 100,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": true,
+   "new_arrival_order": 5,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:48.915555+05:30"
+  },
+  {
+   "id": "8e2cb701-26bd-487a-8a4d-a3a32887eaa4",
+   "name": "Red and Green Tulip Chain",
+   "slug": "red-and-green-tulip-chain",
+   "category_id": "5ccdacaf-49ba-4c58-9210-0581be333999",
+   "short_description": "A red tulip with green leaves.",
+   "description": null,
+   "care_notes": null,
+   "status": "published",
+   "sizes": [],
+   "quantity": 10,
+   "weight_grams": 100,
+   "price_paise": 200,
+   "sale_price_paise": null,
+   "sale_ends_at": null,
+   "is_new_arrival": true,
+   "new_arrival_order": 1,
+   "occasions": [
+    "gifting"
+   ],
+   "created_at": "2026-12-30T10:08:49.915555+05:30"
   }
- },
- "pages": {
-  "care": "Wipe with a dry cotton cloth after wear. Keep away from perfume, chlorine and salt water. Free annual cleaning at our Bengaluru atelier for the life of the piece.",
-  "shipping": "Free shipping across India. Every piece ships from Bengaluru.",
-  "size-guide": "Our rings use Indian ring sizes. If you are between two sizes, or not sure, book a call and we will help you measure.",
-  "the-makers": "Each piece is made one at a time in Jaipur and passes through four hands before it ships. Our stones come from Jaipur cutters we have worked with for eight years.",
-  "contact": "Bengaluru & Jaipur. Use Book a call, or write to us here."
- }
+ ],
+ "product_image": [
+  {
+   "id": "058f84a9-983f-4413-a0b1-ce436d2d5ca7",
+   "product_id": "0028831b-d343-4557-9ae1-f0e885fd2fec",
+   "image_key": "media/2026/12/4f2a3e184de24ec48e1fa4d79105d745.jpg",
+   "image_alt": "Pair of five-petal flower earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "c9bef759-0e5e-4098-acba-fd1bdc6ffe3a",
+   "product_id": "0254da63-26ae-481a-b2b1-9b4dfe257711",
+   "image_key": "media/2026/12/81e4270abf5b46428b707afd27757c31.jpg",
+   "image_alt": "Pair of open butterfly earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "dda39329-e726-48d9-859f-77470a1d08af",
+   "product_id": "06cd4c65-15de-4f7b-a450-a750b687eca0",
+   "image_key": "media/2026/12/b8e4cb25019647ca971116e9525a20f7.jpg",
+   "image_alt": "Chain bracelet with red cherries",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "98233976-0e9f-4f25-b9b2-e099c5c0b86c",
+   "product_id": "06cd4c65-15de-4f7b-a450-a750b687eca0",
+   "image_key": "media/2026/12/cfa6141c421f497e96c86b39b3e121ee.jpg",
+   "image_alt": "Chain bracelet with red cherries",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "48b4bf02-c71c-4586-b409-7afbf907b46b",
+   "product_id": "0d5b6e86-fa70-4c53-8a47-6f2f7ecef7cd",
+   "image_key": "media/2026/12/3e3608dbcb604625938069d32c90d841.jpg",
+   "image_alt": "Chain with a pink tulip pendant and green leaves",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "91961e83-23a2-4ad1-b08b-3291321f2d8c",
+   "product_id": "0d5b6e86-fa70-4c53-8a47-6f2f7ecef7cd",
+   "image_key": "media/2026/12/0a45ed6c8df14a5bbf910c81dc8b7b1c.jpg",
+   "image_alt": "Chain with a pink tulip pendant and green leaves",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "a51f676d-a911-436a-a6ed-a98ae4a27c40",
+   "product_id": "0e787c56-5d03-4d0c-bad4-1ffd78ebf935",
+   "image_key": "media/2026/12/9cc58558b9964da487e501ac18c643fd.jpg",
+   "image_alt": "Fine chain anklet with an infinity sign",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "b38077c7-0eea-4ebb-bf34-2a815e24081f",
+   "product_id": "0e787c56-5d03-4d0c-bad4-1ffd78ebf935",
+   "image_key": "media/2026/12/62a12fbbd27c4e39a1ed94d331096245.jpg",
+   "image_alt": "Fine chain anklet with an infinity sign",
+   "role": "worn",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "d773fa10-40f2-4591-83b8-514ca0782db6",
+   "product_id": "101446b5-9c92-4b33-9d59-abdc28d55e6b",
+   "image_key": "media/2026/12/92d549f9fe694baaaa8bbbbd6515d100.jpg",
+   "image_alt": "Pair of butterfly and ring earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "1c234ba5-29a7-4b44-a56d-cc40b2f99163",
+   "product_id": "1a296c62-105d-41ab-b007-7cb773bb335e",
+   "image_key": "media/2026/12/ff7f60c776d7487192f36256751fecc1.jpg",
+   "image_alt": "Fine chain bracelet with a square green stone",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "33516d38-5364-48c6-8755-a417143310ab",
+   "product_id": "1a296c62-105d-41ab-b007-7cb773bb335e",
+   "image_key": "media/2026/12/20aa26604dd14ee389dbe61f26556788.jpg",
+   "image_alt": "Fine chain bracelet with a square green stone",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "620b414c-3723-41ea-9abe-0de04ace1178",
+   "product_id": "1a7bbe49-76f1-4e9c-a654-a86ea4aa0326",
+   "image_key": "media/2026/12/c081d7de9961488486b9f346b8d25446.jpg",
+   "image_alt": "Kada with an open butterfly and a wavy band",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "a2535336-cbe7-4c2d-a7ad-633e3b1fe12d",
+   "product_id": "1b33cf25-c366-43b0-9848-6786a2f69d87",
+   "image_key": "media/2026/12/9c55652b897e462c94a0e21ba034ded7.jpg",
+   "image_alt": "Pair of dolphin earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "09d326c0-7076-4478-ac83-8f944eb62f8a",
+   "product_id": "1cfc7435-639c-4ea0-9c6b-daf7e899551e",
+   "image_key": "media/2026/12/cc461872859a4eeaa9992a526cbb6194.jpg",
+   "image_alt": "Bar link bracelet with a ridged heart",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "3c4a5804-8510-453d-85f9-317338f781b7",
+   "product_id": "1cfc7435-639c-4ea0-9c6b-daf7e899551e",
+   "image_key": "media/2026/12/1486c6bf2c164b39add936ee9ca895c9.jpg",
+   "image_alt": "Bar link bracelet with a ridged heart",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "533bac2d-f2c6-41b7-aebb-97ac6ec1fd97",
+   "product_id": "1d2e4cbb-bc07-4397-8a91-939b10be2f3a",
+   "image_key": "media/2026/12/05f9fbb78be5444192c311208394c72b.jpg",
+   "image_alt": "Pair of crown earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "c2875c26-7fa2-4d55-b052-05daee9d1fa0",
+   "product_id": "29a99221-e7e6-4e50-bb94-0c41d343958d",
+   "image_key": "media/2026/12/5fe64bd47e764eabadcb0a27ed9139c0.jpg",
+   "image_alt": "Kada with a line of open butterflies on a green leaf",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "fd201b7b-d55c-4efa-9439-9b1ef08f9662",
+   "product_id": "2f5642c9-5922-49d3-8ae4-d185f8a43f7b",
+   "image_key": "media/2026/12/67071beaf27e4a278f5a4925ab2c2353.jpg",
+   "image_alt": "Kada shaped like bamboo",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:18:31.502991+05:30"
+  },
+  {
+   "id": "d493ec35-0ee3-4349-b8de-8bfcea84f329",
+   "product_id": "32f52884-fff0-40b9-981c-3f74064238f3",
+   "image_key": "media/2026/12/cb7fcf868f0b40f8b6b5d54a649f0f66.jpg",
+   "image_alt": "Bracelet with a green heart-shaped stone on red satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:02:52.630538+05:30"
+  },
+  {
+   "id": "a0b52c9b-0b3b-41b8-9e31-4246a6b172e1",
+   "product_id": "34eb4f74-b7bd-4f26-a774-3f773d55f4cd",
+   "image_key": "media/2026/12/694d5ed921624e3ba6d597099def5fb6.jpg",
+   "image_alt": "Chain bracelet with three sparkling butterflies",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "f1607aed-45c7-4e09-af49-7b487ead2248",
+   "product_id": "34eb4f74-b7bd-4f26-a774-3f773d55f4cd",
+   "image_key": "media/2026/12/45de70503fec4454b498ecef1f053d72.jpg",
+   "image_alt": "Chain bracelet with three sparkling butterflies",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "a0efef39-6ba7-45f3-a039-aca8b7b47cd1",
+   "product_id": "3dac7cd6-75f6-4785-b35d-6df554552d70",
+   "image_key": "media/2026/12/5b76149d0f3f403a969f97871279144a.jpg",
+   "image_alt": "Kada with a butterfly inside a circle of clear stones",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "95250017-156d-4145-bd0c-b14b39c5bffe",
+   "product_id": "41bac3db-1a3f-4e44-a937-3c94b460829c",
+   "image_key": "media/2026/12/6d80a995d4e84bc5abe504ab84b0b316.jpg",
+   "image_alt": "Chain with a green tulip pendant",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "fa228569-fc3a-4c8e-92ea-a9ea9a87b9c5",
+   "product_id": "41bac3db-1a3f-4e44-a937-3c94b460829c",
+   "image_key": "media/2026/12/aa0f2e3ca63044938b6e920d12d119a8.jpg",
+   "image_alt": "Chain with a green tulip pendant",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "16721c5e-92f5-4e0c-8497-d3baf35a2a3d",
+   "product_id": "45d8ba40-081e-48d6-8e61-13d8c3b8f041",
+   "image_key": "media/2026/12/bc36dd913f174a1c8a263e9061709647.jpg",
+   "image_alt": "Kada with a leaf branch set with clear stones",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:16:22.878548+05:30"
+  },
+  {
+   "id": "cb5f2f4f-89f2-43d0-9510-2c6ab0f83b91",
+   "product_id": "4a2bd998-65e4-476a-b845-70808f024064",
+   "image_key": "media/2026/12/1469a84a79ec4462b2298bab63b7d59c.jpg",
+   "image_alt": "Bracelet with a pink heart-shaped stone on red satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:20:36.901122+05:30"
+  },
+  {
+   "id": "1a2edaa3-dc4d-4023-b023-57b7442c924d",
+   "product_id": "4b2ac192-218e-45a4-9d0f-5c226ab50647",
+   "image_key": "media/2026/12/a66cc1a7c665437f8be98a19967f572f.jpg",
+   "image_alt": "Pair of rose earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "bf289b43-e36b-43ba-ac85-ec2d2c0c2ec2",
+   "product_id": "4d7ec33e-074c-4573-aafa-4d2a111c5506",
+   "image_key": "media/2026/12/2f8aabb0ddbf4435aa8ea5f147f66b4c.jpg",
+   "image_alt": "Kada with circles of clear stones on a green leaf",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "a885b1fa-a061-4640-ab82-111db16ec27c",
+   "product_id": "4fc3aa00-a852-4d65-9396-3d1ad353247f",
+   "image_key": "media/2026/12/9258934bb93e45468e6d992b968562b6.jpg",
+   "image_alt": "Fine chain anklet with clear drops",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "867512f7-fbda-46ba-91f2-995b6a2d7f5f",
+   "product_id": "544617be-95ef-488a-972c-7c2bffa2020c",
+   "image_key": "media/2026/12/9c38c07cc045462abb3d32de15287af3.jpg",
+   "image_alt": "Twisted bracelet with a square green stone on red satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:19:50.358245+05:30"
+  },
+  {
+   "id": "658a1877-b294-46a8-9c81-f39ccdce76a7",
+   "product_id": "551bff00-f3f6-46fb-b180-edddf51bc03e",
+   "image_key": "media/2026/12/6f81dc267ee74aa9947a3cc33e1baa9d.jpg",
+   "image_alt": "Pair of oval cut-out earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "0b672826-7461-4268-8028-42766db7a497",
+   "product_id": "5eed13ab-6838-41ab-b273-ab1ac8891516",
+   "image_key": "media/2026/12/aae3cf1178894466b9db256fa4f2d877.jpg",
+   "image_alt": "Chain bracelet with hearts, bows and clear stones",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:07:55.312036+05:30"
+  },
+  {
+   "id": "8aa4e69b-81d7-4608-98e7-5a9dbe36a27b",
+   "product_id": "5eed13ab-6838-41ab-b273-ab1ac8891516",
+   "image_key": "media/2026/12/e5c1117d00034c49bf17748e2901dc07.jpg",
+   "image_alt": "Chain bracelet with hearts, bows and clear stones",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T12:07:55.312036+05:30"
+  },
+  {
+   "id": "277040fc-ec48-4dc3-a85d-5ef75c7de356",
+   "product_id": "5ef633d7-9d5d-48f9-9020-1c5467468c3c",
+   "image_key": "media/2026/12/35a2683df73a4f299f46fb97c19e6aa3.jpg",
+   "image_alt": "Fine chain anklet with round dark green drops",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "f460c2a1-b440-49be-ad62-c3c1621ca421",
+   "product_id": "5ef633d7-9d5d-48f9-9020-1c5467468c3c",
+   "image_key": "media/2026/12/90b878ef02a14be58b044639bab6e2ae.jpg",
+   "image_alt": "Fine chain anklet with round dark green drops",
+   "role": "worn",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "403cfccf-8bde-4322-b8a5-2505940a8703",
+   "product_id": "63ffe0e7-357b-4430-9e0e-04fff62dae7d",
+   "image_key": "media/2026/12/f4e05e90ddd547a3bacbb16f9b9d5476.jpg",
+   "image_alt": "Fine chain anklet with clear tulips",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "27c5ef64-8ace-46b2-83e0-1c5f90be790b",
+   "product_id": "63ffe0e7-357b-4430-9e0e-04fff62dae7d",
+   "image_key": "media/2026/12/07caf0f7f2834bb29d1aa719bafd167c.jpg",
+   "image_alt": "Fine chain anklet with clear tulips",
+   "role": "worn",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "552d0bb0-8d7e-4810-a5f2-367158a69267",
+   "product_id": "6570d9b3-87e6-46ce-849f-aa2d359ed71a",
+   "image_key": "media/2026/12/e94963890f1341d7a0a11d334f8ada42.jpg",
+   "image_alt": "Kada shaped like a bent nail with clear stones",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:18:06.363549+05:30"
+  },
+  {
+   "id": "7501c143-968b-4e6c-86a7-367142deef56",
+   "product_id": "657dec10-64e1-4f16-9c36-bfd784506510",
+   "image_key": "media/2026/12/a44b90606817403b916c1a6d3ffce4ac.jpg",
+   "image_alt": "Open band kada with bars of clear stones",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:17:24.874066+05:30"
+  },
+  {
+   "id": "75591433-ed7a-4252-ae39-3bc23396000b",
+   "product_id": "6d181155-3569-4ab5-96dc-604b75ff645a",
+   "image_key": "media/2026/12/9173616b615448a88c1361c533a41a46.jpg",
+   "image_alt": "Open bracelet with a round black centre on red satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:20:18.088781+05:30"
+  },
+  {
+   "id": "aaed6c02-24e2-4e9b-b5ca-814d58fb4211",
+   "product_id": "6eabb23c-eece-483a-a8bb-0fd945e6608c",
+   "image_key": "media/2026/12/8ec3b151878a4b33beafd8874246a4d8.jpg",
+   "image_alt": "Fine chain anklet with red and green tulips",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:49:50.508418+05:30"
+  },
+  {
+   "id": "3ac869ad-9d26-4e4d-ae9a-56c6ea72d22a",
+   "product_id": "6eabb23c-eece-483a-a8bb-0fd945e6608c",
+   "image_key": "media/2026/12/856cb7cd70e34973aa2847470630b6aa.jpg",
+   "image_alt": "Fine chain anklet with red and green tulips",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:49:50.508418+05:30"
+  },
+  {
+   "id": "0384e6a6-9a1a-4cb7-b9c3-d1e0c80212c4",
+   "product_id": "700bd782-a69f-4180-8492-d8c63416e11e",
+   "image_key": "media/2026/12/9bcb1f3f9bef445cb9f41b3e1194fc24.jpg",
+   "image_alt": "Kada with a line of deep red stones",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:17:07.085606+05:30"
+  },
+  {
+   "id": "ffb793f5-0351-4f9c-aa77-f1695116e7a8",
+   "product_id": "7183e2a0-ae05-4210-953a-143169050b67",
+   "image_key": "media/2026/12/0812fc8e1cf84d39a45287bc05f86fc6.jpg",
+   "image_alt": "Pair of open dragonfly earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "e7c935f7-77bd-4f16-aad5-1a443c174f9f",
+   "product_id": "72c68333-4a81-48a6-8534-7d4f0a12def3",
+   "image_key": "media/2026/12/15724070b16d450185309f30b61a5123.jpg",
+   "image_alt": "Bracelet with red tulips and green leaves",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "3b86d1bd-78fb-43a9-ae65-7bb1df815c48",
+   "product_id": "72c68333-4a81-48a6-8534-7d4f0a12def3",
+   "image_key": "media/2026/12/0836a7905b7b46058952cc3243ff0caf.jpg",
+   "image_alt": "Bracelet with red tulips and green leaves",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "038e1321-79aa-4e1b-9588-a90ff8542306",
+   "product_id": "73230576-c157-4e7d-9780-27e9247a75de",
+   "image_key": "media/2026/12/c6b1f8719f054bfb854c68318a01954a.jpg",
+   "image_alt": "Anklet with a row of beads and blue evil eye drops",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "ad352b97-d1bc-4e21-9de9-9eca0debf5d1",
+   "product_id": "73230576-c157-4e7d-9780-27e9247a75de",
+   "image_key": "media/2026/12/467a236aeb79476c83e85623d312bcb4.jpg",
+   "image_alt": "Anklet with a row of beads and blue evil eye drops",
+   "role": "worn",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "a4760a12-5d4f-4cba-85ed-171de1f34528",
+   "product_id": "73d1dd4e-aa59-4fe7-8818-ffed8fb0a085",
+   "image_key": "media/2026/12/59a696825c2e405abd470083865fa435.jpg",
+   "image_alt": "Pair of heart key earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "4e7a101f-6a91-40ff-80fc-d739a9e5887d",
+   "product_id": "77dd0de8-39a7-48e0-ba3f-712e6103770f",
+   "image_key": "media/2026/12/3379c034d9674061aa55adca40f88849.jpg",
+   "image_alt": "Pair of two dolphins earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "2b08a066-16ac-423c-8793-bf116e7df0c9",
+   "product_id": "7be40944-d8ce-4950-877b-624a78f509c8",
+   "image_key": "media/2026/12/429af539faa2482796f8e51d71fc22a5.jpg",
+   "image_alt": "Fine chain anklet with green clovers and pearly beads",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "0fc3114d-f9d2-401b-927e-bfde20cc7704",
+   "product_id": "7be40944-d8ce-4950-877b-624a78f509c8",
+   "image_key": "media/2026/12/981b72af1d1b48f08b138e1f8fdb4a94.jpg",
+   "image_alt": "Fine chain anklet with green clovers and pearly beads",
+   "role": "worn",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "96ace397-f312-4db8-b010-06bce75a70da",
+   "product_id": "7d14382e-0c4a-4d08-b8f2-62223704a301",
+   "image_key": "media/2026/12/24fd6904416344958bf3420306dc0c02.jpg",
+   "image_alt": "Kada with open and sparkling hearts on a green leaf",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "e1997df0-52c1-4991-9666-a78349ecc4b2",
+   "product_id": "7fad74aa-e0a0-41db-a04a-46df890eaffa",
+   "image_key": "media/2026/12/1f1ec472db10499db31640970ab993bb.jpg",
+   "image_alt": "Pair of round leaf earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "4ae6e0f9-f2cf-4f1a-a4ca-5fd8538d851d",
+   "product_id": "82ca013a-f904-419a-888e-1bd8cab05283",
+   "image_key": "media/2026/12/44e714caf9bd4f0190ef4e7f8f660f69.jpg",
+   "image_alt": "Bracelet with clear tulips",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "b8849cba-ed88-40c9-8d15-376f34fc11c0",
+   "product_id": "82ca013a-f904-419a-888e-1bd8cab05283",
+   "image_key": "media/2026/12/ccec8ee629ab4eb1bb5d7b0e5d833c30.jpg",
+   "image_alt": "Bracelet with clear tulips",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "bf8bce0e-2ee6-48d6-a98d-4aaaa027a432",
+   "product_id": "8aa8c37e-0f5f-4232-bf44-f7d30af925f4",
+   "image_key": "media/2026/12/85854e8f3f69472ba55695a20b441a90.jpg",
+   "image_alt": "Kada with butterflies and a line of clear stones",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "d88324e4-80b0-4283-8226-6857065d9673",
+   "product_id": "8e2cb701-26bd-487a-8a4d-a3a32887eaa4",
+   "image_key": "media/2026/12/bf12cdc0fc6a42298baff49ae322c4e9.jpg",
+   "image_alt": "Chain with a red tulip pendant and green leaves",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "23e9c778-7239-4f9d-a84d-7c4742caac60",
+   "product_id": "8e2cb701-26bd-487a-8a4d-a3a32887eaa4",
+   "image_key": "media/2026/12/d5a5ac79221c48beb5c50892a9522106.jpg",
+   "image_alt": "Chain with a red tulip pendant and green leaves",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "c5d7e933-276b-4aa1-be4e-84740c3e75d2",
+   "product_id": "92fec85f-ff01-4d50-a2f3-17f56c826462",
+   "image_key": "media/2026/12/54cb25b826b840b19f5a8e921222591b.jpg",
+   "image_alt": "Pair of wheel earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "865c6608-a043-4e59-8b84-e6758dc3086f",
+   "product_id": "93ec6015-2485-49ff-adec-8303fdb754b4",
+   "image_key": "media/2026/12/2d7d4928fb8d418faf1831bbc1ff471b.jpg",
+   "image_alt": "Fine chain anklet with a small infinity sign",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "143b96dd-268e-4a6d-abd1-dfff5120695e",
+   "product_id": "93ec6015-2485-49ff-adec-8303fdb754b4",
+   "image_key": "media/2026/12/b1f5f7f730d840c8aadc88225687b1e2.jpg",
+   "image_alt": "Fine chain anklet with a small infinity sign",
+   "role": "worn",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "60bd9db7-7b46-47d7-8c3d-51cbf4fabbdd",
+   "product_id": "9d729172-6b90-4bbb-ac02-7b7e80dc6047",
+   "image_key": "media/2026/12/76e285014a8c41f6b7dcca7b49bcc618.jpg",
+   "image_alt": "Chain bracelet with three red clovers",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "6eb61c2d-6485-4db5-9514-4e68d98af7e6",
+   "product_id": "9d729172-6b90-4bbb-ac02-7b7e80dc6047",
+   "image_key": "media/2026/12/e0a9c4158e0d40818712f7b24323dab8.jpg",
+   "image_alt": "Chain bracelet with three red clovers",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "0a867955-89a2-4db1-925d-286f8b54add2",
+   "product_id": "9dc21030-31be-41bd-82d2-b99cfeba0c21",
+   "image_key": "media/2026/12/49b07205c6854442b2dfd030f37200e6.jpg",
+   "image_alt": "Pair of sun earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "8107735f-eacd-4236-b356-429019cb5b91",
+   "product_id": "a182b6a3-e14a-4aed-85f3-7f1591b2f184",
+   "image_key": "media/2026/12/534b2a5b6568419fae385604b9e4c1e1.jpg",
+   "image_alt": "Kada with two butterflies on a green leaf",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "d6b19846-952a-4be1-a6f4-1618b9e5e320",
+   "product_id": "a2d0e03a-9a9b-41c2-bf89-7e42ca378e4a",
+   "image_key": "media/2026/12/da21e356da0147a08caa8a0fe4efda24.jpg",
+   "image_alt": "Twisted kada with evil eye beads",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:18:49.441203+05:30"
+  },
+  {
+   "id": "9fe11298-449a-49fc-820d-f430b637187e",
+   "product_id": "a69eea37-f645-4599-83cd-dac32f48592f",
+   "image_key": "media/2026/12/c36b8c29f51f4a88b3033d158db9a66e.jpg",
+   "image_alt": "Chain with a pale pink tulip pendant and purple leaves",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "3b7974b2-b67c-47e9-bfcd-1cb8b25bdb45",
+   "product_id": "a69eea37-f645-4599-83cd-dac32f48592f",
+   "image_key": "media/2026/12/ec89b31b90fd4a4fa159e8b8c226f109.jpg",
+   "image_alt": "Chain with a pale pink tulip pendant and purple leaves",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "680d6b59-3680-46a4-80e9-611747d52890",
+   "product_id": "a7160760-8621-4225-a475-f5b0230c6325",
+   "image_key": "media/2026/12/230b33e2d1e449ff809ad227a3fec1cc.jpg",
+   "image_alt": "Pair of butterfly earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "4ebb36b4-f0f2-4417-8adf-61dab69418bb",
+   "product_id": "aa94230a-1580-4715-a287-70dcbb4e422f",
+   "image_key": "media/2026/12/d717e35c36b04b36b0b63835aabfea93.jpg",
+   "image_alt": "Fine chain anklet with pink tulips and green leaves",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "64dba648-858d-44d6-a8c4-0d4bd2446f21",
+   "product_id": "aa94230a-1580-4715-a287-70dcbb4e422f",
+   "image_key": "media/2026/12/9f5aecac778345c9b8cf5a07bab36022.jpg",
+   "image_alt": "Fine chain anklet with pink tulips and green leaves",
+   "role": "worn",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "1623154d-552b-4abb-9ea3-6dfb3673d816",
+   "product_id": "b074d79f-6514-4bee-8c53-0852bb82b1d1",
+   "image_key": "media/2026/12/d5ade0b4917c4ee9872fc22bcd71517a.jpg",
+   "image_alt": "Pair of double star earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "05d21d23-3c6a-416f-8e69-dbc82d4867ca",
+   "product_id": "b579e25c-98fc-4f71-a9b3-fd1198b318ff",
+   "image_key": "media/2026/12/6fddf2a3c9de4a768400a9fc3002917d.jpg",
+   "image_alt": "Bracelet with purple and pale yellow tulips",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "1e4bbb82-927c-42bd-9a61-f9693c389548",
+   "product_id": "b579e25c-98fc-4f71-a9b3-fd1198b318ff",
+   "image_key": "media/2026/12/d53486e65fba414bb1c9e6d9b1e15217.jpg",
+   "image_alt": "Bracelet with purple and pale yellow tulips",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "43e55e32-a778-4193-8d3c-043df1426c98",
+   "product_id": "c0496672-21df-45ed-b305-e8dfe168c606",
+   "image_key": "media/2026/12/bc86e067d2d749de9180edf99d6b278c.jpg",
+   "image_alt": "Slim ridged kada with a butterfly on a green leaf",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "f779071a-5552-416b-af3b-8fe9e6c36696",
+   "product_id": "c3233d08-ace3-4ed6-965c-1f8be330bc13",
+   "image_key": "media/2026/12/cda1cf9bf35c472a91aff94abb8b91ce.jpg",
+   "image_alt": "Chain with a red tulip pendant",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "7c83b975-46b6-41a7-a758-7507a38665e3",
+   "product_id": "c3233d08-ace3-4ed6-965c-1f8be330bc13",
+   "image_key": "media/2026/12/bbfc0b5a09964784915b284dfff81111.jpg",
+   "image_alt": "Chain with a red tulip pendant",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "73d7e261-3756-4401-8858-bc137044c8cc",
+   "product_id": "c3a92de7-6f1d-4643-a0db-ff633b5e674e",
+   "image_key": "media/2026/12/38387b374544455981fc5691f5036f8a.jpg",
+   "image_alt": "Chain with a clear tulip pendant",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "99f74000-b4a0-4d9b-8816-e0a367fe0768",
+   "product_id": "c3a92de7-6f1d-4643-a0db-ff633b5e674e",
+   "image_key": "media/2026/12/5b069f9d0fe74482b78ffc0a5dcd83c7.jpg",
+   "image_alt": "Chain with a clear tulip pendant",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "78d6d7f2-9027-467e-822c-2c134035ae66",
+   "product_id": "caa52e62-8d70-41da-9325-2c172127da7b",
+   "image_key": "media/2026/12/75a66db381284c598b5e3c23db1b0703.jpg",
+   "image_alt": "Kada with a front covered in clear stones",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:16:44.391495+05:30"
+  },
+  {
+   "id": "359eee84-e18a-4e5e-8231-9d08cef980af",
+   "product_id": "d5ea83b2-c46e-4407-8f51-01d88f52291c",
+   "image_key": "media/2026/12/d72fb424cb46497cb7e95c9e1848489d.jpg",
+   "image_alt": "Pair of bow earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "f91e2dd1-75d4-422d-8b96-7ba3e359fdbf",
+   "product_id": "dc77d35d-e0db-4dcf-99c4-ef9c794c36df",
+   "image_key": "media/2026/12/48eac264474345a5b84ccd7ab6c2cc00.jpg",
+   "image_alt": "Slim kada with one butterfly on a green leaf",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "fb81e694-cf0a-4f88-903a-e37b846a02d7",
+   "product_id": "e0395859-83da-47d5-8597-875d44af2876",
+   "image_key": "media/2026/12/511db6d8ac8b43d7afc13aaae04cfb32.jpg",
+   "image_alt": "Crossover kada with a Greek key pattern",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:19:09.847532+05:30"
+  },
+  {
+   "id": "8d6e742d-6c2d-41f4-9d02-a7d34d914504",
+   "product_id": "e2e1a435-3645-4f0f-8d75-a838e7c84d61",
+   "image_key": "media/2026/12/553d0c1d2f9c454994a7fa69af28353a.jpg",
+   "image_alt": "Fine chain anklet with clear stones and small lilac leaves",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "8f3ad313-e242-40fb-8f79-61d768c7fa7d",
+   "product_id": "e2e1a435-3645-4f0f-8d75-a838e7c84d61",
+   "image_key": "media/2026/12/b814a3764b594eb38ec99d73ab47c6ce.jpg",
+   "image_alt": "Fine chain anklet with clear stones and small lilac leaves",
+   "role": "worn",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 1,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "da7e3133-8d0f-40ca-802f-a73f3b60f046",
+   "product_id": "e551b42a-d057-492d-bd74-4a952cd4adec",
+   "image_key": "media/2026/12/710573a83a5c452c916d82bb19b8e5d2.jpg",
+   "image_alt": "Pair of heartbeat earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "14a056f7-bb65-4002-8c21-db2837caa3dd",
+   "product_id": "e6b1981b-dce9-4e9d-a665-978ec3e2045f",
+   "image_key": "media/2026/12/caa32424b09e418194c5376e94c0f851.jpg",
+   "image_alt": "Pair of dragonfly earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "2c76201b-04a4-48c2-8751-033fd8162524",
+   "product_id": "f046c496-97bb-449f-b63d-28243d6d12fd",
+   "image_key": "media/2026/12/b6a3aa5f36a74f4baed00ad4724854fa.jpg",
+   "image_alt": "Pair of heart in heart earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "c193f5e7-2964-4f14-9942-43ed63507017",
+   "product_id": "f7313788-6eba-4025-ad8e-f23966272023",
+   "image_key": "media/2026/12/c8a733e1bb734427adb70d89fd66d9c0.jpg",
+   "image_alt": "Bracelet with a clear heart-shaped stone on red satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:19:27.333296+05:30"
+  },
+  {
+   "id": "11834fdf-0475-434b-b471-5ff414c7f1ae",
+   "product_id": "f87c3e72-6312-495c-bf78-df02508063df",
+   "image_key": "media/2026/12/c43760829ba6461cbcaeea6b69c6946c.jpg",
+   "image_alt": "Pair of layered heart earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "78631359-60f2-4771-a7e0-f695e07a8b66",
+   "product_id": "f8cb9ac8-7630-4a4d-9f01-c3e67101601c",
+   "image_key": "media/2026/12/96e325bd75d840b392b34cf806943c32.jpg",
+   "image_alt": "Pair of butterfly cluster earrings on cream satin",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T11:07:40.915555+05:30"
+  },
+  {
+   "id": "cd34058c-a1d8-4591-a637-3de592b357e3",
+   "product_id": "fc945fbd-90f6-4a8a-bc20-be0331cc113b",
+   "image_key": "media/2026/12/d471a731ff4847db9bcfe47c8d6c1d0a.jpg",
+   "image_alt": "Bamboo-shaped kada with black rings",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:16:05.014485+05:30"
+  },
+  {
+   "id": "0c35fdf8-2f71-412e-9773-559fbd2cdd8c",
+   "product_id": "ffa52f83-e089-4c32-9023-3957ed844570",
+   "image_key": "media/2026/12/84947cfbcb7b42adbff75fdbed52575b.jpg",
+   "image_alt": "Wide kada with floral openwork and lines of clear stones",
+   "role": "gallery",
+   "caption": null,
+   "aspect_ratio": null,
+   "sort_order": 0,
+   "created_at": "2026-12-30T12:03:09.887835+05:30"
+  }
+ ],
+ "collection": [
+  {
+   "id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "name": "The first twelve",
+   "slug": "the-first-twelve",
+   "description": null,
+   "image_key": null,
+   "image_alt": null,
+   "sort_order": 1,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  }
+ ],
+ "collection_product": [
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "8e2cb701-26bd-487a-8a4d-a3a32887eaa4",
+   "sort_order": 0
+  },
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "7d14382e-0c4a-4d08-b8f2-62223704a301",
+   "sort_order": 1
+  },
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "9d729172-6b90-4bbb-ac02-7b7e80dc6047",
+   "sort_order": 2
+  },
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "ffa52f83-e089-4c32-9023-3957ed844570",
+   "sort_order": 3
+  },
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "6eabb23c-eece-483a-a8bb-0fd945e6608c",
+   "sort_order": 4
+  },
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "32f52884-fff0-40b9-981c-3f74064238f3",
+   "sort_order": 5
+  },
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "72c68333-4a81-48a6-8534-7d4f0a12def3",
+   "sort_order": 6
+  },
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "9dc21030-31be-41bd-82d2-b99cfeba0c21",
+   "sort_order": 7
+  },
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "3dac7cd6-75f6-4785-b35d-6df554552d70",
+   "sort_order": 8
+  },
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "0d5b6e86-fa70-4c53-8a47-6f2f7ecef7cd",
+   "sort_order": 9
+  },
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "73230576-c157-4e7d-9780-27e9247a75de",
+   "sort_order": 10
+  },
+  {
+   "collection_id": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c",
+   "product_id": "f87c3e72-6312-495c-bf78-df02508063df",
+   "sort_order": 11
+  }
+ ],
+ "homepage_section": [
+  {
+   "id": "e7a402b0-ad77-41e3-b0ce-977e6468948b",
+   "type": "hero",
+   "name": "The quiet luxury of hand-set stones.",
+   "content": {
+    "card": {
+     "url": "/pages/the-makers",
+     "image": {
+      "alt": "Chain with a red tulip pendant",
+      "key": "media/2026/12/cda1cf9bf35c472a91aff94abb8b91ce.jpg"
+     },
+     "title": "Making of",
+     "length": "02 : 15"
+    },
+    "text": "Pieces made by hand, priced in plain rupees and meant to be worn for a decade.",
+    "image": {
+     "alt": "Kada with open and sparkling hearts on a green leaf",
+     "key": "media/2026/12/5527d3bf26944c8ab118c83bb4e4f4ea.jpg"
+    },
+    "title": "The quiet luxury *of*\nhand-set stones.",
+    "eyebrow": "The first collection",
+    "primary": {
+     "url": "/collections/the-first-twelve",
+     "label": "Shop the first collection"
+    },
+    "topLine": [
+     "Ponolir",
+     "Launched Dec 2026 · Chennai"
+    ],
+    "secondary": {
+     "url": "/pages/the-makers",
+     "label": "About the makers"
+    },
+    "bottomLine": [
+     "Made by hand",
+     "Anti-tarnish"
+    ]
+   },
+   "draft_content": null,
+   "sort_order": 10,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "c9198f0c-c8d4-43d4-9fbf-5948c3984f62",
+   "type": "ticker",
+   "name": "Moving banner",
+   "content": {
+    "dark": false,
+    "items": [
+     "Made by hand",
+     "Made one at a time",
+     "Anti-tarnish",
+     "Shipped from Chennai"
+    ]
+   },
+   "draft_content": null,
+   "sort_order": 20,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "3f27d5cf-abb6-4209-aad0-f1f4b95de55c",
+   "type": "category_grid",
+   "name": "Shop by category",
+   "content": {
+    "link": {
+     "url": "/shop",
+     "label": "View all"
+    },
+    "title": "Shop by *category*",
+    "eyebrow": "What we make",
+    "categoryIds": [
+     "3b4cfdac-4258-4332-9e03-a8683144d394",
+     "de97e196-33a3-495b-8943-58102f4e4998",
+     "c816c359-bac9-4620-9ec8-d389b10188cb",
+     "79cc79a2-2eeb-43e5-97d4-50b55ce20a4b",
+     "da67a394-a72b-4d2f-ad5f-8ccd49b737ec"
+    ]
+   },
+   "draft_content": null,
+   "sort_order": 30,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "c056a1cd-637f-404a-b4a4-1a6f3c137650",
+   "type": "product_rail",
+   "name": "New arrivals",
+   "content": {
+    "link": {
+     "url": "/new-arrivals",
+     "label": "See all new"
+    },
+    "limit": 4,
+    "title": "New *arrivals*",
+    "eyebrow": "This week",
+    "background": "pearl"
+   },
+   "draft_content": null,
+   "sort_order": 40,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "3c581bd0-f0cc-4960-a6c5-18c865b6d55f",
+   "type": "story",
+   "name": "Our edit",
+   "content": {
+    "link": {
+     "url": "/collections/the-first-twelve",
+     "label": "See the full edit"
+    },
+    "text": "Our edit is a tight set of shapes we return to each season — tulips, butterflies and hearts. Each piece passes through four hands before it ships.",
+    "title": "Everyday pieces,\n*made to last*\nlonger than a season.",
+    "images": [
+     {
+      "alt": "Chain with a red tulip pendant and green leaves",
+      "key": "media/2026/12/bf12cdc0fc6a42298baff49ae322c4e9.jpg"
+     },
+     {
+      "alt": "Chain bracelet with three red clovers",
+      "key": "media/2026/12/76e285014a8c41f6b7dcca7b49bcc618.jpg"
+     }
+    ],
+    "eyebrow": "Our edit"
+   },
+   "draft_content": null,
+   "sort_order": 50,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "a374ea1e-db7b-45a8-a468-372e83d68413",
+   "type": "image_band",
+   "name": "The stones",
+   "content": {
+    "image": {
+     "alt": "Kada with circles of clear stones on a green leaf",
+     "key": "media/2026/12/c032070f27ae470ebf2c7f11d4b397f3.jpg"
+    },
+    "title": "*Every piece,*\nset by hand.",
+    "eyebrow": "The stones"
+   },
+   "draft_content": null,
+   "sort_order": 60,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "40555f35-c84a-4e21-b001-dae33151d405",
+   "type": "product_rail",
+   "name": "The first twelve",
+   "content": {
+    "link": {
+     "url": "/collections/the-first-twelve",
+     "label": "See all twelve"
+    },
+    "limit": 4,
+    "title": "The first *twelve*",
+    "eyebrow": "Launch collection",
+    "background": "blush",
+    "collectionId": "11ff8a77-63cb-4998-bbcc-4c5b6997f96c"
+   },
+   "draft_content": null,
+   "sort_order": 70,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "dadb8bfe-747e-478f-a16a-4b762c9904ec",
+   "type": "offers",
+   "name": "Pieces on offer",
+   "content": {
+    "link": {
+     "url": "/offers",
+     "label": "Shop all offers"
+    },
+    "note": "Offers valid until 31 March 2027.",
+    "limit": 4,
+    "title": "Pieces on *offer*",
+    "eyebrow": "Limited time"
+   },
+   "draft_content": null,
+   "sort_order": 80,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "294040eb-a498-4cec-82fb-e21320e99851",
+   "type": "occasions",
+   "name": "Shop by moment",
+   "content": {
+    "tiles": [
+     {
+      "image": {
+       "alt": "Fine chain bracelet with a square green stone",
+       "key": "media/2026/12/ff7f60c776d7487192f36256751fecc1.jpg"
+      },
+      "title": "Everyday",
+      "occasion": "everyday",
+      "linkLabel": "Shop everyday"
+     },
+     {
+      "image": {
+       "alt": "Bracelet with a green heart-shaped stone on red satin",
+       "key": "media/2026/12/af791637931c4efd8860093160c38267.jpg"
+      },
+      "title": "Gifting",
+      "occasion": "gifting",
+      "linkLabel": "Find a gift"
+     },
+     {
+      "image": {
+       "alt": "Kada with a leaf branch set with clear stones",
+       "key": "media/2026/12/1a8ed5ddec6e48f1afd7b3bfe9152251.jpg"
+      },
+      "title": "Bridal",
+      "occasion": "bridal",
+      "linkLabel": "The bridal edit"
+     }
+    ],
+    "title": "Shop by *moment*",
+    "eyebrow": "For every occasion",
+    "background": "pearl"
+   },
+   "draft_content": null,
+   "sort_order": 90,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "877a80ae-e5a9-420e-bdc7-78e14c06a6f6",
+   "type": "commitments",
+   "name": "Three things we commit to",
+   "content": {
+    "text": "Three things to know about every Ponolir piece.",
+    "image": {
+     "alt": "Kada shaped like bamboo",
+     "key": "media/2026/12/6cc5d7bdcce04928b4214e03c2aedad1.jpg"
+    },
+    "items": [
+     {
+      "text": "A strong steel that resists rust and everyday moisture. It is not gold or silver.",
+      "title": "316 stainless steel"
+     },
+     {
+      "text": "Made to resist darkening and fading in everyday wear. Keep it away from perfume, chlorine and salt water, and wipe it dry.",
+      "title": "Anti-tarnish"
+     },
+     {
+      "text": "Small differences between two pieces are normal. They come from the hands that made them.",
+      "title": "Mostly made by hand"
+     }
+    ],
+    "title": "Made *carefully,*\nto wear every day.",
+    "eyebrow": "What it is made of"
+   },
+   "draft_content": null,
+   "sort_order": 100,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "5e1f116b-7fce-4bc9-add7-57071f30a2cb",
+   "type": "ticker",
+   "name": "Closing banner",
+   "content": {
+    "dark": true,
+    "items": [
+     "Ponolir",
+     "Launched 2026",
+     "Ponolir",
+     "Chennai",
+     "Ponolir",
+     "Anti-tarnish Jewellery"
+    ]
+   },
+   "draft_content": null,
+   "sort_order": 110,
+   "is_active": true,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  }
+ ],
+ "page": [
+  {
+   "id": "6e8c06e7-b6c9-444b-95e2-c71b632e4772",
+   "title": "Care",
+   "slug": "care",
+   "body": "Wipe with a dry cotton cloth after wear. Keep away from perfume, chlorine and salt water.",
+   "status": "published",
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "9ba51a13-110c-4eae-8e8e-6a0302aaaa00",
+   "title": "Contact",
+   "slug": "contact",
+   "body": "Chennai. Use Book a call, or write to us here.",
+   "status": "published",
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "7db58a47-9759-44c5-97f1-4323ab464aba",
+   "title": "Hallmarking",
+   "slug": "hallmarking",
+   "body": "Every gold piece carries a BIS HUID, a six-character code laser-marked on the piece. Certificates for diamonds above 0.20 ct ship with the piece.",
+   "status": "draft",
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "44800f5d-9da5-4d8d-b35b-48dc50884c30",
+   "title": "Privacy",
+   "slug": "privacy",
+   "body": "[DRAFT. Please check every line, and replace the words in square brackets.]\n\nThis page explains what we know about you, why, and what you can ask us to do.\n\n## What we keep\n\n- Your account: your name, email address and phone number.\n- Your addresses, to deliver your orders.\n- Your orders: what you bought, what you paid, and where it was sent.\n- The pieces you saved, and the pieces in your bag.\n- Messages and call requests you send us.\n- Your email address, if you sign up for our newsletter.\n\n## What we do not keep\n\nYour location. If you press \"Use my location\" while you add an address, we use it once to find your city and pincode, and do not save it.\n\nYour card, UPI and bank details go directly to Razorpay. They never reach us.\n\n## Why we use it\n\nWe use your details to sign you in, take and deliver your orders, answer you, send news about your order, and keep the records the law asks for. We send the newsletter only if you signed up for it.\n\n## Who else sees it\n\n- Razorpay, to take your payment and make refunds.\n- The courier, who needs your name, phone number and address.\n- The companies that send our emails and run our website for us.\n- The authorities, when the law requires it.\n\nWe do not sell your details, and we do not use advertising trackers.\n\n## Cookies\n\nWe use one cookie to keep you signed in. Your browser also remembers your bag. We do not follow you on other websites.\n\n## How long we keep it\n\nWe keep your account until you ask us to delete it. We keep orders for as long as tax and other laws require, even after your account is deleted.\n\n## What you can ask\n\nWrite to us to see your details, correct them, delete your account, or stop the newsletter. You can also change your name and addresses yourself in your account.\n\n## Questions and complaints\n\nWrite to our grievance officer: [name], [email], [phone].\n\nLast changed: [date]",
+   "status": "draft",
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "71b18689-a04c-412b-a590-ac1efd99f7bb",
+   "title": "Cancellation and refunds",
+   "slug": "returns",
+   "body": "[DRAFT. Please check every line, and replace the words in square brackets.]\n\nEvery order is packed carefully. Please read this before you buy.\n\n## Cancelling an order\n\n- Before you pay, you can cancel the order yourself under Account, Your orders. An order that is not paid within 30 minutes is cancelled automatically.\n- After you pay, write to us as soon as you can. If the parcel has not been sent yet, we cancel the order and return the full amount.\n- Once the parcel has been sent, the order can no longer be cancelled.\n\n## Returns\n\nWe do not take back or exchange a piece because you changed your mind. Please look at the photos, the size and the description before you buy.\n\n## If something is wrong\n\nIf your piece arrives damaged or faulty, or is not the piece you ordered, write to us within [3] days of delivery. Send your order number and clear photos of the piece and the packing. We will send a replacement, or return the full amount including delivery if we cannot replace it. You do not pay for sending it back.\n\nIf your parcel is lost on the way, we send it again or return the full amount.\n\n## How refunds are paid\n\nWe start the refund within [2] working days after we agree to it. It goes back to the card, UPI account or bank account you paid with. Banks usually need another 5 to 7 working days to show it.\n\n## Write to us\n\nEmail: [shop email]\nPhone: [shop phone]",
+   "status": "draft",
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "c7e8021e-0b16-47e1-809c-07e7944ab5d6",
+   "title": "Shipping",
+   "slug": "shipping",
+   "body": "We deliver across India. The delivery charge is shown at checkout, before you pay. Every piece ships from Chennai.",
+   "status": "published",
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "ea8de5ad-0ae7-4b22-b17f-ec165e5ae8c9",
+   "title": "Size guide",
+   "slug": "size-guide",
+   "body": "Our rings use Indian ring sizes. If you are between two sizes, or not sure, book a call and we will help you measure.",
+   "status": "published",
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "8efcd559-7204-47f0-95a2-20fd31aa2dd3",
+   "title": "Terms",
+   "slug": "terms",
+   "body": "[DRAFT. Please check every line, and replace the words in square brackets.]\n\nThese terms apply when you use this website or buy from it.\n\n## Who we are\n\nPonolir is run by [full name of the owner], [full address with pincode].\n\nEmail: [shop email]\nPhone: [shop phone]\n\n## Our pieces\n\nWe sell anti-tarnish fashion jewellery made of 316 stainless steel. Anti-tarnish means that it resists losing its colour, not that it never can. It is not gold, silver or diamond jewellery unless the page of a piece clearly says so. Pieces that are mostly made by hand can differ slightly from the photos and from each other. Colours can also look different on your screen.\n\n## Prices and payment\n\n- Prices are in Indian rupees. The delivery charge is added at checkout, and you see the full amount before you pay.\n- You pay online through Razorpay, our payment partner. We never see or keep your card or UPI details.\n- Your order is confirmed when the payment reaches us.\n- If a price is clearly a mistake, or a piece turns out not to be available, we tell you, cancel the order and return the full amount.\n\n## Your account\n\nYou need an account to buy. Please give a correct name, phone number and address, and never share your sign-in code with anyone. You must be 18 or older to buy, or have a parent or guardian buy for you.\n\n## Delivery\n\nWe deliver to addresses in India. See the Shipping page. We are not responsible for delays by the courier that we cannot control, but we will help you find your parcel.\n\n## Cancelling and refunds\n\nSee the page Cancellation and refunds.\n\n## Photos and words\n\nThe photos, words and designs on this website belong to Ponolir or are used with permission. Please do not copy them for business use without asking us.\n\n## Complaints\n\nWrite to our grievance officer: [name], [email], [phone]. We confirm that we received your complaint within 48 hours, and aim to solve it within one month.\n\n## Law\n\nIndian law applies to these terms. The courts in [city] decide disputes, except where the law gives you the right to go to another one.\n\nLast changed: [date]",
+   "status": "draft",
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  },
+  {
+   "id": "810d40bd-c8db-4384-b6dc-87dc94966ccb",
+   "title": "The makers",
+   "slug": "the-makers",
+   "body": "Each piece is made by hand and passes through four hands before it ships from Chennai.",
+   "status": "published",
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  }
+ ],
+ "site_setting": [
+  {
+   "id": 1,
+   "store_name": "Ponolir",
+   "company_name": "Ponolir",
+   "tagline": "Anti-tarnish jewellery in 316 stainless steel. Chennai.",
+   "phone": null,
+   "email": null,
+   "price_note": "Delivery charge added at checkout",
+   "trust_line": [
+    "316 stainless steel",
+    "Anti-tarnish",
+    "Mostly made by hand"
+   ],
+   "material_text": "The metal is 316 stainless steel, a strong steel that resists rust and everyday moisture. It is not gold or silver.\n\nAnti-tarnish: made to resist darkening and fading in everyday wear. No finish lasts forever, so take the piece off before you bathe, swim or use perfume, and wipe it dry with a soft cloth.\n\n316 stainless steel contains nickel. If your skin reacts to nickel, please ask us before you buy.",
+   "shipping_text": "We deliver across India. The delivery charge is shown at checkout.",
+   "newsletter_text": "One quiet note each month.",
+   "footer_menu": [
+    {
+     "links": [
+      {
+       "url": "/shop/earrings",
+       "label": "Earrings"
+      },
+      {
+       "url": "/shop/neckwear",
+       "label": "Neckwear"
+      },
+      {
+       "url": "/shop/wristwear",
+       "label": "Wristwear"
+      },
+      {
+       "url": "/shop/footwear",
+       "label": "Footwear"
+      },
+      {
+       "url": "/collections",
+       "label": "Collections"
+      }
+     ],
+     "heading": "Shop"
+    },
+    {
+     "links": [
+      {
+       "url": "/pages/size-guide",
+       "label": "Size guide"
+      },
+      {
+       "url": "/pages/care",
+       "label": "Care"
+      },
+      {
+       "url": "/pages/shipping",
+       "label": "Shipping"
+      },
+      {
+       "url": "/pages/returns",
+       "label": "Returns"
+      }
+     ],
+     "heading": "Help"
+    },
+    {
+     "links": [
+      {
+       "url": "/pages/the-makers",
+       "label": "The makers"
+      },
+      {
+       "url": "/pages/hallmarking",
+       "label": "Hallmarking"
+      },
+      {
+       "url": "/pages/contact",
+       "label": "Contact"
+      }
+     ],
+     "heading": "About"
+    },
+    {
+     "links": [
+      {
+       "url": "/pages/privacy",
+       "label": "Privacy"
+      },
+      {
+       "url": "/pages/terms",
+       "label": "Terms"
+      },
+      {
+       "url": "/pages/shipping",
+       "label": "Shipping"
+      }
+     ],
+     "heading": null
+    }
+   ],
+   "shipping_fee_paise": 5000,
+   "home_state": "Tamil Nadu",
+   "home_shipping_fee_paise": 4000,
+   "free_shipping_above_paise": null,
+   "gst_rate": 0.0,
+   "hsn_code": null,
+   "gstin": null,
+   "created_at": "2026-12-29T16:46:11.856989+05:30"
+  }
+ ]
 }

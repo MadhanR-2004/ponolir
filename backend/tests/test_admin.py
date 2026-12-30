@@ -89,9 +89,11 @@ async def test_a_new_category_and_product_reach_the_website(admin, web):
     sizes = [{"size": "S", "quantity": 0}, {"size": "L", "quantity": 3, "pricePaise": 1200000}]
     saved = ok(await admin.patch(path, json={"sizes": sizes}))
     assert saved["quantity"] == 3 and saved["images"][0]["key"] == images[0]["key"]
+    assert saved["weightGrams"] == 100 and ok(await admin.patch(path, json={"weightGrams": 85}))["weightGrams"] == 85
     detail = ok(await web.get("/products/leaf-pin"))
     assert [(s["available"], s["pricePaise"]) for s in detail["sizes"]] == [(False, 700000), (True, 1200000)]
     assert detail["hasMorePrices"] and detail["available"]
+    assert "weightGrams" not in detail  # only for the admin
 
     # a new name keeps the web address
     assert ok(await admin.patch(path, json={"name": "Fern Pin"}))["slug"] == "leaf-pin"
@@ -117,6 +119,9 @@ GOOD = {"name": "Test", "pricePaise": 100000}
         ({"salePricePaise": 100000}, "salePricePaise"),
         ({"pricePaise": None, "salePricePaise": 5}, "salePricePaise"),
         ({"quantity": -1}, "quantity"),
+        ({"weightGrams": 0}, "weightGrams"),
+        ({"weightGrams": 30001}, "weightGrams"),
+        ({"weightGrams": None}, "weightGrams"),
         ({"sizes": [{"size": "12", "quantity": 1}, {"size": "12", "quantity": 1}]}, "sizes"),
         ({"sizes": [{"size": "12"}]}, "sizes[0].quantity"),
         ({"sizes": [{"size": "12", "quantity": 1, "salePricePaise": 5}]}, "sizes[0].salePricePaise"),
@@ -220,7 +225,9 @@ async def test_collections_pages_and_settings(admin, web):
     ok(await admin.patch("/admin/settings", json={"phone": "98000 00009"}))
     assert ok(await web.get("/site"))["settings"]["phone"] == "+919800000009"
     assert (await admin.patch("/admin/settings", json={"email": "nope"})).json()["error"]["field"] == "email"
-    ok(await admin.patch("/admin/settings", json={"phone": old["phone"]}))
+    ok(await admin.patch("/admin/settings", json={"materialText": "Steel.\n\nNo gold."}))
+    assert ok(await web.get("/site"))["settings"]["materialText"] == "Steel.\n\nNo gold."
+    ok(await admin.patch("/admin/settings", json={"phone": old["phone"], "materialText": old["materialText"]}))
 
 
 async def test_every_admin_address_needs_an_admin(web, new_client, codes):

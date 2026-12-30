@@ -527,6 +527,91 @@
         }
       }
     },
+    "/api/v1/pincodes/{pincode}": {
+      "get": {
+        "tags": [
+          "Places"
+        ],
+        "summary": "Find Pincode",
+        "operationId": "find_pincode",
+        "parameters": [
+          {
+            "name": "pincode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{5}$",
+              "title": "Pincode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PincodeOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/pincodes/near": {
+      "post": {
+        "tags": [
+          "Places"
+        ],
+        "summary": "Pincodes Near",
+        "description": "POST, so that where a customer lives is never written in a log or kept by a cache.",
+        "operationId": "pincodes_near",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PositionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NearbyOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/enquiries": {
       "post": {
         "tags": [
@@ -1061,7 +1146,27 @@
           "Bag"
         ],
         "summary": "Show Cart",
+        "description": "With an address, the shipping is exact.",
         "operationId": "show_cart",
+        "parameters": [
+          {
+            "name": "addressId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Addressid"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1074,14 +1179,14 @@
             }
           },
           "4XX": {
-            "description": "Client Error",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorBody"
                 }
               }
-            }
+            },
+            "description": "Client Error"
           }
         }
       },
@@ -1092,14 +1197,14 @@
         "summary": "Add To Cart",
         "operationId": "add_to_cart",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CartIn"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -1113,14 +1218,14 @@
             }
           },
           "4XX": {
-            "description": "Client Error",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorBody"
                 }
               }
-            }
+            },
+            "description": "Client Error"
           }
         }
       }
@@ -4442,11 +4547,30 @@
           },
           "shippingPaise": {
             "type": "integer",
-            "title": "Shippingpaise"
+            "title": "Shippingpaise",
+            "description": "Without an address: the most it can be"
+          },
+          "shippingFromPaise": {
+            "type": "integer",
+            "title": "Shippingfrompaise",
+            "description": "The least it can be. The same as shippingPaise once the address is known"
           },
           "totalPaise": {
             "type": "integer",
             "title": "Totalpaise"
+          },
+          "addressId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Addressid",
+            "description": "The address these amounts are for"
           },
           "ready": {
             "type": "boolean",
@@ -4459,7 +4583,9 @@
           "items",
           "subtotalPaise",
           "shippingPaise",
+          "shippingFromPaise",
           "totalPaise",
+          "addressId",
           "ready"
         ],
         "title": "CartOut"
@@ -5950,6 +6076,32 @@
           "West Bengal"
         ],
         "title": "IndianState"
+      },
+      "NearbyOut": {
+        "properties": {
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "state": {
+            "$ref": "#/components/schemas/IndianState"
+          },
+          "pincodes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Pincodes",
+            "description": "The closest first. Often not exact, so the customer chooses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "city",
+          "state",
+          "pincodes"
+        ],
+        "title": "NearbyOut"
       },
       "NewsletterIn": {
         "properties": {
@@ -7501,6 +7653,51 @@
         ],
         "title": "PaymentStatus"
       },
+      "PincodeOut": {
+        "properties": {
+          "pincode": {
+            "type": "string",
+            "title": "Pincode"
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "state": {
+            "$ref": "#/components/schemas/IndianState"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pincode",
+          "city",
+          "state"
+        ],
+        "title": "PincodeOut"
+      },
+      "PositionIn": {
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "title": "PositionIn"
+      },
       "PretendIn": {
         "properties": {
           "gatewayOrderId": {
@@ -7590,6 +7787,10 @@
             "type": "integer",
             "title": "Quantity"
           },
+          "weightGrams": {
+            "type": "integer",
+            "title": "Weightgrams"
+          },
           "pricePaise": {
             "anyOf": [
               {
@@ -7665,6 +7866,7 @@
           "status",
           "sizes",
           "quantity",
+          "weightGrams",
           "pricePaise",
           "salePricePaise",
           "saleEndsAt",
@@ -8145,6 +8347,14 @@
             "description": "Added up automatically when there are sizes",
             "default": 0
           },
+          "weightGrams": {
+            "type": "integer",
+            "maximum": 30000.0,
+            "minimum": 1.0,
+            "title": "Weightgrams",
+            "description": "Of the packed parcel, for the delivery charge",
+            "default": 100
+          },
           "pricePaise": {
             "anyOf": [
               {
@@ -8288,6 +8498,13 @@
             "minimum": 0.0,
             "title": "Quantity",
             "description": "Added up automatically when there are sizes"
+          },
+          "weightGrams": {
+            "type": "integer",
+            "maximum": 30000.0,
+            "minimum": 1.0,
+            "title": "Weightgrams",
+            "description": "Of the packed parcel, for the delivery charge"
           },
           "pricePaise": {
             "anyOf": [
@@ -8895,6 +9112,17 @@
             "type": "array",
             "title": "Trustline"
           },
+          "materialText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Materialtext"
+          },
           "shippingText": {
             "anyOf": [
               {
@@ -8927,6 +9155,27 @@
           "shippingFeePaise": {
             "type": "integer",
             "title": "Shippingfeepaise"
+          },
+          "homeState": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IndianState"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "homeShippingFeePaise": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Homeshippingfeepaise"
           },
           "freeShippingAbovePaise": {
             "anyOf": [
@@ -8975,10 +9224,13 @@
           "email",
           "priceNote",
           "trustLine",
+          "materialText",
           "shippingText",
           "newsletterText",
           "footerMenu",
           "shippingFeePaise",
+          "homeState",
+          "homeShippingFeePaise",
           "freeShippingAbovePaise",
           "gstRate",
           "hsnCode",
@@ -9065,6 +9317,19 @@
             "maxItems": 6,
             "title": "Trustline"
           },
+          "materialText": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20000,
+                "pattern": "^[^\\x00]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Materialtext"
+          },
           "shippingText": {
             "anyOf": [
               {
@@ -9103,7 +9368,32 @@
             "type": "integer",
             "maximum": 1000000000000.0,
             "minimum": 0.0,
-            "title": "Shippingfeepaise"
+            "title": "Shippingfeepaise",
+            "description": "For every state, or for all but the home state"
+          },
+          "homeState": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IndianState"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Filled = this state has its own shipping price"
+          },
+          "homeShippingFeePaise": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Homeshippingfeepaise"
           },
           "freeShippingAbovePaise": {
             "anyOf": [

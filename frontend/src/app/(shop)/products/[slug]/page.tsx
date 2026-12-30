@@ -73,6 +73,7 @@ export default async function Product({ params }: Props) {
             </ul>
           )}
           {p.description && <Fold title="Description">{p.description}</Fold>}
+          {settings.materialText && <Fold title="Material">{settings.materialText}</Fold>}
           {p.careNotes && (
             <Fold title="Care" open>
               {p.careNotes}

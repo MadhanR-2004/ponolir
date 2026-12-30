@@ -14,7 +14,7 @@ type Props = Base &
   (
     | ({ as?: 'input' } & InputHTMLAttributes<HTMLInputElement>)
     | ({ as: 'textarea' } & TextareaHTMLAttributes<HTMLTextAreaElement>)
-    | { as: 'select'; options: Option[]; defaultValue?: string }
+    | { as: 'select'; options: Option[]; defaultValue?: string; value?: string; onChange?: (value: string) => void }
   );
 
 /** A labelled box with its own error message, announced by screen readers. */

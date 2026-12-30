@@ -8,6 +8,7 @@ from app.models.enums import ImageRole, Occasion, PublishStatus
 from app.schemas.base import (
     ApiModel,
     AspectRatio,
+    Grams,
     Image,
     ImageKey,
     LongText,
@@ -59,6 +60,7 @@ class ProductIn(ApiModel):
     status: PublishStatus = PublishStatus.draft
     sizes: list[SizeIn] = Field(default=[], max_length=50)
     quantity: Stock = Field(default=0, description="Added up automatically when there are sizes")
+    weight_grams: Grams = Field(default=100, description="Of the packed parcel, for the delivery charge")
     price_paise: Money | None = Field(default=None, description="Empty = price on request")
     sale_price_paise: Money | None = Field(default=None, description="Filled = on offer")
     sale_ends_at: AwareDatetime | None = None
@@ -134,6 +136,7 @@ class ProductAdminOut(Out):
     status: PublishStatus
     sizes: list[SizeIn]
     quantity: int
+    weight_grams: int
     price_paise: int | None
     sale_price_paise: int | None
     sale_ends_at: datetime | None

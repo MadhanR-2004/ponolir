@@ -52,13 +52,25 @@ function Order({ user, cart, started }: { user: UserOut; cart: CartOut; started:
   const payment = usePayment((number, paid) => router.replace(`/account/orders/${number}${paid ? '?paid=1' : ''}`));
 
   useEffect(() => {
-    void loadCart();
     void addresses().then(({ data }) => {
       setSaved(data ?? []);
       setChosen(data?.[0]?.id);
       if (!data) setErrors({ '': 'Your addresses could not be loaded. Please refresh the page.' });
     });
   }, []);
+
+  // The shipping depends on the address, so the amounts are asked for again whenever they are for another one.
+  const exact = !!chosen && cart.addressId === chosen;
+  useEffect(() => {
+    if (chosen && !exact) void loadCart(chosen).then((wrong) => wrong && setErrors({ '': wrong }));
+  }, [chosen, exact]);
+
+  function choose(id: string) {
+    started(undefined); // after a payment that did not start, back to the bag as it is now
+    setChosen(id);
+    setAdding(false);
+    setErrors({});
+  }
 
   /** The same order gets the same key, so pressing twice, or again after a lost connection, cannot order twice. */
   function keyFor(about: string) {
@@ -81,7 +93,7 @@ function Order({ user, cart, started }: { user: UserOut; cart: CartOut; started:
         await payment.pay(order.orderNumber);
       } else {
         setErrors(errorsFrom(error));
-        await loadCart();
+        await loadCart(chosen);
       }
     } catch {
       setErrors(errorsFrom(undefined));
@@ -106,10 +118,7 @@ function Order({ user, cart, started }: { user: UserOut; cart: CartOut; started:
                     type="radio"
                     name="address"
                     checked={a.id === chosen && !adding}
-                    onChange={() => {
-                      setChosen(a.id);
-                      setAdding(false);
-                    }}
+                    onChange={() => choose(a.id)}
                   />
                   <span>
                     <AddressLines a={a} />
@@ -123,9 +132,7 @@ function Order({ user, cart, started }: { user: UserOut; cart: CartOut; started:
                 cancel={saved.length ? () => setAdding(false) : undefined}
                 done={(a) => {
                   setSaved((now) => [a, ...(now ?? [])]);
-                  setChosen(a.id);
-                  setAdding(false);
-                  setErrors({});
+                  choose(a.id);
                 }}
               />
             ) : (
@@ -171,8 +178,8 @@ function Order({ user, cart, started }: { user: UserOut; cart: CartOut; started:
           </p>
         )}
         {cart.ready ? (
-          <button className="btn wide" disabled={waiting || adding || !chosen} onClick={buy}>
-            {waiting ? 'One moment' : `Pay ${rupees(cart.totalPaise)}`}
+          <button className="btn wide" disabled={waiting || adding || !exact} onClick={buy}>
+            {waiting ? 'One moment' : exact ? `Pay ${rupees(cart.totalPaise)}` : 'Pay'}
           </button>
         ) : (
           <Link href="/bag" className="btn wide">

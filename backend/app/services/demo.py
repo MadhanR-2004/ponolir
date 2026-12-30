@@ -1,104 +1,103 @@
-"""Fills an empty development shop with the products and photos from the design, using the admin's own services."""
+"""Copies the shop to the folder demo and back: products, photos, homepage, pages and settings.
+Customers, orders, messages and passwords are never part of it, because the folder is kept in git."""
 
 import json
-from datetime import datetime
+import re
 from pathlib import Path
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import storage
 from app.core.config import get_settings
-from app.models.content import ContentPage, HomepageSection
-from app.models.enums import PublishStatus
-from app.models.products import Category, Collection, Product
-from app.schemas.content import PagePatch
-from app.schemas.homepage import SectionPatch
-from app.schemas.products import CategoryPatch, ProductImageIn, ProductIn, SizeIn
-from app.services.categories import CategoryService
-from app.services.collections import CollectionService
-from app.services.homepage import HomepageService
-from app.services.products import ProductService
-from app.services.site import PageService
+from app.core.security import utcnow
+from app.db.base import Base
+from app.models.products import Product
 
 FOLDER = Path(__file__).parents[2] / "demo"
-FIRST = ["Petal Ring", "Thread Hoop", "Three-bead Chain", "Shalini Jhumka"]
+# In the order they are filled, so that every link finds its row
+TABLES = {
+    "category": "parent_id nulls first, sort_order, id",
+    "product": "created_at, id",
+    "product_image": "product_id, sort_order, id",
+    "collection": "sort_order, id",
+    "collection_product": "collection_id, sort_order, product_id",
+    "homepage_section": "sort_order, id",
+    "page": "slug",
+    "site_setting": "id",
+}
+PHOTO = re.compile(storage.KEY.pattern.strip("^$"))
 
 
-async def load_demo(db: AsyncSession) -> int:
-    if get_settings().is_production:
-        raise SystemExit("Demo products are for development only")
+def _columns(table: str) -> list[str]:
+    return [c.name for c in Base.metadata.tables[table].columns if c.name != "updated_at"]
+
+
+def _photos(rows: str) -> dict[str, str]:
+    """Every photo that is mentioned, with its file name in the folder."""
+    return {m[0]: m[0].rsplit("/", 1)[1] for m in PHOTO.finditer(rows)}
+
+
+async def save_demo(db: AsyncSession, folder: Path = FOLDER) -> tuple[int, int]:
+    shop = {}
+    for table, order in TABLES.items():
+        rows = await db.scalars(text(f"select to_jsonb(t) from {table} t order by {order}"))  # noqa: S608  (our own names)
+        shop[table] = [{c: row[c] for c in _columns(table)} for row in rows]
+    if not shop["product"]:
+        raise SystemExit("This shop has no products, so nothing was saved")
+    words = json.dumps(shop, indent=1, ensure_ascii=False)
+    photos = _photos(words)
+    files = {name: await storage.read(key) for key, name in photos.items()}
+
+    (folder / "photos").mkdir(parents=True, exist_ok=True)
+    for name, data in files.items():
+        (folder / "photos" / name).write_bytes(data)
+    for old in (folder / "photos").iterdir():
+        if old.name not in files:
+            old.unlink()
+    (folder / "demo.json").write_text(words + "\n", encoding="utf-8")
+    return len(shop["product"]), len(photos)
+
+
+async def what_is_here(db: AsyncSession) -> str:
+    """For the question that is asked before everything is deleted."""
+    count = """select (select count(*) from product), (select count(*) from orders),
+      (select count(*) from users where role = 'customer')"""
+    products, orders, customers = (await db.execute(text(count))).one()
+    return f"{products} products, {orders} orders and {customers} customers"
+
+
+async def replace_with_demo(db: AsyncSession, folder: Path = FOLDER) -> tuple[int, int]:
+    """Deletes everything except the admins, their sign-ins included, and fills the shop from the folder."""
+    s = get_settings()
+    if s.is_production or s.storage != "local":
+        raise SystemExit("This works only on your own computer, never on a real shop")
+    tables = ", ".join(t for t in Base.metadata.tables if t not in ("users", "user_session"))
+    await db.execute(text(f"truncate {tables}"))
+    await db.execute(text("delete from users where role = 'customer'"))
+    done = await load_demo(db, folder)  # commits, so a problem before this point changes nothing
+    wanted = _photos((folder / "demo.json").read_text(encoding="utf-8"))
+    for key in await storage.older_than(utcnow()):
+        if key not in wanted:
+            await storage.delete(key)
+    return done
+
+
+async def load_demo(db: AsyncSession, folder: Path = FOLDER) -> tuple[int, int]:
     if await db.scalar(select(func.count()).select_from(Product)):
         raise SystemExit("This shop already has products, so nothing was added")
-    demo = json.loads((FOLDER / "demo.json").read_text(encoding="utf-8"))
+    words = (folder / "demo.json").read_text(encoding="utf-8")
+    shop, photos = json.loads(words), _photos(words)
+    for key, name in photos.items():
+        await storage.save(key, storage.MIME[key.rsplit(".", 1)[1]], (folder / "photos" / name).read_bytes())
 
-    photos = {}
-    for name, alt in demo["photos"].items():
-        key = storage.new_key("image/jpeg")
-        await storage.save(key, "image/jpeg", (FOLDER / "photos" / f"{name}.jpg").read_bytes())
-        photos[name] = {"key": key, "alt": alt}
-
-    rows = {c.id: c for c in await db.scalars(select(Category))}
-    categories = {(f"{rows[c.parent_id].slug}/" if c.parent_id else "") + c.slug: c.id for c in rows.values()}
-    products, saved = ProductService(db), {}
-    for p in reversed(demo["products"]):  # the first in the file is added last, so it is the newest
-        price = p["price"] * 100 if p["price"] else None
-        offer = p["offerPercent"]
-        images = [ProductImageIn(**photos[n]) for n in p["photos"]]
-        if worn := p.get("worn"):
-            images.append(ProductImageIn(**photos[worn["photo"]], role="worn", caption=worn["caption"]))
-        made = await products.create(
-            ProductIn(
-                name=p["name"],
-                category_id=categories[p["category"]],
-                short_description=p["shortDescription"],
-                description=p["description"],
-                care_notes=demo["care"],
-                status=PublishStatus.published,
-                sizes=[
-                    SizeIn(
-                        size=s["size"], quantity=s["quantity"], price_paise=s["price"] * 100 if "price" in s else None
-                    )
-                    for s in p["sizes"]
-                ],
-                quantity=p["quantity"],
-                price_paise=price,
-                sale_price_paise=price * (100 - offer) // 100 if offer else None,
-                sale_ends_at=datetime.fromisoformat(demo["offerEnds"]) if offer else None,
-                is_new_arrival=p["newArrival"],
-                occasions=p["occasions"],
-                images=images,
-            )
-        )
-        saved[p["name"]] = made.id
-
-    others = [p["name"] for p in demo["products"] if p["firstTwelve"] and p["name"] not in FIRST]
-    twelve = await db.scalar(select(Collection.id).where(Collection.slug == "the-first-twelve"))
-    await CollectionService(db).set_products(twelve, [saved[n] for n in FIRST + others])
-
-    for slug, name in demo["categoryPhotos"].items():
-        image = {"image_key": photos[name]["key"], "image_alt": photos[name]["alt"]}
-        words = {"description": demo["categoryText"][slug]} if slug in demo["categoryText"] else {}
-        await CategoryService(db).update(categories[slug], CategoryPatch(**image, **words))
-
-    home = HomepageService(db)
-    for section in list(await db.scalars(select(HomepageSection))):
-        if extra := demo["homepage"].get(section.name):
-            content = dict(section.content)
-            if "image" in extra:
-                content["image"] = photos[extra["image"]]
-            if "images" in extra:
-                content["images"] = [photos[n] for n in extra["images"]]
-            if "card" in extra:
-                content["card"] = extra["card"] | {"image": photos[extra["card"]["image"]]}
-            if "tiles" in extra:
-                content["tiles"] = [
-                    t | {"image": photos[n]} for t, n in zip(content["tiles"], extra["tiles"], strict=True)
-                ]
-            await home.update(section.id, SectionPatch(content=content))
-            await home.publish(section.id)
-
-    for page in list(await db.scalars(select(ContentPage))):
-        if body := demo["pages"].get(page.slug):
-            await PageService(db).update(page.id, PagePatch(body=body, status=PublishStatus.published))
-    return len(saved)
+    for table in reversed(TABLES):  # the starting categories, homepage and settings make room
+        await db.execute(text(f"delete from {table}"))  # noqa: S608
+    for table in TABLES:
+        if rows := shop[table]:
+            # Columns that did not exist yet when the folder was saved keep their usual value.
+            names = ", ".join(c for c in _columns(table) if c in rows[0])
+            sql = f"insert into {table} ({names}) select {names} from jsonb_populate_recordset(null::{table}, :rows)"  # noqa: S608
+            await db.execute(text(sql), {"rows": json.dumps(rows)})
+    await db.commit()
+    return len(shop["product"]), len(photos)

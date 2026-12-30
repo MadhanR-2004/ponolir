@@ -11,7 +11,7 @@ from app.crud.orders import MAX_QUANTITY, AddressRepository, CartRepository, Ord
 from app.crud.products import ProductRepository
 from app.db.session import DB
 from app.models.content import SiteSetting
-from app.models.enums import PublishStatus
+from app.models.enums import IndianState, PublishStatus
 from app.models.orders import Address
 from app.models.products import Product
 from app.models.users import User
@@ -29,9 +29,17 @@ def option(p: Product, size: str | None) -> dict | None:
     return next((s for s in p.sizes if s["size"] == size), None)
 
 
-def shipping_for(subtotal: int, s: SiteSetting) -> int:
-    free = s.free_shipping_above_paise is not None and subtotal >= s.free_shipping_above_paise
-    return 0 if free or not subtotal else s.shipping_fee_paise
+def shipping_for(subtotal: int, s: SiteSetting, state: IndianState | None) -> tuple[int, int]:
+    """The least and the most that shipping can cost. Both are the same once the state is known."""
+    if not subtotal or (s.free_shipping_above_paise is not None and subtotal >= s.free_shipping_above_paise):
+        return 0, 0
+    home, other = s.home_shipping_fee_paise, s.shipping_fee_paise
+    if home is None:
+        return other, other
+    if state is None:
+        return min(home, other), max(home, other)
+    fee = home if state == s.home_state else other
+    return fee, fee
 
 
 def tax_inside(total: int, rate: float) -> int:
@@ -55,7 +63,9 @@ class CartService:
         rows, _ = await self.products.admin_rows(ids=list(ids))
         return {r["id"]: (r["image_key"], r["image_alt"]) for r in rows}
 
-    async def priced(self, wanted: list[Wanted], products: dict[uuid.UUID, Product], held: dict) -> CartOut:
+    async def priced(
+        self, wanted: list[Wanted], products: dict[uuid.UUID, Product], held: dict, address: Address | None = None
+    ) -> CartOut:
         """The bag at today's prices, with a clear reason next to everything that cannot be bought."""
         photos, lines = await self._photos(products), []
         for w in wanted:
@@ -91,12 +101,14 @@ class CartService:
                 )
             )
         subtotal = sum(x.price_paise * x.quantity for x in lines if not x.problem)
-        shipping = shipping_for(subtotal, await self.setting.must_get(1))
+        least, shipping = shipping_for(subtotal, await self.setting.must_get(1), address and address.state)
         return CartOut(
             items=lines,
             subtotal_paise=subtotal,
             shipping_paise=shipping,
+            shipping_from_paise=least,
             total_paise=subtotal + shipping,
+            address_id=address and address.id,
             ready=bool(lines) and not any(x.problem for x in lines),
         )
 
@@ -107,9 +119,10 @@ class CartService:
         """A visitor's bag. Nothing is saved."""
         return await self.priced(data.items, await self._find(data.items), {})
 
-    async def show(self, me: User) -> CartOut:
+    async def show(self, me: User, address_id: uuid.UUID | None = None) -> CartOut:
+        address = await AddressService(self.db).mine(me, address_id) if address_id else None
         rows = await self.repo.all(self.repo.model.user_id == me.id)
-        return await self.priced(rows, await self._find(rows), await self.orders.held(me.id))
+        return await self.priced(rows, await self._find(rows), await self.orders.held(me.id), address)
 
     async def add(self, me: User, data: CartIn) -> CartOut:
         """One piece from a product page, or the whole bag of a visitor who has just signed in.

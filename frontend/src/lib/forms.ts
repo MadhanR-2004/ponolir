@@ -17,6 +17,7 @@ function message(issue: z.core.$ZodIssue): string {
     case 'invalid_type':
     case 'invalid_value':
       if (Number.isNaN(issue.input)) return 'Enter a number, for example 24500';
+      if (typeof issue.input === 'number') return 'Enter a whole number';
       return issue.input === undefined || issue.input === null || issue.input === false
         ? 'This is required'
         : 'Choose one of the options';

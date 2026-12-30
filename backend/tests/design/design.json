@@ -1,0 +1,769 @@
+{
+ "photos": {
+  "trio-ring": "Three gold rings set with small stones",
+  "amber-earring": "Amber drop earring on a gold wire",
+  "daisy-pendant": "Daisy pendant on a fine chain",
+  "raw-stone-rings": "Rings set with raw stones",
+  "petal-ring": "Slim gold ring with a petal shape",
+  "turquoise-ring": "Gold ring with a turquoise stone",
+  "bead-flowers": "Bead jewellery laid among flowers",
+  "jhumka": "Gold jhumka earring with pearl drops"
+ },
+ "care": "Wipe with a dry cotton cloth after wear. Keep away from perfume, chlorine and salt water. Free annual cleaning at our Bengaluru atelier for the life of the piece.",
+ "offerEnds": "2027-03-31T18:29:59Z",
+ "products": [
+  {
+   "name": "Shalini Trio Ring",
+   "category": "rings/daily-wear",
+   "photos": [
+    "trio-ring",
+    "raw-stone-rings"
+   ],
+   "price": 38400,
+   "offerPercent": 20,
+   "sizes": [
+    {
+     "size": "11",
+     "quantity": 1
+    },
+    {
+     "size": "12",
+     "quantity": 1
+    },
+    {
+     "size": "13",
+     "quantity": 1
+    },
+    {
+     "size": "14",
+     "quantity": 1
+    }
+   ],
+   "quantity": 0,
+   "occasions": [
+    "gifting"
+   ],
+   "shortDescription": "Three slim bands, each with a hand-set stone.",
+   "description": "Three slim bands, each with a hand-set stone. Set with moss agate.",
+   "firstTwelve": true,
+   "newArrival": true
+  },
+  {
+   "name": "Amber Drop Earring",
+   "category": "earrings/drops",
+   "photos": [
+    "amber-earring"
+   ],
+   "price": 14900,
+   "offerPercent": 15,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "gifting",
+    "everyday"
+   ],
+   "shortDescription": "A single amber drop on a fine wire frame.",
+   "description": "A single amber drop on a fine wire frame. Set with citrine.",
+   "firstTwelve": true,
+   "newArrival": true
+  },
+  {
+   "name": "Daisy Pendant",
+   "category": "neckwear/pendants",
+   "photos": [
+    "daisy-pendant"
+   ],
+   "price": 22500,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "shortDescription": "A small daisy that sits close to the collarbone.",
+   "description": "A small daisy that sits close to the collarbone. Set with sapphire.",
+   "firstTwelve": true,
+   "newArrival": true
+  },
+  {
+   "name": "Stone-Set Trio",
+   "category": "rings/daily-wear",
+   "photos": [
+    "raw-stone-rings"
+   ],
+   "price": 54000,
+   "offerPercent": null,
+   "sizes": [
+    {
+     "size": "12",
+     "quantity": 1
+    },
+    {
+     "size": "14",
+     "quantity": 1
+    }
+   ],
+   "quantity": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": "Raw stones, left as they were found and set by hand.",
+   "description": "Raw stones, left as they were found and set by hand. Set with raw stones.",
+   "firstTwelve": true,
+   "newArrival": true
+  },
+  {
+   "name": "Shalini Jhumka",
+   "category": "earrings/jhumkas",
+   "photos": [
+    "jhumka"
+   ],
+   "price": 48000,
+   "offerPercent": 25,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "bridal",
+    "gifting"
+   ],
+   "shortDescription": "A light jhumka with pearl drops.",
+   "description": "A light jhumka with pearl drops. Set with pearl.",
+   "firstTwelve": true,
+   "newArrival": false
+  },
+  {
+   "name": "Petal Ring",
+   "category": "rings/daily-wear",
+   "photos": [
+    "petal-ring",
+    "trio-ring",
+    "turquoise-ring",
+    "amber-earring",
+    "daisy-pendant"
+   ],
+   "price": 24500,
+   "offerPercent": 10,
+   "sizes": [
+    {
+     "size": "10",
+     "quantity": 1
+    },
+    {
+     "size": "11",
+     "quantity": 1
+    },
+    {
+     "size": "12",
+     "quantity": 1
+    },
+    {
+     "size": "13",
+     "quantity": 1
+    },
+    {
+     "size": "14",
+     "quantity": 0
+    },
+    {
+     "size": "15",
+     "quantity": 1
+    },
+    {
+     "size": "16",
+     "quantity": 1
+    }
+   ],
+   "quantity": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": "One petal, folded over a slim band.",
+   "description": "One petal, folded over a slim band. Made light enough to wear every day and finished by hand in Jaipur.",
+   "firstTwelve": true,
+   "newArrival": false,
+   "worn": {
+    "photo": "bead-flowers",
+    "caption": "Internal diameter\nSize 12 · 18 mm"
+   }
+  },
+  {
+   "name": "Thread Hoop",
+   "category": "earrings/hoops",
+   "photos": [
+    "turquoise-ring"
+   ],
+   "price": 8900,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 12,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": "A hoop as fine as thread.",
+   "description": "A hoop as fine as thread.",
+   "firstTwelve": true,
+   "newArrival": false
+  },
+  {
+   "name": "Three-bead Chain",
+   "category": "neckwear/chains",
+   "photos": [
+    "bead-flowers"
+   ],
+   "price": 62000,
+   "offerPercent": null,
+   "sizes": [
+    {
+     "size": "16\"",
+     "quantity": 1
+    },
+    {
+     "size": "18\"",
+     "quantity": 1,
+     "price": 68500
+    }
+   ],
+   "quantity": 0,
+   "occasions": [
+    "bridal",
+    "gifting"
+   ],
+   "shortDescription": "Three beads on a fine chain.",
+   "description": "Three beads on a fine chain.",
+   "firstTwelve": true,
+   "newArrival": false
+  },
+  {
+   "name": "Half-moon Ring",
+   "category": "rings/daily-wear",
+   "photos": [
+    "amber-earring"
+   ],
+   "price": 21900,
+   "offerPercent": null,
+   "sizes": [
+    {
+     "size": "11",
+     "quantity": 1
+    },
+    {
+     "size": "12",
+     "quantity": 1
+    },
+    {
+     "size": "13",
+     "quantity": 1
+    }
+   ],
+   "quantity": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": true,
+   "newArrival": false
+  },
+  {
+   "name": "Bead Band",
+   "category": "rings/wedding-bands",
+   "photos": [
+    "turquoise-ring"
+   ],
+   "price": 18400,
+   "offerPercent": null,
+   "sizes": [
+    {
+     "size": "11",
+     "quantity": 1
+    },
+    {
+     "size": "12",
+     "quantity": 1
+    },
+    {
+     "size": "14",
+     "quantity": 1
+    }
+   ],
+   "quantity": 0,
+   "occasions": [
+    "bridal"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": true,
+   "newArrival": false
+  },
+  {
+   "name": "Solitaire Ring",
+   "category": "rings/engagement",
+   "photos": [
+    "jhumka"
+   ],
+   "price": 68200,
+   "offerPercent": null,
+   "sizes": [
+    {
+     "size": "11",
+     "quantity": 1
+    },
+    {
+     "size": "12",
+     "quantity": 1
+    },
+    {
+     "size": "13",
+     "quantity": 1
+    }
+   ],
+   "quantity": 0,
+   "occasions": [
+    "bridal"
+   ],
+   "shortDescription": null,
+   "description": "Set with 0.15 ct diamond.",
+   "firstTwelve": true,
+   "newArrival": false
+  },
+  {
+   "name": "Twin Band",
+   "category": "rings/wedding-bands",
+   "photos": [
+    "daisy-pendant"
+   ],
+   "price": 32000,
+   "offerPercent": null,
+   "sizes": [
+    {
+     "size": "12",
+     "quantity": 1
+    },
+    {
+     "size": "14",
+     "quantity": 1
+    },
+    {
+     "size": "16",
+     "quantity": 1
+    }
+   ],
+   "quantity": 0,
+   "occasions": [
+    "bridal"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": true,
+   "newArrival": false
+  },
+  {
+   "name": "Petal Stud",
+   "category": "earrings/studs",
+   "photos": [
+    "amber-earring"
+   ],
+   "price": 18500,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Thread Hoop Small",
+   "category": "earrings/hoops",
+   "photos": [
+    "daisy-pendant"
+   ],
+   "price": 24500,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Pearl Drop",
+   "category": "earrings/drops",
+   "photos": [
+    "turquoise-ring"
+   ],
+   "price": 32000,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "shortDescription": null,
+   "description": "Set with freshwater pearl.",
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Solitaire Stud",
+   "category": "earrings/studs",
+   "photos": [
+    "trio-ring"
+   ],
+   "price": 44800,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": null,
+   "description": "Set with 0.1 ct diamond.",
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Thread Hoop Medium",
+   "category": "earrings/hoops",
+   "photos": [
+    "jhumka"
+   ],
+   "price": 28900,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Bead Stud",
+   "category": "earrings/studs",
+   "photos": [
+    "bead-flowers"
+   ],
+   "price": 14200,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Line Drop",
+   "category": "earrings/drops",
+   "photos": [
+    "amber-earring"
+   ],
+   "price": 36500,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Wide Hoop",
+   "category": "earrings/hoops",
+   "photos": [
+    "raw-stone-rings"
+   ],
+   "price": 41200,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Half-moon Stud",
+   "category": "earrings/studs",
+   "photos": [
+    "petal-ring"
+   ],
+   "price": 22400,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Pavé Stud",
+   "category": "earrings/studs",
+   "photos": [
+    "turquoise-ring"
+   ],
+   "price": null,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": null,
+   "description": "Set with 0.18 ct diamond.",
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Textured Hoop",
+   "category": "earrings/hoops",
+   "photos": [
+    "daisy-pendant"
+   ],
+   "price": 34800,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday",
+    "gifting"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Shalini Drop",
+   "category": "earrings/drops",
+   "photos": [
+    "trio-ring"
+   ],
+   "price": 48000,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": null,
+   "description": "Set with pearl.",
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Raw Stone Bracelet",
+   "category": "wristwear/bracelets",
+   "photos": [
+    "raw-stone-rings"
+   ],
+   "price": 26800,
+   "offerPercent": null,
+   "sizes": [],
+   "quantity": 1,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": null,
+   "description": "Set with raw stones.",
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Bead Bangle",
+   "category": "wristwear/bangles",
+   "photos": [
+    "bead-flowers"
+   ],
+   "price": 88500,
+   "offerPercent": null,
+   "sizes": [
+    {
+     "size": "2.4",
+     "quantity": 1
+    },
+    {
+     "size": "2.6",
+     "quantity": 1
+    }
+   ],
+   "quantity": 0,
+   "occasions": [
+    "bridal"
+   ],
+   "shortDescription": null,
+   "description": null,
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Petal Ring Wide",
+   "category": "rings/daily-wear",
+   "photos": [
+    "petal-ring"
+   ],
+   "price": 31800,
+   "offerPercent": null,
+   "sizes": [
+    {
+     "size": "10",
+     "quantity": 1
+    },
+    {
+     "size": "11",
+     "quantity": 1
+    },
+    {
+     "size": "12",
+     "quantity": 1
+    },
+    {
+     "size": "13",
+     "quantity": 1
+    },
+    {
+     "size": "14",
+     "quantity": 0
+    },
+    {
+     "size": "15",
+     "quantity": 1
+    },
+    {
+     "size": "16",
+     "quantity": 1
+    }
+   ],
+   "quantity": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": "One petal, folded over a slim band.",
+   "description": "One petal, folded over a slim band. Made light enough to wear every day and finished by hand in Jaipur.",
+   "firstTwelve": false,
+   "newArrival": false
+  },
+  {
+   "name": "Petal Ring Slim",
+   "category": "rings/daily-wear",
+   "photos": [
+    "petal-ring"
+   ],
+   "price": 8900,
+   "offerPercent": null,
+   "sizes": [
+    {
+     "size": "10",
+     "quantity": 1
+    },
+    {
+     "size": "11",
+     "quantity": 1
+    },
+    {
+     "size": "12",
+     "quantity": 1
+    },
+    {
+     "size": "13",
+     "quantity": 1
+    },
+    {
+     "size": "14",
+     "quantity": 0
+    },
+    {
+     "size": "15",
+     "quantity": 1
+    },
+    {
+     "size": "16",
+     "quantity": 1
+    }
+   ],
+   "quantity": 0,
+   "occasions": [
+    "everyday"
+   ],
+   "shortDescription": "One petal, folded over a slim band.",
+   "description": "One petal, folded over a slim band. Made light enough to wear every day and finished by hand in Jaipur.",
+   "firstTwelve": false,
+   "newArrival": false
+  }
+ ],
+ "categoryPhotos": {
+  "rings": "trio-ring",
+  "earrings": "amber-earring",
+  "neckwear": "daisy-pendant",
+  "wristwear": "raw-stone-rings"
+ },
+ "categoryText": {
+  "earrings": "Everyday earrings for pierced lobes — made light enough to forget, with secure push-backs."
+ },
+ "homepage": {
+  "Hero": {
+   "image": "trio-ring",
+   "card": {
+    "title": "Making of",
+    "length": "02 : 15",
+    "image": "turquoise-ring",
+    "url": "/pages/the-makers"
+   }
+  },
+  "Our edit": {
+   "images": [
+    "amber-earring",
+    "daisy-pendant"
+   ]
+  },
+  "The stones": {
+   "image": "raw-stone-rings"
+  },
+  "Three things we commit to": {
+   "image": "turquoise-ring"
+  },
+  "Shop by moment": {
+   "tiles": [
+    "petal-ring",
+    "jhumka",
+    "bead-flowers"
+   ]
+  }
+ },
+ "pages": {
+  "care": "Wipe with a dry cotton cloth after wear. Keep away from perfume, chlorine and salt water. Free annual cleaning at our Bengaluru atelier for the life of the piece.",
+  "shipping": "Free shipping across India. Every piece ships from Bengaluru.",
+  "size-guide": "Our rings use Indian ring sizes. If you are between two sizes, or not sure, book a call and we will help you measure.",
+  "the-makers": "Each piece is made one at a time in Jaipur and passes through four hands before it ships. Our stones come from Jaipur cutters we have worked with for eight years.",
+  "contact": "Bengaluru & Jaipur. Use Book a call, or write to us here."
+ }
+}

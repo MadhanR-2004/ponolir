@@ -79,8 +79,12 @@ class CartLine(Out):
 class CartOut(Out):
     items: list[CartLine]
     subtotal_paise: int
-    shipping_paise: int
+    shipping_paise: int = Field(description="Without an address: the most it can be")
+    shipping_from_paise: int = Field(
+        description="The least it can be. The same as shippingPaise once the address is known"
+    )
     total_paise: int
+    address_id: uuid.UUID | None = Field(description="The address these amounts are for")
     ready: bool = Field(description="True when everything in the bag can be bought")
 
 

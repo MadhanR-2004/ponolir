@@ -1075,6 +1075,39 @@
   text-underline-offset: 4px;
 }
 
+/* ---- address */
+.find-place {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  font-size: 15px;
+}
+.find-place .link-button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.find-place p:empty {
+  display: none;
+}
+.pincodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pincodes button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--rosegold);
+  background: var(--white);
+  font-weight: 400;
+}
+.pincodes [aria-pressed='true'] {
+  border-color: var(--plum);
+  background: var(--blush);
+}
+
 /* ---- bag, checkout and orders */
 .narrow.roomy {
   max-width: 1120px;

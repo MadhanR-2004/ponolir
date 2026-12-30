@@ -256,12 +256,26 @@ export type CartOut = {
     subtotalPaise: number;
     /**
      * Shippingpaise
+     *
+     * Without an address: the most it can be
      */
     shippingPaise: number;
+    /**
+     * Shippingfrompaise
+     *
+     * The least it can be. The same as shippingPaise once the address is known
+     */
+    shippingFromPaise: number;
     /**
      * Totalpaise
      */
     totalPaise: number;
+    /**
+     * Addressid
+     *
+     * The address these amounts are for
+     */
+    addressId: string | null;
     /**
      * Ready
      *
@@ -959,6 +973,23 @@ export type ImageRole = 'gallery' | 'worn';
  * IndianState
  */
 export type IndianState = 'Andaman and Nicobar Islands' | 'Andhra Pradesh' | 'Arunachal Pradesh' | 'Assam' | 'Bihar' | 'Chandigarh' | 'Chhattisgarh' | 'Dadra and Nagar Haveli and Daman and Diu' | 'Delhi' | 'Goa' | 'Gujarat' | 'Haryana' | 'Himachal Pradesh' | 'Jammu and Kashmir' | 'Jharkhand' | 'Karnataka' | 'Kerala' | 'Ladakh' | 'Lakshadweep' | 'Madhya Pradesh' | 'Maharashtra' | 'Manipur' | 'Meghalaya' | 'Mizoram' | 'Nagaland' | 'Odisha' | 'Puducherry' | 'Punjab' | 'Rajasthan' | 'Sikkim' | 'Tamil Nadu' | 'Telangana' | 'Tripura' | 'Uttar Pradesh' | 'Uttarakhand' | 'West Bengal';
+
+/**
+ * NearbyOut
+ */
+export type NearbyOut = {
+    /**
+     * City
+     */
+    city: string;
+    state: IndianState;
+    /**
+     * Pincodes
+     *
+     * The closest first. Often not exact, so the customer chooses
+     */
+    pincodes: Array<string>;
+};
 
 /**
  * NewsletterIn
@@ -1789,6 +1820,35 @@ export type PaymentRow = {
 export type PaymentStatus = 'created' | 'captured' | 'failed';
 
 /**
+ * PincodeOut
+ */
+export type PincodeOut = {
+    /**
+     * Pincode
+     */
+    pincode: string;
+    /**
+     * City
+     */
+    city: string;
+    state: IndianState;
+};
+
+/**
+ * PositionIn
+ */
+export type PositionIn = {
+    /**
+     * Latitude
+     */
+    latitude: number;
+    /**
+     * Longitude
+     */
+    longitude: number;
+};
+
+/**
  * PretendIn
  */
 export type PretendIn = {
@@ -1843,6 +1903,10 @@ export type ProductAdminOut = {
      * Quantity
      */
     quantity: number;
+    /**
+     * Weightgrams
+     */
+    weightGrams: number;
     /**
      * Pricepaise
      */
@@ -2091,6 +2155,12 @@ export type ProductIn = {
      */
     quantity?: number;
     /**
+     * Weightgrams
+     *
+     * Of the packed parcel, for the delivery charge
+     */
+    weightGrams?: number;
+    /**
      * Pricepaise
      *
      * Empty = price on request
@@ -2157,6 +2227,12 @@ export type ProductPatch = {
      * Added up automatically when there are sizes
      */
     quantity?: number;
+    /**
+     * Weightgrams
+     *
+     * Of the packed parcel, for the delivery charge
+     */
+    weightGrams?: number;
     /**
      * Pricepaise
      *
@@ -2496,6 +2572,10 @@ export type SettingsOut = {
      */
     trustLine: Array<string>;
     /**
+     * Materialtext
+     */
+    materialText: string | null;
+    /**
      * Shippingtext
      */
     shippingText: string | null;
@@ -2511,6 +2591,11 @@ export type SettingsOut = {
      * Shippingfeepaise
      */
     shippingFeePaise: number;
+    homeState: IndianState | null;
+    /**
+     * Homeshippingfeepaise
+     */
+    homeShippingFeePaise: number | null;
     /**
      * Freeshippingabovepaise
      */
@@ -2562,6 +2647,10 @@ export type SettingsPatch = {
      */
     trustLine?: Array<string>;
     /**
+     * Materialtext
+     */
+    materialText?: string | null;
+    /**
      * Shippingtext
      */
     shippingText?: string | null;
@@ -2575,8 +2664,18 @@ export type SettingsPatch = {
     footerMenu?: Array<FooterColumn>;
     /**
      * Shippingfeepaise
+     *
+     * For every state, or for all but the home state
      */
     shippingFeePaise?: number;
+    /**
+     * Filled = this state has its own shipping price
+     */
+    homeState?: IndianState | null;
+    /**
+     * Homeshippingfeepaise
+     */
+    homeShippingFeePaise?: number | null;
     /**
      * Freeshippingabovepaise
      */
@@ -2955,12 +3054,26 @@ export type CartOutWritable = {
     subtotalPaise: number;
     /**
      * Shippingpaise
+     *
+     * Without an address: the most it can be
      */
     shippingPaise: number;
+    /**
+     * Shippingfrompaise
+     *
+     * The least it can be. The same as shippingPaise once the address is known
+     */
+    shippingFromPaise: number;
     /**
      * Totalpaise
      */
     totalPaise: number;
+    /**
+     * Addressid
+     *
+     * The address these amounts are for
+     */
+    addressId: string | null;
     /**
      * Ready
      *
@@ -3745,6 +3858,10 @@ export type ProductAdminOutWritable = {
      */
     quantity: number;
     /**
+     * Weightgrams
+     */
+    weightGrams: number;
+    /**
      * Pricepaise
      */
     pricePaise: number | null;
@@ -4319,6 +4436,61 @@ export type ProductResponses = {
 
 export type ProductResponse = ProductResponses[keyof ProductResponses];
 
+export type FindPincodeData = {
+    body?: never;
+    path: {
+        /**
+         * Pincode
+         */
+        pincode: string;
+    };
+    query?: never;
+    url: '/api/v1/pincodes/{pincode}';
+};
+
+export type FindPincodeErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type FindPincodeError = FindPincodeErrors[keyof FindPincodeErrors];
+
+export type FindPincodeResponses = {
+    /**
+     * Successful Response
+     */
+    200: PincodeOut;
+};
+
+export type FindPincodeResponse = FindPincodeResponses[keyof FindPincodeResponses];
+
+export type PincodesNearData = {
+    body: PositionIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/pincodes/near';
+};
+
+export type PincodesNearErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type PincodesNearError = PincodesNearErrors[keyof PincodesNearErrors];
+
+export type PincodesNearResponses = {
+    /**
+     * Successful Response
+     */
+    200: NearbyOut;
+};
+
+export type PincodesNearResponse = PincodesNearResponses[keyof PincodesNearResponses];
+
 export type SendData = {
     body: EnquiryIn;
     path?: never;
@@ -4681,7 +4853,12 @@ export type QuoteCartResponse = QuoteCartResponses[keyof QuoteCartResponses];
 export type ShowCartData = {
     body?: never;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Addressid
+         */
+        addressId?: string | null;
+    };
     url: '/api/v1/account/cart';
 };
 

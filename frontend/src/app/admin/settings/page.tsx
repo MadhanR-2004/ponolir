@@ -5,7 +5,10 @@ import { placeOptions } from '@/admin/options';
 import { Head, Waiting } from '@/admin/ui';
 import { useLoad } from '@/admin/useLoad';
 import { editSettings, listCategories, listCollections, listPages, settings } from '@/api/sdk.gen';
+import { zIndianState } from '@/api/zod.gen';
 import { zSettingsIn } from './schema';
+
+const STATES: Option[] = zIndianState.options.map((s) => ({ value: s, label: s }));
 
 const panels = (places: Option[]): Panel[] => [
   {
@@ -24,13 +27,16 @@ const panels = (places: Option[]): Panel[] => [
     fields: [
       { type: 'text', name: 'priceNote', label: 'Line under the price' },
       { type: 'lines', name: 'trustLine', label: 'Promises under the buttons', hint: 'One on each line, up to 6', max: 6 },
+      { type: 'textarea', name: 'materialText', label: 'Material', hint: 'What your pieces are made of. An empty line starts a new paragraph' },
       { type: 'textarea', name: 'shippingText', label: 'Shipping' },
     ],
   },
   {
     title: 'Orders',
     fields: [
-      { type: 'money', name: 'shippingFeePaise', label: 'Shipping in rupees', hint: '0 means free for every order' },
+      { type: 'money', name: 'shippingFeePaise', label: 'Shipping in rupees', hint: 'For every state, except your own if you choose it below. 0 means free' },
+      { type: 'select', name: 'homeState', label: 'Your own state', options: STATES, empty: 'The same price everywhere', hint: 'Choose it to give your own state another price' },
+      { type: 'money', name: 'homeShippingFeePaise', label: 'Shipping inside your own state', hint: '0 means free', must: true, when: (v) => !!v.homeState },
       { type: 'money', name: 'freeShippingAbovePaise', label: 'Free shipping from', hint: 'Orders of this amount or more ship free. Empty: no such limit' },
       { type: 'number', name: 'gstRate', label: 'GST in percent', hint: 'Already inside your prices. Ask your accountant. 0 shows no GST on orders' },
       { type: 'text', name: 'hsnCode', label: 'HSN code', hint: '4 to 8 digits, from your accountant' },

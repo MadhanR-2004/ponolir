@@ -8,7 +8,7 @@ import { errorsFrom } from './forms';
 /** The shopping bag. For someone signed in the API keeps it. A visitor's bag is kept in this browser, without prices:
  *  those always come from the API. At sign-in the visitor's bag moves into the account. */
 const KEY = 'ponolir-bag';
-const EMPTY: CartOut = { items: [], subtotalPaise: 0, shippingPaise: 0, totalPaise: 0, ready: false };
+const EMPTY: CartOut = { items: [], subtotalPaise: 0, shippingPaise: 0, shippingFromPaise: 0, totalPaise: 0, addressId: null, ready: false };
 const listeners = new Set<() => void>();
 let cart: CartOut | undefined; // undefined = not known yet
 let mine = false; // the bag of an account, not of a visitor
@@ -62,8 +62,9 @@ async function take(call: Answer): Promise<string> {
   }
 }
 
-export async function loadCart(): Promise<string> {
-  if (mine) return take(showCart());
+/** With an address of the account, the shipping is exact. */
+export async function loadCart(addressId?: string): Promise<string> {
+  if (mine) return take(showCart({ query: { addressId } }));
   const items = read();
   if (items.length) return take(quoteCart({ body: { items } }));
   show(EMPTY);

@@ -199,9 +199,47 @@ async def test_shipping_and_tax(buyer, piece, admin):
         assert (await admin.patch("/admin/settings", json=back)).status_code == 200
 
 
+async def test_shipping_by_state(buyer, piece, admin):
+    change = {"shippingFeePaise": 5000, "homeState": "Karnataka", "homeShippingFeePaise": 4000}
+    assert (await admin.patch("/admin/settings", json=change)).status_code == 200
+    try:
+        c = await buyer()
+        far = (await c.post("/account/addresses", json=HOME | {"state": "Kerala", "pincode": "682001"})).json()["id"]
+        bag = await put_in_bag(c, piece, "13")  # no address yet, so from the least to the most
+        assert (bag["shippingFromPaise"], bag["shippingPaise"], bag["addressId"]) == (4000, 5000, None)
+
+        async def fee(address):
+            r = (await c.get("/account/cart", params={"addressId": address})).json()
+            assert r["shippingFromPaise"] == r["shippingPaise"] and r["addressId"] == address
+            assert r["totalPaise"] == r["subtotalPaise"] + r["shippingPaise"]
+            return r["shippingPaise"]
+
+        assert (await fee(c.address), await fee(far)) == (4000, 5000)
+
+        def buy(address, total):
+            body = {"requestKey": str(uuid.uuid4()), "addressId": address, "totalPaise": total}
+            return c.post("/account/orders", json=body)
+
+        # the state of the address decides, whatever total the browser sends
+        assert (await buy(far, 2454000)).json()["error"]["code"] == "BAG_CHANGED"
+        placed = await buy(far, 2455000)
+        assert placed.status_code == 201 and placed.json()["shippingPaise"] == 5000
+        assert (await buy(c.address, 2454000)).json()["shippingPaise"] == 4000
+        # somebody else's address
+        assert (await (await buyer()).get("/account/cart", params={"addressId": far})).status_code == 404
+        # free above an amount counts for both
+        assert (await admin.patch("/admin/settings", json={"freeShippingAbovePaise": 100})).status_code == 200
+        assert (await fee(c.address), await fee(far)) == (0, 0)
+    finally:
+        back = {"shippingFeePaise": 0, "homeState": None, "homeShippingFeePaise": None, "freeShippingAbovePaise": None}
+        assert (await admin.patch("/admin/settings", json=back)).status_code == 200
+
+
 @pytest.mark.parametrize(
     ("change", "field"),
-    [({"gstRate": 100}, "gstRate"), ({"hsnCode": "12"}, "hsnCode"), ({"gstin": "29ABC"}, "gstin"),
+    [({"gstRate": 100}, "gstRate"), ({"homeState": "Karnataka"}, "homeShippingFeePaise"),
+     ({"homeShippingFeePaise": 4000}, "homeState"), ({"homeState": "Texas"}, "homeState"),
+     ({"hsnCode": "12"}, "hsnCode"), ({"gstin": "29ABC"}, "gstin"),
      ({"shippingFeePaise": -1}, "shippingFeePaise"), ({"freeShippingAbovePaise": 0}, "freeShippingAbovePaise")],
 )  # fmt: skip
 async def test_wrong_order_settings(admin, change, field):
@@ -408,12 +446,12 @@ async def test_admin_sends_an_order(buyer, piece, admin, monkeypatch):
     bad = {"trackingUrl": "javascript:alert(1)"}
     assert (await admin.patch(path, json=bad)).json()["error"]["field"] == "trackingUrl"
     assert (await admin.patch(path, json={"totalPaise": 1})).status_code == 400
-    body = {"status": "shipped", "courier": "Blue Dart", "trackingNumber": "BD1", "adminNote": "gift wrap"}
+    body = {"status": "shipped", "courier": "Blue Dart", "trackingNumber": "SHIP-1", "adminNote": "gift wrap"}
     r = (await admin.patch(path, json=body)).json()
     assert (r["status"], r["canCancel"], r["adminNote"]) == ("shipped", False, "gift wrap")
     after = (await admin.get("/admin/orders/counts")).json()
     assert (after["confirmed"], after["shipped"]) == (before["confirmed"] - 1, before["shipped"] + 1)
-    (row,) = (await admin.get("/admin/orders", params={"q": "BD1"})).json()["items"]
+    (row,) = (await admin.get("/admin/orders", params={"q": "SHIP-1"})).json()["items"]
     assert (row["id"], row["courier"]) == (done["id"], "Blue Dart")
     assert (await admin.post(f"{path}/cancel", json={"reason": "x"})).status_code == 409
     r = (await admin.patch(path, json={"status": "delivered"})).json()

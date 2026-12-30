@@ -34,6 +34,7 @@ class Product(Timestamps, Base):
     status: Mapped[PublishStatus] = mapped_column(enum(PublishStatus, "publish_status"), default=PublishStatus.draft)
     sizes: Mapped[list[dict]] = mapped_column(JSONB, default=list)
     quantity: Mapped[int] = mapped_column(default=0)
+    weight_grams: Mapped[int] = mapped_column(default=100)  # packed, with the box
     price_paise: Mapped[Paise | None]
     sale_price_paise: Mapped[Paise | None]
     sale_ends_at: Mapped[datetime | None]
