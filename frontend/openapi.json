@@ -338,46 +338,6 @@
             }
           },
           {
-            "name": "metal",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Metal"
-                  },
-                  "maxItems": 3
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Metal"
-            }
-          },
-          {
-            "name": "purity",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Purity"
-                  },
-                  "maxItems": 4
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Purity"
-            }
-          },
-          {
             "name": "occasion",
             "in": "query",
             "required": false,
@@ -1049,6 +1009,779 @@
               }
             },
             "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/cart/quote": {
+      "post": {
+        "tags": [
+          "Bag"
+        ],
+        "summary": "Quote Cart",
+        "description": "Today's prices for a visitor's bag, which is kept in the browser. Nothing is saved.",
+        "operationId": "quote_cart",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/cart": {
+      "get": {
+        "tags": [
+          "Bag"
+        ],
+        "summary": "Show Cart",
+        "operationId": "show_cart",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Bag"
+        ],
+        "summary": "Add To Cart",
+        "operationId": "add_to_cart",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/cart/{id}": {
+      "patch": {
+        "tags": [
+          "Bag"
+        ],
+        "summary": "Change Cart",
+        "operationId": "change_cart",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CartQuantity"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Bag"
+        ],
+        "summary": "Remove From Cart",
+        "operationId": "remove_from_cart",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/account/addresses": {
+      "get": {
+        "tags": [
+          "My addresses"
+        ],
+        "summary": "Addresses",
+        "operationId": "addresses",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AddressOut"
+                  },
+                  "type": "array",
+                  "title": "Response Addresses"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "My addresses"
+        ],
+        "summary": "Add Address",
+        "operationId": "add_address",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddressIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/addresses/{id}": {
+      "patch": {
+        "tags": [
+          "My addresses"
+        ],
+        "summary": "Edit Address",
+        "operationId": "edit_address",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddressPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "My addresses"
+        ],
+        "summary": "Delete Address",
+        "description": "Orders keep their own copy of the address.",
+        "operationId": "delete_address",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/account/orders": {
+      "get": {
+        "tags": [
+          "My orders"
+        ],
+        "summary": "My Orders",
+        "operationId": "my_orders",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 24,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_OrderRow_"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "My orders"
+        ],
+        "summary": "Place Order",
+        "description": "Orders everything in the bag and keeps the pieces aside until it is paid. Then call /pay.",
+        "operationId": "place_order",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/account/orders/{number}": {
+      "get": {
+        "tags": [
+          "My orders"
+        ],
+        "summary": "My Order",
+        "operationId": "my_order",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^PON-[0-9]{6,12}$",
+              "title": "Number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/account/orders/{number}/cancel": {
+      "post": {
+        "tags": [
+          "My orders"
+        ],
+        "summary": "Cancel My Order",
+        "description": "Only while it is not paid.",
+        "operationId": "cancel_my_order",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^PON-[0-9]{6,12}$",
+              "title": "Number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/account/orders/{number}/pay": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Pay Order",
+        "description": "What the payment window needs. Calling it again gives the same payment, for another try.",
+        "operationId": "pay_order",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^PON-[0-9]{6,12}$",
+              "title": "Number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/account/orders/{number}/paid": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Order Paid",
+        "operationId": "order_paid",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^PON-[0-9]{6,12}$",
+              "title": "Number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaidIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/account/orders/{number}/check": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Check Order",
+        "description": "Asks the payment service whether the order is paid.",
+        "operationId": "check_order",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^PON-[0-9]{6,12}$",
+              "title": "Number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/webhook": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Payment Webhook",
+        "description": "Called by the payment service itself, so a payment is noticed even when the customer's browser was closed.",
+        "operationId": "payment_webhook",
+        "parameters": [
+          {
+            "name": "x-razorpay-signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "title": "X-Razorpay-Signature"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/pretend": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Pretend Payment",
+        "description": "Development only: accepts or declines a pretend payment, as the customer would in a real payment window.",
+        "operationId": "pretend_payment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PretendIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaidIn"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
           }
         }
       }
@@ -1798,6 +2531,86 @@
         }
       }
     },
+    "/api/v1/admin/new-arrivals": {
+      "get": {
+        "tags": [
+          "Admin: collections"
+        ],
+        "summary": "New Arrivals",
+        "operationId": "new_arrivals",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProductRow"
+                  },
+                  "type": "array",
+                  "title": "Response New Arrivals"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Admin: collections"
+        ],
+        "summary": "Set New Arrivals",
+        "description": "The pieces shown under New arrivals, in this order. Every other piece leaves it.",
+        "operationId": "set_new_arrivals",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ids"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "type": "array",
+                  "title": "Response Set New Arrivals"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/homepage": {
       "get": {
         "tags": [
@@ -1933,6 +2746,98 @@
                   },
                   "type": "array",
                   "title": "Response Preview"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/homepage/try": {
+      "post": {
+        "tags": [
+          "Admin: homepage"
+        ],
+        "summary": "Try Section",
+        "description": "One section as visitors would see it, without saving. Empty when it has nothing to show.",
+        "operationId": "try_section",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SectionTry"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/HeroSection"
+                        },
+                        {
+                          "$ref": "#/components/schemas/TickerSection"
+                        },
+                        {
+                          "$ref": "#/components/schemas/CategoryGridSection"
+                        },
+                        {
+                          "$ref": "#/components/schemas/ProductRailSection"
+                        },
+                        {
+                          "$ref": "#/components/schemas/OffersSection"
+                        },
+                        {
+                          "$ref": "#/components/schemas/StorySection"
+                        },
+                        {
+                          "$ref": "#/components/schemas/ImageBandSection"
+                        },
+                        {
+                          "$ref": "#/components/schemas/OccasionsSection"
+                        },
+                        {
+                          "$ref": "#/components/schemas/CommitmentsSection"
+                        }
+                      ],
+                      "discriminator": {
+                        "propertyName": "type",
+                        "mapping": {
+                          "hero": "#/components/schemas/HeroSection",
+                          "ticker": "#/components/schemas/TickerSection",
+                          "category_grid": "#/components/schemas/CategoryGridSection",
+                          "product_rail": "#/components/schemas/ProductRailSection",
+                          "offers": "#/components/schemas/OffersSection",
+                          "story": "#/components/schemas/StorySection",
+                          "image_band": "#/components/schemas/ImageBandSection",
+                          "occasions": "#/components/schemas/OccasionsSection",
+                          "commitments": "#/components/schemas/CommitmentsSection"
+                        }
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Try Section"
                 }
               }
             }
@@ -2399,6 +3304,340 @@
         }
       }
     },
+    "/api/v1/admin/orders": {
+      "get": {
+        "tags": [
+          "Admin: orders"
+        ],
+        "summary": "List Orders",
+        "operationId": "list_orders",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/OrderStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 80,
+                  "pattern": "^[^\\x00]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Number, name, phone, email",
+              "title": "Q"
+            },
+            "description": "Number, name, phone, email"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 24,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_OrderRow_"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/orders/counts": {
+      "get": {
+        "tags": [
+          "Admin: orders"
+        ],
+        "summary": "Order Counts",
+        "operationId": "order_counts",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "propertyNames": {
+                    "$ref": "#/components/schemas/OrderStatus"
+                  },
+                  "type": "object",
+                  "title": "Response Order Counts"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/orders/{id}": {
+      "get": {
+        "tags": [
+          "Admin: orders"
+        ],
+        "summary": "Get Order",
+        "operationId": "get_order",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderAdminOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Admin: orders"
+        ],
+        "summary": "Edit Order",
+        "description": "Moves an order to its next step, or changes the courier details and the private note.",
+        "operationId": "edit_order",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderAdminOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/orders/{id}/cancel": {
+      "post": {
+        "tags": [
+          "Admin: orders"
+        ],
+        "summary": "Cancel Order",
+        "description": "Puts the pieces back in stock and returns the money. Only before the order is sent.",
+        "operationId": "cancel_order",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderAdminOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/orders/{id}/refund": {
+      "post": {
+        "tags": [
+          "Admin: orders"
+        ],
+        "summary": "Refund Order",
+        "description": "Returns part or all of the money, without changing the order.",
+        "operationId": "refund_order",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefundIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderAdminOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        }
+      }
+    },
     "/api/v1/admin/users": {
       "get": {
         "tags": [
@@ -2750,6 +3989,195 @@
   },
   "components": {
     "schemas": {
+      "AddressIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "Name"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 7,
+            "title": "Phone"
+          },
+          "line1": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "Line1"
+          },
+          "line2": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line2"
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "City"
+          },
+          "state": {
+            "$ref": "#/components/schemas/IndianState"
+          },
+          "pincode": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{5}$",
+            "title": "Pincode"
+          },
+          "isDefault": {
+            "type": "boolean",
+            "title": "Isdefault",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "phone",
+          "line1",
+          "city",
+          "state",
+          "pincode"
+        ],
+        "title": "AddressIn"
+      },
+      "AddressOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "line1": {
+            "type": "string",
+            "title": "Line1"
+          },
+          "line2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line2"
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "state": {
+            "$ref": "#/components/schemas/IndianState"
+          },
+          "pincode": {
+            "type": "string",
+            "title": "Pincode"
+          },
+          "isDefault": {
+            "type": "boolean",
+            "title": "Isdefault"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "phone",
+          "line1",
+          "line2",
+          "city",
+          "state",
+          "pincode",
+          "isDefault"
+        ],
+        "title": "AddressOut"
+      },
+      "AddressPatch": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "Name"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 7,
+            "title": "Phone"
+          },
+          "line1": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "Line1"
+          },
+          "line2": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line2"
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "City"
+          },
+          "state": {
+            "$ref": "#/components/schemas/IndianState"
+          },
+          "pincode": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{5}$",
+            "title": "Pincode"
+          },
+          "isDefault": {
+            "type": "boolean",
+            "title": "Isdefault"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AddressPatch"
+      },
       "AdminIn": {
         "properties": {
           "name": {
@@ -2819,6 +4247,239 @@
         ],
         "title": "Button"
       },
+      "CancelIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "CancelIn"
+      },
+      "CartIn": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CartLineIn"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "CartIn"
+      },
+      "CartLine": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id",
+            "description": "Empty for a visitor's bag, which is only kept in the browser"
+          },
+          "productId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Productid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Image"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pricePaise": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricepaise"
+          },
+          "listPricePaise": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Listpricepaise"
+          },
+          "quantity": {
+            "type": "integer",
+            "title": "Quantity"
+          },
+          "most": {
+            "type": "integer",
+            "title": "Most",
+            "description": "How many can be bought now"
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem",
+            "description": "Why this line cannot be bought as it is"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "productId",
+          "name",
+          "slug",
+          "size",
+          "image",
+          "pricePaise",
+          "listPricePaise",
+          "quantity",
+          "most",
+          "problem"
+        ],
+        "title": "CartLine"
+      },
+      "CartLineIn": {
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Productid"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "quantity": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Quantity",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "productId"
+        ],
+        "title": "CartLineIn"
+      },
+      "CartOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CartLine"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "subtotalPaise": {
+            "type": "integer",
+            "title": "Subtotalpaise"
+          },
+          "shippingPaise": {
+            "type": "integer",
+            "title": "Shippingpaise"
+          },
+          "totalPaise": {
+            "type": "integer",
+            "title": "Totalpaise"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready",
+            "description": "True when everything in the bag can be bought"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "subtotalPaise",
+          "shippingPaise",
+          "totalPaise",
+          "ready"
+        ],
+        "title": "CartOut"
+      },
+      "CartQuantity": {
+        "properties": {
+          "quantity": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Quantity"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "quantity"
+        ],
+        "title": "CartQuantity"
+      },
       "CategoryGrid": {
         "properties": {
           "eyebrow": {
@@ -2860,6 +4521,18 @@
             "maxItems": 12,
             "minItems": 1,
             "title": "Categoryids"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "pearl",
+              "blush",
+              "sage",
+              "lavender",
+              "sandal"
+            ],
+            "title": "Background",
+            "default": "sage"
           }
         },
         "additionalProperties": false,
@@ -3586,6 +5259,18 @@
             "maxItems": 5,
             "minItems": 1,
             "title": "Items"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "pearl",
+              "blush",
+              "sage",
+              "lavender",
+              "sandal"
+            ],
+            "title": "Background",
+            "default": "sage"
           }
         },
         "additionalProperties": false,
@@ -3638,65 +5323,10 @@
         ],
         "title": "Crumb"
       },
-      "DesignOption": {
-        "properties": {
-          "slug": {
-            "type": "string",
-            "title": "Slug"
-          },
-          "metal": {
-            "$ref": "#/components/schemas/Metal"
-          },
-          "purity": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Purity"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "type": "object",
-        "required": [
-          "slug",
-          "metal",
-          "purity"
-        ],
-        "title": "DesignOption",
-        "description": "The same design in another metal."
-      },
       "EnquiryIn": {
         "properties": {
           "kind": {
             "$ref": "#/components/schemas/EnquiryKind"
-          },
-          "productId": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Productid"
-          },
-          "size": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 200,
-                "minLength": 1,
-                "pattern": "^[^\\x00-\\x1f\\x7f]*$"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Size"
           },
           "name": {
             "type": "string",
@@ -3774,7 +5404,6 @@
       "EnquiryKind": {
         "type": "string",
         "enum": [
-          "product",
           "call",
           "general"
         ],
@@ -3793,39 +5422,6 @@
           },
           "kind": {
             "$ref": "#/components/schemas/EnquiryKind"
-          },
-          "productName": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Productname"
-          },
-          "productSlug": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Productslug"
-          },
-          "size": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Size"
           },
           "name": {
             "type": "string",
@@ -3890,9 +5486,6 @@
           "id",
           "referenceNo",
           "kind",
-          "productName",
-          "productSlug",
-          "size",
           "name",
           "phone",
           "email",
@@ -3988,6 +5581,48 @@
           "fields"
         ],
         "title": "ErrorInfo"
+      },
+      "EventRow": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "createdAt",
+          "note",
+          "by"
+        ],
+        "title": "EventRow"
       },
       "FooterColumn": {
         "properties": {
@@ -4274,14 +5909,47 @@
         ],
         "title": "ImageRole"
       },
-      "Metal": {
+      "IndianState": {
         "type": "string",
         "enum": [
-          "gold",
-          "silver",
-          "platinum"
+          "Andaman and Nicobar Islands",
+          "Andhra Pradesh",
+          "Arunachal Pradesh",
+          "Assam",
+          "Bihar",
+          "Chandigarh",
+          "Chhattisgarh",
+          "Dadra and Nagar Haveli and Daman and Diu",
+          "Delhi",
+          "Goa",
+          "Gujarat",
+          "Haryana",
+          "Himachal Pradesh",
+          "Jammu and Kashmir",
+          "Jharkhand",
+          "Karnataka",
+          "Kerala",
+          "Ladakh",
+          "Lakshadweep",
+          "Madhya Pradesh",
+          "Maharashtra",
+          "Manipur",
+          "Meghalaya",
+          "Mizoram",
+          "Nagaland",
+          "Odisha",
+          "Puducherry",
+          "Punjab",
+          "Rajasthan",
+          "Sikkim",
+          "Tamil Nadu",
+          "Telangana",
+          "Tripura",
+          "Uttar Pradesh",
+          "Uttarakhand",
+          "West Bengal"
         ],
-        "title": "Metal"
+        "title": "IndianState"
       },
       "NewsletterIn": {
         "properties": {
@@ -4377,6 +6045,18 @@
             "maxItems": 3,
             "minItems": 1,
             "title": "Tiles"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "pearl",
+              "blush",
+              "sage",
+              "lavender",
+              "sandal"
+            ],
+            "title": "Background",
+            "default": "pearl"
           }
         },
         "additionalProperties": false,
@@ -4462,6 +6142,18 @@
               }
             ],
             "title": "Note"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "pearl",
+              "blush",
+              "sage",
+              "lavender",
+              "sandal"
+            ],
+            "title": "Background",
+            "default": "sandal"
           }
         },
         "additionalProperties": false,
@@ -4502,6 +6194,773 @@
           "products"
         ],
         "title": "OffersSection"
+      },
+      "OrderAdminOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "orderNumber": {
+            "type": "string",
+            "title": "Ordernumber"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "totalPaise": {
+            "type": "integer",
+            "title": "Totalpaise"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "shipName": {
+            "type": "string",
+            "title": "Shipname"
+          },
+          "shipCity": {
+            "type": "string",
+            "title": "Shipcity"
+          },
+          "courier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Courier"
+          },
+          "trackingNumber": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trackingnumber"
+          },
+          "trackingUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trackingurl"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OrderItemOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "subtotalPaise": {
+            "type": "integer",
+            "title": "Subtotalpaise"
+          },
+          "shippingPaise": {
+            "type": "integer",
+            "title": "Shippingpaise"
+          },
+          "taxPaise": {
+            "type": "integer",
+            "title": "Taxpaise"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "shipPhone": {
+            "type": "string",
+            "title": "Shipphone"
+          },
+          "shipLine1": {
+            "type": "string",
+            "title": "Shipline1"
+          },
+          "shipLine2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shipline2"
+          },
+          "shipState": {
+            "$ref": "#/components/schemas/IndianState"
+          },
+          "shipPincode": {
+            "type": "string",
+            "title": "Shippincode"
+          },
+          "invoiceNumber": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invoicenumber"
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiresat"
+          },
+          "paymentMethod": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paymentmethod"
+          },
+          "paymentError": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paymenterror"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/OrderStep"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "refunds": {
+            "items": {
+              "$ref": "#/components/schemas/RefundRow"
+            },
+            "type": "array",
+            "title": "Refunds"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Userid"
+          },
+          "adminNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adminnote"
+          },
+          "refundablePaise": {
+            "type": "integer",
+            "title": "Refundablepaise"
+          },
+          "next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrderStatus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The step that comes after this one"
+          },
+          "canCancel": {
+            "type": "boolean",
+            "title": "Cancancel"
+          },
+          "payments": {
+            "items": {
+              "$ref": "#/components/schemas/PaymentRow"
+            },
+            "type": "array",
+            "title": "Payments"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EventRow"
+            },
+            "type": "array",
+            "title": "Events"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "orderNumber",
+          "status",
+          "totalPaise",
+          "createdAt",
+          "shipName",
+          "shipCity",
+          "courier",
+          "trackingNumber",
+          "trackingUrl",
+          "items",
+          "subtotalPaise",
+          "shippingPaise",
+          "taxPaise",
+          "email",
+          "shipPhone",
+          "shipLine1",
+          "shipLine2",
+          "shipState",
+          "shipPincode",
+          "invoiceNumber",
+          "expiresAt",
+          "paymentMethod",
+          "paymentError",
+          "steps",
+          "refunds",
+          "userId",
+          "adminNote",
+          "refundablePaise",
+          "next",
+          "canCancel",
+          "payments",
+          "events"
+        ],
+        "title": "OrderAdminOut"
+      },
+      "OrderIn": {
+        "properties": {
+          "requestKey": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Requestkey",
+            "description": "Made by the browser once for each checkout; repeating it is safe"
+          },
+          "addressId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Addressid"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 254,
+                "format": "email"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "totalPaise": {
+            "type": "integer",
+            "maximum": 1000000000000.0,
+            "minimum": 1.0,
+            "title": "Totalpaise",
+            "description": "The total the customer saw. A different total is refused"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "requestKey",
+          "addressId",
+          "totalPaise"
+        ],
+        "title": "OrderIn"
+      },
+      "OrderItemOut": {
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Productid"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Image"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pricePaise": {
+            "type": "integer",
+            "title": "Pricepaise"
+          },
+          "quantity": {
+            "type": "integer",
+            "title": "Quantity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "productId",
+          "slug",
+          "name",
+          "size",
+          "image",
+          "pricePaise",
+          "quantity"
+        ],
+        "title": "OrderItemOut"
+      },
+      "OrderOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "orderNumber": {
+            "type": "string",
+            "title": "Ordernumber"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "totalPaise": {
+            "type": "integer",
+            "title": "Totalpaise"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "shipName": {
+            "type": "string",
+            "title": "Shipname"
+          },
+          "shipCity": {
+            "type": "string",
+            "title": "Shipcity"
+          },
+          "courier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Courier"
+          },
+          "trackingNumber": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trackingnumber"
+          },
+          "trackingUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trackingurl"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OrderItemOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "subtotalPaise": {
+            "type": "integer",
+            "title": "Subtotalpaise"
+          },
+          "shippingPaise": {
+            "type": "integer",
+            "title": "Shippingpaise"
+          },
+          "taxPaise": {
+            "type": "integer",
+            "title": "Taxpaise"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "shipPhone": {
+            "type": "string",
+            "title": "Shipphone"
+          },
+          "shipLine1": {
+            "type": "string",
+            "title": "Shipline1"
+          },
+          "shipLine2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shipline2"
+          },
+          "shipState": {
+            "$ref": "#/components/schemas/IndianState"
+          },
+          "shipPincode": {
+            "type": "string",
+            "title": "Shippincode"
+          },
+          "invoiceNumber": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invoicenumber"
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiresat"
+          },
+          "paymentMethod": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paymentmethod"
+          },
+          "paymentError": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paymenterror"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/OrderStep"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "refunds": {
+            "items": {
+              "$ref": "#/components/schemas/RefundOut"
+            },
+            "type": "array",
+            "title": "Refunds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "orderNumber",
+          "status",
+          "totalPaise",
+          "createdAt",
+          "shipName",
+          "shipCity",
+          "courier",
+          "trackingNumber",
+          "trackingUrl",
+          "items",
+          "subtotalPaise",
+          "shippingPaise",
+          "taxPaise",
+          "email",
+          "shipPhone",
+          "shipLine1",
+          "shipLine2",
+          "shipState",
+          "shipPincode",
+          "invoiceNumber",
+          "expiresAt",
+          "paymentMethod",
+          "paymentError",
+          "steps",
+          "refunds"
+        ],
+        "title": "OrderOut"
+      },
+      "OrderPatch": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "courier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Courier"
+          },
+          "trackingNumber": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trackingnumber"
+          },
+          "trackingUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500,
+                "pattern": "^https://\\S+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trackingurl"
+          },
+          "adminNote": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000,
+                "pattern": "^[^\\x00]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adminnote"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "OrderPatch"
+      },
+      "OrderRow": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "orderNumber": {
+            "type": "string",
+            "title": "Ordernumber"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "totalPaise": {
+            "type": "integer",
+            "title": "Totalpaise"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "shipName": {
+            "type": "string",
+            "title": "Shipname"
+          },
+          "shipCity": {
+            "type": "string",
+            "title": "Shipcity"
+          },
+          "courier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Courier"
+          },
+          "trackingNumber": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trackingnumber"
+          },
+          "trackingUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trackingurl"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OrderItemOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "orderNumber",
+          "status",
+          "totalPaise",
+          "createdAt",
+          "shipName",
+          "shipCity",
+          "courier",
+          "trackingNumber",
+          "trackingUrl",
+          "items"
+        ],
+        "title": "OrderRow"
+      },
+      "OrderStatus": {
+        "type": "string",
+        "enum": [
+          "pending_payment",
+          "confirmed",
+          "packed",
+          "shipped",
+          "delivered",
+          "cancelled"
+        ],
+        "title": "OrderStatus"
+      },
+      "OrderStep": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "createdAt"
+        ],
+        "title": "OrderStep"
       },
       "OtpPurpose": {
         "type": "string",
@@ -4632,6 +7091,37 @@
         ],
         "title": "Page[EnquiryOut]"
       },
+      "Page_OrderRow_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OrderRow"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "limit"
+        ],
+        "title": "Page[OrderRow]"
+      },
       "Page_ProductCard_": {
         "properties": {
           "items": {
@@ -4756,6 +7246,34 @@
         ],
         "title": "Page[UserRow]"
       },
+      "PaidIn": {
+        "properties": {
+          "gatewayOrderId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Gatewayorderid"
+          },
+          "paymentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Paymentid"
+          },
+          "signature": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Signature"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "gatewayOrderId",
+          "paymentId",
+          "signature"
+        ],
+        "title": "PaidIn",
+        "description": "What the payment window hands back after a payment."
+      },
       "PasswordLogin": {
         "properties": {
           "email": {
@@ -4823,6 +7341,186 @@
         "title": "PasswordSet",
         "description": "Used both to create an account with a password and to reset a forgotten one."
       },
+      "PayOut": {
+        "properties": {
+          "gateway": {
+            "$ref": "#/components/schemas/PaymentGateway"
+          },
+          "publicKey": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publickey"
+          },
+          "gatewayOrderId": {
+            "type": "string",
+            "title": "Gatewayorderid"
+          },
+          "amountPaise": {
+            "type": "integer",
+            "title": "Amountpaise"
+          },
+          "secondsLeft": {
+            "type": "integer",
+            "title": "Secondsleft"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "gateway",
+          "publicKey",
+          "gatewayOrderId",
+          "amountPaise",
+          "secondsLeft",
+          "name",
+          "email",
+          "phone"
+        ],
+        "title": "PayOut",
+        "description": "What the payment window needs."
+      },
+      "PaymentGateway": {
+        "type": "string",
+        "enum": [
+          "razorpay",
+          "test"
+        ],
+        "title": "PaymentGateway"
+      },
+      "PaymentRow": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "gateway": {
+            "$ref": "#/components/schemas/PaymentGateway"
+          },
+          "gatewayOrderId": {
+            "type": "string",
+            "title": "Gatewayorderid"
+          },
+          "gatewayPaymentId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gatewaypaymentid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PaymentStatus"
+          },
+          "amountPaise": {
+            "type": "integer",
+            "title": "Amountpaise"
+          },
+          "method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "paidAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paidat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "gateway",
+          "gatewayOrderId",
+          "gatewayPaymentId",
+          "status",
+          "amountPaise",
+          "method",
+          "error",
+          "paidAt"
+        ],
+        "title": "PaymentRow"
+      },
+      "PaymentStatus": {
+        "type": "string",
+        "enum": [
+          "created",
+          "captured",
+          "failed"
+        ],
+        "title": "PaymentStatus"
+      },
+      "PretendIn": {
+        "properties": {
+          "gatewayOrderId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Gatewayorderid"
+          },
+          "accept": {
+            "type": "boolean",
+            "title": "Accept"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "gatewayOrderId",
+          "accept"
+        ],
+        "title": "PretendIn"
+      },
       "ProductAdminOut": {
         "properties": {
           "id": {
@@ -4881,52 +7579,6 @@
           "status": {
             "$ref": "#/components/schemas/PublishStatus"
           },
-          "metal": {
-            "$ref": "#/components/schemas/Metal"
-          },
-          "purity": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Purity"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "metalColour": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Metalcolour"
-          },
-          "grossWeightG": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Grossweightg"
-          },
-          "netWeightG": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Netweightg"
-          },
           "sizes": {
             "items": {
               "$ref": "#/components/schemas/SizeIn"
@@ -4983,17 +7635,6 @@
             "type": "array",
             "title": "Occasions"
           },
-          "designCode": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Designcode"
-          },
           "images": {
             "items": {
               "$ref": "#/components/schemas/ProductImageOut"
@@ -5022,11 +7663,6 @@
           "description",
           "careNotes",
           "status",
-          "metal",
-          "purity",
-          "metalColour",
-          "grossWeightG",
-          "netWeightG",
           "sizes",
           "quantity",
           "pricePaise",
@@ -5034,7 +7670,6 @@
           "saleEndsAt",
           "isNewArrival",
           "occasions",
-          "designCode",
           "images",
           "createdAt",
           "updatedAt"
@@ -5060,19 +7695,6 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Image"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "metal": {
-            "$ref": "#/components/schemas/Metal"
-          },
-          "purity": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Purity"
               },
               {
                 "type": "null"
@@ -5150,8 +7772,6 @@
           "name",
           "slug",
           "image",
-          "metal",
-          "purity",
           "size",
           "pricePaise",
           "listPricePaise",
@@ -5181,19 +7801,6 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Image"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "metal": {
-            "$ref": "#/components/schemas/Metal"
-          },
-          "purity": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Purity"
               },
               {
                 "type": "null"
@@ -5297,39 +7904,6 @@
             ],
             "title": "Carenotes"
           },
-          "metalColour": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Metalcolour"
-          },
-          "grossWeightG": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Grossweightg"
-          },
-          "netWeightG": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Netweightg"
-          },
           "available": {
             "type": "boolean",
             "title": "Available"
@@ -5355,13 +7929,6 @@
             "type": "array",
             "title": "Breadcrumb"
           },
-          "options": {
-            "items": {
-              "$ref": "#/components/schemas/DesignOption"
-            },
-            "type": "array",
-            "title": "Options"
-          },
           "related": {
             "items": {
               "$ref": "#/components/schemas/ProductCard"
@@ -5376,8 +7943,6 @@
           "name",
           "slug",
           "image",
-          "metal",
-          "purity",
           "size",
           "pricePaise",
           "listPricePaise",
@@ -5388,14 +7953,10 @@
           "shortDescription",
           "description",
           "careNotes",
-          "metalColour",
-          "grossWeightG",
-          "netWeightG",
           "available",
           "sizes",
           "images",
           "breadcrumb",
-          "options",
           "related"
         ],
         "title": "ProductDetail"
@@ -5431,6 +7992,20 @@
               }
             ],
             "title": "Caption"
+          },
+          "aspectRatio": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 3.0,
+                "minimum": 0.4
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aspectratio",
+            "description": "Width divided by height of its frame on the product page. Empty = 4:5"
           }
         },
         "additionalProperties": false,
@@ -5469,6 +8044,17 @@
             ],
             "title": "Caption"
           },
+          "aspectRatio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aspectratio"
+          },
           "url": {
             "type": "string",
             "title": "Url",
@@ -5480,6 +8066,7 @@
           "key",
           "role",
           "caption",
+          "aspectRatio",
           "url"
         ],
         "title": "ProductImageOut"
@@ -5540,65 +8127,6 @@
           "status": {
             "$ref": "#/components/schemas/PublishStatus",
             "default": "draft"
-          },
-          "metal": {
-            "$ref": "#/components/schemas/Metal"
-          },
-          "purity": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Purity"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "metalColour": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 200,
-                "minLength": 1,
-                "pattern": "^[^\\x00-\\x1f\\x7f]*$"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Metalcolour"
-          },
-          "grossWeightG": {
-            "anyOf": [
-              {
-                "type": "number",
-                "exclusiveMaximum": 1000000.0,
-                "exclusiveMinimum": 0.0
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Grossweightg"
-          },
-          "netWeightG": {
-            "anyOf": [
-              {
-                "type": "number",
-                "exclusiveMaximum": 1000000.0,
-                "exclusiveMinimum": 0.0
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Netweightg"
           },
           "sizes": {
             "items": {
@@ -5671,20 +8199,6 @@
             "title": "Occasions",
             "default": []
           },
-          "designCode": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 60,
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Designcode",
-            "description": "The same for one design in several metals"
-          },
           "images": {
             "items": {
               "$ref": "#/components/schemas/ProductImageIn"
@@ -5700,8 +8214,7 @@
         "type": "object",
         "required": [
           "name",
-          "categoryId",
-          "metal"
+          "categoryId"
         ],
         "title": "ProductIn"
       },
@@ -5760,65 +8273,6 @@
           },
           "status": {
             "$ref": "#/components/schemas/PublishStatus"
-          },
-          "metal": {
-            "$ref": "#/components/schemas/Metal"
-          },
-          "purity": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Purity"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "metalColour": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 200,
-                "minLength": 1,
-                "pattern": "^[^\\x00-\\x1f\\x7f]*$"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Metalcolour"
-          },
-          "grossWeightG": {
-            "anyOf": [
-              {
-                "type": "number",
-                "exclusiveMaximum": 1000000.0,
-                "exclusiveMinimum": 0.0
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Grossweightg"
-          },
-          "netWeightG": {
-            "anyOf": [
-              {
-                "type": "number",
-                "exclusiveMaximum": 1000000.0,
-                "exclusiveMinimum": 0.0
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Netweightg"
           },
           "sizes": {
             "items": {
@@ -5887,20 +8341,6 @@
             "maxItems": 20,
             "title": "Occasions"
           },
-          "designCode": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 60,
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Designcode",
-            "description": "The same for one design in several metals"
-          },
           "images": {
             "items": {
               "$ref": "#/components/schemas/ProductImageIn"
@@ -5909,6 +8349,20 @@
             "maxItems": 20,
             "title": "Images",
             "description": "In the order they are shown"
+          },
+          "stockSeen": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stockseen",
+            "description": "The total stock on the admin's screen, so that a sale in the meantime is not undone"
           }
         },
         "additionalProperties": false,
@@ -6041,19 +8495,6 @@
           "status": {
             "$ref": "#/components/schemas/PublishStatus"
           },
-          "metal": {
-            "$ref": "#/components/schemas/Metal"
-          },
-          "purity": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Purity"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
           "quantity": {
             "type": "integer",
             "title": "Quantity"
@@ -6102,8 +8543,6 @@
           "slug",
           "category",
           "status",
-          "metal",
-          "purity",
           "quantity",
           "pricePaise",
           "salePricePaise",
@@ -6142,20 +8581,118 @@
         ],
         "title": "PublishStatus"
       },
-      "Purity": {
+      "RefundIn": {
+        "properties": {
+          "amountPaise": {
+            "type": "integer",
+            "maximum": 1000000000000.0,
+            "minimum": 1.0,
+            "title": "Amountpaise"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "amountPaise",
+          "reason"
+        ],
+        "title": "RefundIn"
+      },
+      "RefundOut": {
+        "properties": {
+          "amountPaise": {
+            "type": "integer",
+            "title": "Amountpaise"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RefundStatus"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "amountPaise",
+          "status",
+          "createdAt"
+        ],
+        "title": "RefundOut"
+      },
+      "RefundRow": {
+        "properties": {
+          "amountPaise": {
+            "type": "integer",
+            "title": "Amountpaise"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RefundStatus"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "gatewayRefundId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gatewayrefundid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "amountPaise",
+          "status",
+          "createdAt",
+          "id",
+          "reason",
+          "gatewayRefundId"
+        ],
+        "title": "RefundRow"
+      },
+      "RefundStatus": {
         "type": "string",
         "enum": [
-          "18K",
-          "22K",
-          "925",
-          "950"
+          "pending",
+          "processed",
+          "failed"
         ],
-        "title": "Purity"
+        "title": "RefundStatus"
       },
       "SectionIn": {
         "properties": {
           "type": {
             "$ref": "#/components/schemas/SectionType"
+          },
+          "content": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Content",
+            "description": "Checked against the section type"
           },
           "name": {
             "type": "string",
@@ -6163,12 +8700,6 @@
             "minLength": 1,
             "pattern": "^[^\\x00-\\x1f\\x7f]*$",
             "title": "Name"
-          },
-          "content": {
-            "additionalProperties": true,
-            "type": "object",
-            "title": "Content",
-            "description": "Checked against the section type"
           },
           "sortOrder": {
             "type": "integer",
@@ -6187,8 +8718,8 @@
         "type": "object",
         "required": [
           "type",
-          "name",
-          "content"
+          "content",
+          "name"
         ],
         "title": "SectionIn"
       },
@@ -6267,6 +8798,26 @@
         "additionalProperties": false,
         "type": "object",
         "title": "SectionPatch"
+      },
+      "SectionTry": {
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SectionType"
+          },
+          "content": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Content",
+            "description": "Checked against the section type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "content"
+        ],
+        "title": "SectionTry"
       },
       "SectionType": {
         "type": "string",
@@ -6372,6 +8923,47 @@
             },
             "type": "array",
             "title": "Footermenu"
+          },
+          "shippingFeePaise": {
+            "type": "integer",
+            "title": "Shippingfeepaise"
+          },
+          "freeShippingAbovePaise": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Freeshippingabovepaise"
+          },
+          "gstRate": {
+            "type": "number",
+            "title": "Gstrate"
+          },
+          "hsnCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hsncode"
+          },
+          "gstin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gstin"
           }
         },
         "type": "object",
@@ -6385,7 +8977,12 @@
           "trustLine",
           "shippingText",
           "newsletterText",
-          "footerMenu"
+          "footerMenu",
+          "shippingFeePaise",
+          "freeShippingAbovePaise",
+          "gstRate",
+          "hsnCode",
+          "gstin"
         ],
         "title": "SettingsOut"
       },
@@ -6501,6 +9098,55 @@
             "type": "array",
             "maxItems": 6,
             "title": "Footermenu"
+          },
+          "shippingFeePaise": {
+            "type": "integer",
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Shippingfeepaise"
+          },
+          "freeShippingAbovePaise": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000000000.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Freeshippingabovepaise"
+          },
+          "gstRate": {
+            "type": "number",
+            "maximum": 99.0,
+            "minimum": 0.0,
+            "title": "Gstrate"
+          },
+          "hsnCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4,8}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hsncode"
+          },
+          "gstin": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z]$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gstin"
           }
         },
         "additionalProperties": false,
@@ -6685,6 +9331,18 @@
             "maxItems": 2,
             "title": "Images",
             "default": []
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "pearl",
+              "blush",
+              "sage",
+              "lavender",
+              "sandal"
+            ],
+            "title": "Background",
+            "default": "blush"
           }
         },
         "additionalProperties": false,
@@ -6768,6 +9426,19 @@
             "type": "boolean",
             "title": "Dark",
             "default": false
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "pearl",
+              "blush",
+              "sage",
+              "lavender",
+              "sandal"
+            ],
+            "title": "Background",
+            "description": "Only used when it is not dark",
+            "default": "pearl"
           }
         },
         "additionalProperties": false,

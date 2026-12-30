@@ -23,13 +23,50 @@ export const zButton = z.object({
 });
 
 /**
+ * CancelIn
+ */
+export const zCancelIn = z.object({
+    reason: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/)
+});
+
+/**
+ * CartLineIn
+ */
+export const zCartLineIn = z.object({
+    productId: z.uuid(),
+    size: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/).nullish(),
+    quantity: z.int().gte(1).lte(10).optional().default(1)
+});
+
+/**
+ * CartIn
+ */
+export const zCartIn = z.object({
+    items: z.array(zCartLineIn).max(50)
+});
+
+/**
+ * CartQuantity
+ */
+export const zCartQuantity = z.object({
+    quantity: z.int().gte(1).lte(10)
+});
+
+/**
  * CategoryGrid
  */
 export const zCategoryGrid = z.object({
     eyebrow: z.string().max(300).regex(/^[^\x00]*$/).nullish(),
     title: z.string().min(1).max(300).regex(/^[^\x00]*$/),
     link: zButton.nullish(),
-    categoryIds: z.array(z.uuid()).min(1).max(12)
+    categoryIds: z.array(z.uuid()).min(1).max(12),
+    background: z.enum([
+        'pearl',
+        'blush',
+        'sage',
+        'lavender',
+        'sandal'
+    ]).optional().default('sage')
 });
 
 /**
@@ -109,19 +146,13 @@ export const zCrumb = z.object({
 /**
  * EnquiryKind
  */
-export const zEnquiryKind = z.enum([
-    'product',
-    'call',
-    'general'
-]);
+export const zEnquiryKind = z.enum(['call', 'general']);
 
 /**
  * EnquiryIn
  */
 export const zEnquiryIn = z.object({
     kind: zEnquiryKind,
-    productId: z.uuid().nullish(),
-    size: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/).nullish(),
     name: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/),
     phone: z.string().min(7).max(30).nullish(),
     email: z.email().max(254).nullish(),
@@ -153,9 +184,6 @@ export const zEnquiryOut = z.object({
     id: z.uuid(),
     referenceNo: z.int(),
     kind: zEnquiryKind,
-    productName: z.string().nullable(),
-    productSlug: z.string().nullable(),
-    size: z.string().nullable(),
     name: z.string(),
     phone: z.string().nullable(),
     email: z.string().nullable(),
@@ -215,6 +243,34 @@ export const zImage = z.object({
     key: z.string().max(60).regex(/^media\/[0-9]{4}\/[0-9]{2}\/[0-9a-f]{32}\.(jpg|png|webp|avif)$/),
     alt: z.string().max(300).regex(/^[^\x00]*$/).optional().default(''),
     url: z.string().readonly()
+});
+
+/**
+ * CartLine
+ */
+export const zCartLine = z.object({
+    id: z.uuid().nullable(),
+    productId: z.uuid(),
+    name: z.string(),
+    slug: z.string(),
+    size: z.string().nullable(),
+    image: zImage.nullable(),
+    pricePaise: z.int().nullable(),
+    listPricePaise: z.int().nullable(),
+    quantity: z.int(),
+    most: z.int(),
+    problem: z.string().nullable()
+});
+
+/**
+ * CartOut
+ */
+export const zCartOut = z.object({
+    items: z.array(zCartLine),
+    subtotalPaise: z.int(),
+    shippingPaise: z.int(),
+    totalPaise: z.int(),
+    ready: z.boolean()
 });
 
 /**
@@ -289,7 +345,14 @@ export const zCommitments = z.object({
     title: z.string().min(1).max(300).regex(/^[^\x00]*$/),
     text: z.string().max(1000).regex(/^[^\x00]*$/).nullish(),
     image: zImage.nullish(),
-    items: z.array(zCommitment).min(1).max(5)
+    items: z.array(zCommitment).min(1).max(5),
+    background: z.enum([
+        'pearl',
+        'blush',
+        'sage',
+        'lavender',
+        'sandal'
+    ]).optional().default('sage')
 });
 
 /**
@@ -325,13 +388,89 @@ export const zImageBandSection = z.object({
 export const zImageRole = z.enum(['gallery', 'worn']);
 
 /**
- * Metal
+ * IndianState
  */
-export const zMetal = z.enum([
-    'gold',
-    'silver',
-    'platinum'
+export const zIndianState = z.enum([
+    'Andaman and Nicobar Islands',
+    'Andhra Pradesh',
+    'Arunachal Pradesh',
+    'Assam',
+    'Bihar',
+    'Chandigarh',
+    'Chhattisgarh',
+    'Dadra and Nagar Haveli and Daman and Diu',
+    'Delhi',
+    'Goa',
+    'Gujarat',
+    'Haryana',
+    'Himachal Pradesh',
+    'Jammu and Kashmir',
+    'Jharkhand',
+    'Karnataka',
+    'Kerala',
+    'Ladakh',
+    'Lakshadweep',
+    'Madhya Pradesh',
+    'Maharashtra',
+    'Manipur',
+    'Meghalaya',
+    'Mizoram',
+    'Nagaland',
+    'Odisha',
+    'Puducherry',
+    'Punjab',
+    'Rajasthan',
+    'Sikkim',
+    'Tamil Nadu',
+    'Telangana',
+    'Tripura',
+    'Uttar Pradesh',
+    'Uttarakhand',
+    'West Bengal'
 ]);
+
+/**
+ * AddressIn
+ */
+export const zAddressIn = z.object({
+    name: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/),
+    phone: z.string().min(7).max(30),
+    line1: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/),
+    line2: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/).nullish(),
+    city: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/),
+    state: zIndianState,
+    pincode: z.string().regex(/^[1-9][0-9]{5}$/),
+    isDefault: z.boolean().optional().default(false)
+});
+
+/**
+ * AddressOut
+ */
+export const zAddressOut = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    phone: z.string(),
+    line1: z.string(),
+    line2: z.string().nullable(),
+    city: z.string(),
+    state: zIndianState,
+    pincode: z.string(),
+    isDefault: z.boolean()
+});
+
+/**
+ * AddressPatch
+ */
+export const zAddressPatch = z.object({
+    name: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/).optional(),
+    phone: z.string().min(7).max(30).optional(),
+    line1: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/).optional(),
+    line2: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/).nullish(),
+    city: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/).optional(),
+    state: zIndianState.optional(),
+    pincode: z.string().regex(/^[1-9][0-9]{5}$/).optional(),
+    isDefault: z.boolean().optional()
+});
 
 /**
  * NewsletterIn
@@ -365,7 +504,14 @@ export const zOccasionTile = z.object({
 export const zOccasions = z.object({
     eyebrow: z.string().max(300).regex(/^[^\x00]*$/).nullish(),
     title: z.string().min(1).max(300).regex(/^[^\x00]*$/),
-    tiles: z.array(zOccasionTile).min(1).max(3)
+    tiles: z.array(zOccasionTile).min(1).max(3),
+    background: z.enum([
+        'pearl',
+        'blush',
+        'sage',
+        'lavender',
+        'sandal'
+    ]).optional().default('pearl')
 });
 
 /**
@@ -385,7 +531,95 @@ export const zOffers = z.object({
     title: z.string().min(1).max(300).regex(/^[^\x00]*$/),
     link: zButton.nullish(),
     limit: z.int().gte(1).lte(12).optional().default(4),
-    note: z.string().max(300).regex(/^[^\x00]*$/).nullish()
+    note: z.string().max(300).regex(/^[^\x00]*$/).nullish(),
+    background: z.enum([
+        'pearl',
+        'blush',
+        'sage',
+        'lavender',
+        'sandal'
+    ]).optional().default('sandal')
+});
+
+/**
+ * OrderIn
+ */
+export const zOrderIn = z.object({
+    requestKey: z.uuid(),
+    addressId: z.uuid(),
+    email: z.email().max(254).nullish(),
+    totalPaise: z.int().gte(1).lte(1000000000000)
+});
+
+/**
+ * OrderItemOut
+ */
+export const zOrderItemOut = z.object({
+    productId: z.uuid(),
+    slug: z.string().nullable(),
+    name: z.string(),
+    size: z.string().nullable(),
+    image: zImage.nullable(),
+    pricePaise: z.int(),
+    quantity: z.int()
+});
+
+/**
+ * OrderStatus
+ */
+export const zOrderStatus = z.enum([
+    'pending_payment',
+    'confirmed',
+    'packed',
+    'shipped',
+    'delivered',
+    'cancelled'
+]);
+
+/**
+ * EventRow
+ */
+export const zEventRow = z.object({
+    status: zOrderStatus,
+    createdAt: z.iso.datetime(),
+    note: z.string().nullable(),
+    by: z.string().nullable()
+});
+
+/**
+ * OrderPatch
+ */
+export const zOrderPatch = z.object({
+    status: zOrderStatus.optional(),
+    courier: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/).nullish(),
+    trackingNumber: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/).nullish(),
+    trackingUrl: z.string().max(500).regex(/^https:\/\/\S+$/).nullish(),
+    adminNote: z.string().max(2000).regex(/^[^\x00]*$/).nullish()
+});
+
+/**
+ * OrderRow
+ */
+export const zOrderRow = z.object({
+    id: z.uuid(),
+    orderNumber: z.string(),
+    status: zOrderStatus,
+    totalPaise: z.int(),
+    createdAt: z.iso.datetime(),
+    shipName: z.string(),
+    shipCity: z.string(),
+    courier: z.string().nullable(),
+    trackingNumber: z.string().nullable(),
+    trackingUrl: z.string().nullable(),
+    items: z.array(zOrderItemOut)
+});
+
+/**
+ * OrderStep
+ */
+export const zOrderStep = z.object({
+    status: zOrderStatus,
+    createdAt: z.iso.datetime()
 });
 
 /**
@@ -412,6 +646,27 @@ export const zPageEnquiryOut = z.object({
 });
 
 /**
+ * Page[OrderRow]
+ */
+export const zPageOrderRow = z.object({
+    items: z.array(zOrderRow),
+    total: z.int(),
+    page: z.int(),
+    limit: z.int()
+});
+
+/**
+ * PaidIn
+ *
+ * What the payment window hands back after a payment.
+ */
+export const zPaidIn = z.object({
+    gatewayOrderId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
+    paymentId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
+    signature: z.string().regex(/^[0-9a-f]{64}$/)
+});
+
+/**
  * PasswordLogin
  */
 export const zPasswordLogin = z.object({
@@ -432,13 +687,104 @@ export const zPasswordSet = z.object({
 });
 
 /**
+ * PaymentGateway
+ */
+export const zPaymentGateway = z.enum(['razorpay', 'test']);
+
+/**
+ * PayOut
+ *
+ * What the payment window needs.
+ */
+export const zPayOut = z.object({
+    gateway: zPaymentGateway,
+    publicKey: z.string().nullable(),
+    gatewayOrderId: z.string(),
+    amountPaise: z.int(),
+    secondsLeft: z.int(),
+    name: z.string(),
+    email: z.string().nullable(),
+    phone: z.string()
+});
+
+/**
+ * PaymentStatus
+ */
+export const zPaymentStatus = z.enum([
+    'created',
+    'captured',
+    'failed'
+]);
+
+/**
+ * PaymentRow
+ */
+export const zPaymentRow = z.object({
+    id: z.uuid(),
+    gateway: zPaymentGateway,
+    gatewayOrderId: z.string(),
+    gatewayPaymentId: z.string().nullable(),
+    status: zPaymentStatus,
+    amountPaise: z.int(),
+    method: z.string().nullable(),
+    error: z.string().nullable(),
+    paidAt: z.iso.datetime().nullable()
+});
+
+/**
+ * PretendIn
+ */
+export const zPretendIn = z.object({
+    gatewayOrderId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
+    accept: z.boolean()
+});
+
+/**
+ * ProductCard
+ */
+export const zProductCard = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    slug: z.string(),
+    image: zImage.nullable(),
+    size: z.string().nullable(),
+    pricePaise: z.int().nullable(),
+    listPricePaise: z.int().nullable(),
+    offerPercent: z.int().nullable(),
+    offerEndsAt: z.iso.datetime().nullable(),
+    hasMorePrices: z.boolean(),
+    isNewArrival: z.boolean()
+});
+
+/**
+ * OffersSection
+ */
+export const zOffersSection = z.object({
+    id: z.uuid(),
+    type: z.literal('offers'),
+    content: zOffers,
+    products: z.array(zProductCard)
+});
+
+/**
+ * Page[ProductCard]
+ */
+export const zPageProductCard = z.object({
+    items: z.array(zProductCard),
+    total: z.int(),
+    page: z.int(),
+    limit: z.int()
+});
+
+/**
  * ProductImageIn
  */
 export const zProductImageIn = z.object({
     key: z.string().max(60).regex(/^media\/[0-9]{4}\/[0-9]{2}\/[0-9a-f]{32}\.(jpg|png|webp|avif)$/),
     alt: z.string().max(300).regex(/^[^\x00]*$/).optional().default(''),
     role: zImageRole.optional().default('gallery'),
-    caption: z.string().max(300).regex(/^[^\x00]*$/).nullish()
+    caption: z.string().max(300).regex(/^[^\x00]*$/).nullish(),
+    aspectRatio: z.number().gte(0.4).lte(3).nullish()
 });
 
 /**
@@ -449,6 +795,7 @@ export const zProductImageOut = z.object({
     alt: z.string().max(300).regex(/^[^\x00]*$/).optional().default(''),
     role: zImageRole,
     caption: z.string().nullable(),
+    aspectRatio: z.number().nullable(),
     url: z.string().readonly()
 });
 
@@ -468,6 +815,16 @@ export const zProductRail = z.object({
         'sandal'
     ]).optional().default('pearl'),
     collectionId: z.uuid().nullish()
+});
+
+/**
+ * ProductRailSection
+ */
+export const zProductRailSection = z.object({
+    id: z.uuid(),
+    type: z.literal('product_rail'),
+    content: zProductRail,
+    products: z.array(zProductCard)
 });
 
 /**
@@ -517,76 +874,6 @@ export const zPagePatch = z.object({
 });
 
 /**
- * Purity
- */
-export const zPurity = z.enum([
-    '18K',
-    '22K',
-    '925',
-    '950'
-]);
-
-/**
- * DesignOption
- *
- * The same design in another metal.
- */
-export const zDesignOption = z.object({
-    slug: z.string(),
-    metal: zMetal,
-    purity: zPurity.nullable()
-});
-
-/**
- * ProductCard
- */
-export const zProductCard = z.object({
-    id: z.uuid(),
-    name: z.string(),
-    slug: z.string(),
-    image: zImage.nullable(),
-    metal: zMetal,
-    purity: zPurity.nullable(),
-    size: z.string().nullable(),
-    pricePaise: z.int().nullable(),
-    listPricePaise: z.int().nullable(),
-    offerPercent: z.int().nullable(),
-    offerEndsAt: z.iso.datetime().nullable(),
-    hasMorePrices: z.boolean(),
-    isNewArrival: z.boolean()
-});
-
-/**
- * OffersSection
- */
-export const zOffersSection = z.object({
-    id: z.uuid(),
-    type: z.literal('offers'),
-    content: zOffers,
-    products: z.array(zProductCard)
-});
-
-/**
- * Page[ProductCard]
- */
-export const zPageProductCard = z.object({
-    items: z.array(zProductCard),
-    total: z.int(),
-    page: z.int(),
-    limit: z.int()
-});
-
-/**
- * ProductRailSection
- */
-export const zProductRailSection = z.object({
-    id: z.uuid(),
-    type: z.literal('product_rail'),
-    content: zProductRail,
-    products: z.array(zProductCard)
-});
-
-/**
  * ProductRow
  */
 export const zProductRow = z.object({
@@ -595,8 +882,6 @@ export const zProductRow = z.object({
     slug: z.string(),
     category: z.string(),
     status: zPublishStatus,
-    metal: zMetal,
-    purity: zPurity.nullable(),
     quantity: z.int(),
     pricePaise: z.int().nullable(),
     salePricePaise: z.int().nullable(),
@@ -612,6 +897,115 @@ export const zPageProductRow = z.object({
     total: z.int(),
     page: z.int(),
     limit: z.int()
+});
+
+/**
+ * RefundIn
+ */
+export const zRefundIn = z.object({
+    amountPaise: z.int().gte(1).lte(1000000000000),
+    reason: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/)
+});
+
+/**
+ * RefundStatus
+ */
+export const zRefundStatus = z.enum([
+    'pending',
+    'processed',
+    'failed'
+]);
+
+/**
+ * RefundOut
+ */
+export const zRefundOut = z.object({
+    amountPaise: z.int(),
+    status: zRefundStatus,
+    createdAt: z.iso.datetime()
+});
+
+/**
+ * OrderOut
+ */
+export const zOrderOut = z.object({
+    id: z.uuid(),
+    orderNumber: z.string(),
+    status: zOrderStatus,
+    totalPaise: z.int(),
+    createdAt: z.iso.datetime(),
+    shipName: z.string(),
+    shipCity: z.string(),
+    courier: z.string().nullable(),
+    trackingNumber: z.string().nullable(),
+    trackingUrl: z.string().nullable(),
+    items: z.array(zOrderItemOut),
+    subtotalPaise: z.int(),
+    shippingPaise: z.int(),
+    taxPaise: z.int(),
+    email: z.string().nullable(),
+    shipPhone: z.string(),
+    shipLine1: z.string(),
+    shipLine2: z.string().nullable(),
+    shipState: zIndianState,
+    shipPincode: z.string(),
+    invoiceNumber: z.string().nullable(),
+    expiresAt: z.iso.datetime().nullable(),
+    paymentMethod: z.string().nullable(),
+    paymentError: z.string().nullable(),
+    steps: z.array(zOrderStep),
+    refunds: z.array(zRefundOut)
+});
+
+/**
+ * RefundRow
+ */
+export const zRefundRow = z.object({
+    amountPaise: z.int(),
+    status: zRefundStatus,
+    createdAt: z.iso.datetime(),
+    id: z.uuid(),
+    reason: z.string(),
+    gatewayRefundId: z.string().nullable()
+});
+
+/**
+ * OrderAdminOut
+ */
+export const zOrderAdminOut = z.object({
+    id: z.uuid(),
+    orderNumber: z.string(),
+    status: zOrderStatus,
+    totalPaise: z.int(),
+    createdAt: z.iso.datetime(),
+    shipName: z.string(),
+    shipCity: z.string(),
+    courier: z.string().nullable(),
+    trackingNumber: z.string().nullable(),
+    trackingUrl: z.string().nullable(),
+    items: z.array(zOrderItemOut),
+    subtotalPaise: z.int(),
+    shippingPaise: z.int(),
+    taxPaise: z.int(),
+    email: z.string().nullable(),
+    shipPhone: z.string(),
+    shipLine1: z.string(),
+    shipLine2: z.string().nullable(),
+    shipState: zIndianState,
+    shipPincode: z.string(),
+    invoiceNumber: z.string().nullable(),
+    expiresAt: z.iso.datetime().nullable(),
+    paymentMethod: z.string().nullable(),
+    paymentError: z.string().nullable(),
+    steps: z.array(zOrderStep),
+    refunds: z.array(zRefundRow),
+    userId: z.uuid(),
+    adminNote: z.string().nullable(),
+    refundablePaise: z.int(),
+    next: zOrderStatus.nullable(),
+    canCancel: z.boolean(),
+    payments: z.array(zPaymentRow),
+    events: z.array(zEventRow)
 });
 
 /**
@@ -643,8 +1037,8 @@ export const zSectionType = z.enum([
  */
 export const zSectionIn = z.object({
     type: zSectionType,
-    name: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/),
     content: z.record(z.string(), z.unknown()),
+    name: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/),
     sortOrder: z.int().gte(0).lte(100000).optional().default(1000),
     isActive: z.boolean().optional().default(true)
 });
@@ -663,6 +1057,14 @@ export const zSectionOut = z.object({
 });
 
 /**
+ * SectionTry
+ */
+export const zSectionTry = z.object({
+    type: zSectionType,
+    content: z.record(z.string(), z.unknown())
+});
+
+/**
  * SettingsOut
  */
 export const zSettingsOut = z.object({
@@ -675,7 +1077,12 @@ export const zSettingsOut = z.object({
     trustLine: z.array(z.string()),
     shippingText: z.string().nullable(),
     newsletterText: z.string().nullable(),
-    footerMenu: z.array(zFooterColumn)
+    footerMenu: z.array(zFooterColumn),
+    shippingFeePaise: z.int(),
+    freeShippingAbovePaise: z.int().nullable(),
+    gstRate: z.number(),
+    hsnCode: z.string().nullable(),
+    gstin: z.string().nullable()
 });
 
 /**
@@ -691,7 +1098,12 @@ export const zSettingsPatch = z.object({
     trustLine: z.array(z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/)).max(6).optional(),
     shippingText: z.string().max(20000).regex(/^[^\x00]*$/).nullish(),
     newsletterText: z.string().max(300).regex(/^[^\x00]*$/).nullish(),
-    footerMenu: z.array(zFooterColumn).max(6).optional()
+    footerMenu: z.array(zFooterColumn).max(6).optional(),
+    shippingFeePaise: z.int().gte(0).lte(1000000000000).optional(),
+    freeShippingAbovePaise: z.int().gte(1).lte(1000000000000).nullish(),
+    gstRate: z.number().gte(0).lte(99).optional(),
+    hsnCode: z.string().regex(/^[0-9]{4,8}$/).nullish(),
+    gstin: z.string().regex(/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z]$/).nullish()
 });
 
 /**
@@ -724,11 +1136,6 @@ export const zProductAdminOut = z.object({
     description: z.string().nullable(),
     careNotes: z.string().nullable(),
     status: zPublishStatus,
-    metal: zMetal,
-    purity: zPurity.nullable(),
-    metalColour: z.string().nullable(),
-    grossWeightG: z.string().nullable(),
-    netWeightG: z.string().nullable(),
     sizes: z.array(zSizeIn),
     quantity: z.int(),
     pricePaise: z.int().nullable(),
@@ -736,7 +1143,6 @@ export const zProductAdminOut = z.object({
     saleEndsAt: z.iso.datetime().nullable(),
     isNewArrival: z.boolean(),
     occasions: z.array(zOccasion),
-    designCode: z.string().nullable(),
     images: z.array(zProductImageOut),
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime()
@@ -752,17 +1158,6 @@ export const zProductIn = z.object({
     description: z.string().max(20000).regex(/^[^\x00]*$/).nullish(),
     careNotes: z.string().max(20000).regex(/^[^\x00]*$/).nullish(),
     status: zPublishStatus.optional().default('draft'),
-    metal: zMetal,
-    purity: zPurity.nullish(),
-    metalColour: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/).nullish(),
-    grossWeightG: z.union([
-        z.number().gt(0).lt(1000000),
-        z.string()
-    ]).nullish(),
-    netWeightG: z.union([
-        z.number().gt(0).lt(1000000),
-        z.string()
-    ]).nullish(),
     sizes: z.array(zSizeIn).max(50).optional().default([]),
     quantity: z.int().gte(0).lte(1000000).optional().default(0),
     pricePaise: z.int().gte(1).lte(1000000000000).nullish(),
@@ -770,7 +1165,6 @@ export const zProductIn = z.object({
     saleEndsAt: z.iso.datetime().nullish(),
     isNewArrival: z.boolean().optional().default(false),
     occasions: z.array(zOccasion).max(20).optional().default([]),
-    designCode: z.string().max(60).regex(/^[A-Za-z0-9][A-Za-z0-9-]*$/).nullish(),
     images: z.array(zProductImageIn).max(20).optional().default([])
 });
 
@@ -784,17 +1178,6 @@ export const zProductPatch = z.object({
     description: z.string().max(20000).regex(/^[^\x00]*$/).nullish(),
     careNotes: z.string().max(20000).regex(/^[^\x00]*$/).nullish(),
     status: zPublishStatus.optional(),
-    metal: zMetal.optional(),
-    purity: zPurity.nullish(),
-    metalColour: z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/).nullish(),
-    grossWeightG: z.union([
-        z.number().gt(0).lt(1000000),
-        z.string()
-    ]).nullish(),
-    netWeightG: z.union([
-        z.number().gt(0).lt(1000000),
-        z.string()
-    ]).nullish(),
     sizes: z.array(zSizeIn).max(50).optional(),
     quantity: z.int().gte(0).lte(1000000).optional(),
     pricePaise: z.int().gte(1).lte(1000000000000).nullish(),
@@ -802,8 +1185,8 @@ export const zProductPatch = z.object({
     saleEndsAt: z.iso.datetime().nullish(),
     isNewArrival: z.boolean().optional(),
     occasions: z.array(zOccasion).max(20).optional(),
-    designCode: z.string().max(60).regex(/^[A-Za-z0-9][A-Za-z0-9-]*$/).nullish(),
-    images: z.array(zProductImageIn).max(20).optional()
+    images: z.array(zProductImageIn).max(20).optional(),
+    stockSeen: z.int().gte(0).lte(1000000).nullish()
 });
 
 /**
@@ -825,8 +1208,6 @@ export const zProductDetail = z.object({
     name: z.string(),
     slug: z.string(),
     image: zImage.nullable(),
-    metal: zMetal,
-    purity: zPurity.nullable(),
     size: z.string().nullable(),
     pricePaise: z.int().nullable(),
     listPricePaise: z.int().nullable(),
@@ -837,14 +1218,10 @@ export const zProductDetail = z.object({
     shortDescription: z.string().nullable(),
     description: z.string().nullable(),
     careNotes: z.string().nullable(),
-    metalColour: z.string().nullable(),
-    grossWeightG: z.string().nullable(),
-    netWeightG: z.string().nullable(),
     available: z.boolean(),
     sizes: z.array(zSizeOut),
     images: z.array(zProductImageOut),
     breadcrumb: z.array(zCrumb),
-    options: z.array(zDesignOption),
     related: z.array(zProductCard)
 });
 
@@ -856,7 +1233,14 @@ export const zStory = z.object({
     title: z.string().min(1).max(300).regex(/^[^\x00]*$/),
     text: z.string().max(1000).regex(/^[^\x00]*$/).nullish(),
     link: zButton.nullish(),
-    images: z.array(zImage).max(2).optional().default([])
+    images: z.array(zImage).max(2).optional().default([]),
+    background: z.enum([
+        'pearl',
+        'blush',
+        'sage',
+        'lavender',
+        'sandal'
+    ]).optional().default('blush')
 });
 
 /**
@@ -892,7 +1276,14 @@ export const zPageSubscriberOut = z.object({
  */
 export const zTicker = z.object({
     items: z.array(z.string().min(1).max(200).regex(/^[^\x00-\x1f\x7f]*$/)).min(1).max(20),
-    dark: z.boolean().optional().default(false)
+    dark: z.boolean().optional().default(false),
+    background: z.enum([
+        'pearl',
+        'blush',
+        'sage',
+        'lavender',
+        'sandal'
+    ]).optional().default('pearl')
 });
 
 /**
@@ -1050,6 +1441,34 @@ export const zImageWritable = z.object({
 });
 
 /**
+ * CartLine
+ */
+export const zCartLineWritable = z.object({
+    id: z.uuid().nullable(),
+    productId: z.uuid(),
+    name: z.string(),
+    slug: z.string(),
+    size: z.string().nullable(),
+    image: zImageWritable.nullable(),
+    pricePaise: z.int().nullable(),
+    listPricePaise: z.int().nullable(),
+    quantity: z.int(),
+    most: z.int(),
+    problem: z.string().nullable()
+});
+
+/**
+ * CartOut
+ */
+export const zCartOutWritable = z.object({
+    items: z.array(zCartLineWritable),
+    subtotalPaise: z.int(),
+    shippingPaise: z.int(),
+    totalPaise: z.int(),
+    ready: z.boolean()
+});
+
+/**
  * CategoryNode
  */
 export const zCategoryNodeWritable = z.object({
@@ -1090,7 +1509,14 @@ export const zCommitmentsWritable = z.object({
     title: z.string().min(1).max(300).regex(/^[^\x00]*$/),
     text: z.string().max(1000).regex(/^[^\x00]*$/).nullish(),
     image: zImageWritable.nullish(),
-    items: z.array(zCommitment).min(1).max(5)
+    items: z.array(zCommitment).min(1).max(5),
+    background: z.enum([
+        'pearl',
+        'blush',
+        'sage',
+        'lavender',
+        'sandal'
+    ]).optional().default('sage')
 });
 
 /**
@@ -1136,7 +1562,14 @@ export const zOccasionTileWritable = z.object({
 export const zOccasionsWritable = z.object({
     eyebrow: z.string().max(300).regex(/^[^\x00]*$/).nullish(),
     title: z.string().min(1).max(300).regex(/^[^\x00]*$/),
-    tiles: z.array(zOccasionTileWritable).min(1).max(3)
+    tiles: z.array(zOccasionTileWritable).min(1).max(3),
+    background: z.enum([
+        'pearl',
+        'blush',
+        'sage',
+        'lavender',
+        'sandal'
+    ]).optional().default('pearl')
 });
 
 /**
@@ -1149,6 +1582,117 @@ export const zOccasionsSectionWritable = z.object({
 });
 
 /**
+ * OrderItemOut
+ */
+export const zOrderItemOutWritable = z.object({
+    productId: z.uuid(),
+    slug: z.string().nullable(),
+    name: z.string(),
+    size: z.string().nullable(),
+    image: zImageWritable.nullable(),
+    pricePaise: z.int(),
+    quantity: z.int()
+});
+
+/**
+ * OrderAdminOut
+ */
+export const zOrderAdminOutWritable = z.object({
+    id: z.uuid(),
+    orderNumber: z.string(),
+    status: zOrderStatus,
+    totalPaise: z.int(),
+    createdAt: z.iso.datetime(),
+    shipName: z.string(),
+    shipCity: z.string(),
+    courier: z.string().nullable(),
+    trackingNumber: z.string().nullable(),
+    trackingUrl: z.string().nullable(),
+    items: z.array(zOrderItemOutWritable),
+    subtotalPaise: z.int(),
+    shippingPaise: z.int(),
+    taxPaise: z.int(),
+    email: z.string().nullable(),
+    shipPhone: z.string(),
+    shipLine1: z.string(),
+    shipLine2: z.string().nullable(),
+    shipState: zIndianState,
+    shipPincode: z.string(),
+    invoiceNumber: z.string().nullable(),
+    expiresAt: z.iso.datetime().nullable(),
+    paymentMethod: z.string().nullable(),
+    paymentError: z.string().nullable(),
+    steps: z.array(zOrderStep),
+    refunds: z.array(zRefundRow),
+    userId: z.uuid(),
+    adminNote: z.string().nullable(),
+    refundablePaise: z.int(),
+    next: zOrderStatus.nullable(),
+    canCancel: z.boolean(),
+    payments: z.array(zPaymentRow),
+    events: z.array(zEventRow)
+});
+
+/**
+ * OrderOut
+ */
+export const zOrderOutWritable = z.object({
+    id: z.uuid(),
+    orderNumber: z.string(),
+    status: zOrderStatus,
+    totalPaise: z.int(),
+    createdAt: z.iso.datetime(),
+    shipName: z.string(),
+    shipCity: z.string(),
+    courier: z.string().nullable(),
+    trackingNumber: z.string().nullable(),
+    trackingUrl: z.string().nullable(),
+    items: z.array(zOrderItemOutWritable),
+    subtotalPaise: z.int(),
+    shippingPaise: z.int(),
+    taxPaise: z.int(),
+    email: z.string().nullable(),
+    shipPhone: z.string(),
+    shipLine1: z.string(),
+    shipLine2: z.string().nullable(),
+    shipState: zIndianState,
+    shipPincode: z.string(),
+    invoiceNumber: z.string().nullable(),
+    expiresAt: z.iso.datetime().nullable(),
+    paymentMethod: z.string().nullable(),
+    paymentError: z.string().nullable(),
+    steps: z.array(zOrderStep),
+    refunds: z.array(zRefundOut)
+});
+
+/**
+ * OrderRow
+ */
+export const zOrderRowWritable = z.object({
+    id: z.uuid(),
+    orderNumber: z.string(),
+    status: zOrderStatus,
+    totalPaise: z.int(),
+    createdAt: z.iso.datetime(),
+    shipName: z.string(),
+    shipCity: z.string(),
+    courier: z.string().nullable(),
+    trackingNumber: z.string().nullable(),
+    trackingUrl: z.string().nullable(),
+    items: z.array(zOrderItemOutWritable)
+});
+
+/**
+ * Page[OrderRow]
+ */
+export const zPageOrderRowWritable = z.object({
+    items: z.array(zOrderRowWritable),
+    total: z.int(),
+    page: z.int(),
+    limit: z.int()
+});
+
+/**
  * ProductCard
  */
 export const zProductCardWritable = z.object({
@@ -1156,8 +1700,6 @@ export const zProductCardWritable = z.object({
     name: z.string(),
     slug: z.string(),
     image: zImageWritable.nullable(),
-    metal: zMetal,
-    purity: zPurity.nullable(),
     size: z.string().nullable(),
     pricePaise: z.int().nullable(),
     listPricePaise: z.int().nullable(),
@@ -1194,7 +1736,8 @@ export const zProductImageOutWritable = z.object({
     key: z.string().max(60).regex(/^media\/[0-9]{4}\/[0-9]{2}\/[0-9a-f]{32}\.(jpg|png|webp|avif)$/),
     alt: z.string().max(300).regex(/^[^\x00]*$/).optional().default(''),
     role: zImageRole,
-    caption: z.string().nullable()
+    caption: z.string().nullable(),
+    aspectRatio: z.number().nullable()
 });
 
 /**
@@ -1209,11 +1752,6 @@ export const zProductAdminOutWritable = z.object({
     description: z.string().nullable(),
     careNotes: z.string().nullable(),
     status: zPublishStatus,
-    metal: zMetal,
-    purity: zPurity.nullable(),
-    metalColour: z.string().nullable(),
-    grossWeightG: z.string().nullable(),
-    netWeightG: z.string().nullable(),
     sizes: z.array(zSizeIn),
     quantity: z.int(),
     pricePaise: z.int().nullable(),
@@ -1221,7 +1759,6 @@ export const zProductAdminOutWritable = z.object({
     saleEndsAt: z.iso.datetime().nullable(),
     isNewArrival: z.boolean(),
     occasions: z.array(zOccasion),
-    designCode: z.string().nullable(),
     images: z.array(zProductImageOutWritable),
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime()
@@ -1235,8 +1772,6 @@ export const zProductDetailWritable = z.object({
     name: z.string(),
     slug: z.string(),
     image: zImageWritable.nullable(),
-    metal: zMetal,
-    purity: zPurity.nullable(),
     size: z.string().nullable(),
     pricePaise: z.int().nullable(),
     listPricePaise: z.int().nullable(),
@@ -1247,14 +1782,10 @@ export const zProductDetailWritable = z.object({
     shortDescription: z.string().nullable(),
     description: z.string().nullable(),
     careNotes: z.string().nullable(),
-    metalColour: z.string().nullable(),
-    grossWeightG: z.string().nullable(),
-    netWeightG: z.string().nullable(),
     available: z.boolean(),
     sizes: z.array(zSizeOut),
     images: z.array(zProductImageOutWritable),
     breadcrumb: z.array(zCrumb),
-    options: z.array(zDesignOption),
     related: z.array(zProductCardWritable)
 });
 
@@ -1277,8 +1808,6 @@ export const zProductRowWritable = z.object({
     slug: z.string(),
     category: z.string(),
     status: zPublishStatus,
-    metal: zMetal,
-    purity: zPurity.nullable(),
     quantity: z.int(),
     pricePaise: z.int().nullable(),
     salePricePaise: z.int().nullable(),
@@ -1304,7 +1833,14 @@ export const zStoryWritable = z.object({
     title: z.string().min(1).max(300).regex(/^[^\x00]*$/),
     text: z.string().max(1000).regex(/^[^\x00]*$/).nullish(),
     link: zButton.nullish(),
-    images: z.array(zImageWritable).max(2).optional().default([])
+    images: z.array(zImageWritable).max(2).optional().default([]),
+    background: z.enum([
+        'pearl',
+        'blush',
+        'sage',
+        'lavender',
+        'sandal'
+    ]).optional().default('blush')
 });
 
 /**

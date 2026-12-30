@@ -114,20 +114,11 @@ async def test_wishlist(web, codes):
 
 
 async def test_enquiry_and_newsletter(web, admin):
-    piece = (await web.get("/products/petal-ring")).json()
-    size = piece["sizes"][0]["size"]
-    body = {
-        "kind": "product",
-        "productId": piece["id"],
-        "size": size,
-        "name": "A Buyer",
-        "phone": PHONE,
-        "consent": True,
-    }
+    body = {"kind": "general", "name": "A Buyer", "phone": PHONE, "message": "Petal Ring, please", "consent": True}
     r = await web.post("/enquiries", json=body)
     assert r.status_code == 201 and r.json()["referenceNo"] > 0
     row = (await admin.get("/admin/enquiries", params={"status": "new"})).json()["items"][0]
-    assert (row["productName"], row["size"], row["phone"]) == ("Petal Ring", size, "+919800000001")
+    assert (row["message"], row["phone"]) == ("Petal Ring, please", "+919800000001")
     r = await admin.patch(f"/admin/enquiries/{row['id']}", json={"status": "contacted"})
     assert r.json()["status"] == "contacted"
     for email in ("news@example.com", "NEWS@example.com"):
@@ -144,12 +135,11 @@ async def test_enquiry_and_newsletter(web, admin):
         ({"email": "a@b"}, "email"),
         ({"name": "  "}, "name"),
         ({"message": "x" * 2001}, "message"),
-        ({"kind": "product"}, "productId"),
+        ({"kind": "product"}, "kind"),
         ({"size": "12"}, "size"),
         ({"preferredAt": "2020-01-01T10:00:00Z"}, "preferredAt"),
         ({"preferredAt": "2027-01-01T10:00:00"}, "preferredAt"),
         ({"status": "closed"}, "status"),
-        ({"kind": "product", "productId": "00000000-0000-0000-0000-000000000000"}, "productId"),
     ],
 )
 async def test_wrong_enquiries_name_the_field(web, change, field):

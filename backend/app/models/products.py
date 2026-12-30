@@ -1,13 +1,12 @@
 import uuid
 from datetime import datetime
-from decimal import Decimal
 
 from sqlalchemy import Numeric
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, Id, Paise, Timestamps, enum, fk
-from app.models.enums import ImageRole, Metal, Occasion, PublishStatus, Purity
+from app.models.enums import ImageRole, Occasion, PublishStatus
 
 
 class Category(Timestamps, Base):
@@ -33,19 +32,14 @@ class Product(Timestamps, Base):
     description: Mapped[str | None]
     care_notes: Mapped[str | None]
     status: Mapped[PublishStatus] = mapped_column(enum(PublishStatus, "publish_status"), default=PublishStatus.draft)
-    metal: Mapped[Metal] = mapped_column(enum(Metal, "metal"))
-    purity: Mapped[Purity | None] = mapped_column(enum(Purity, "purity"))
-    metal_colour: Mapped[str | None]
-    gross_weight_g: Mapped[Decimal | None] = mapped_column(Numeric(9, 3))
-    net_weight_g: Mapped[Decimal | None] = mapped_column(Numeric(9, 3))
     sizes: Mapped[list[dict]] = mapped_column(JSONB, default=list)
     quantity: Mapped[int] = mapped_column(default=0)
     price_paise: Mapped[Paise | None]
     sale_price_paise: Mapped[Paise | None]
     sale_ends_at: Mapped[datetime | None]
     is_new_arrival: Mapped[bool] = mapped_column(default=False)
+    new_arrival_order: Mapped[int] = mapped_column(default=0)
     occasions: Mapped[list[Occasion]] = mapped_column(ARRAY(enum(Occasion, "occasion")), default=list)
-    design_code: Mapped[str | None]
 
 
 class ProductImage(Timestamps, Base):
@@ -56,6 +50,7 @@ class ProductImage(Timestamps, Base):
     image_alt: Mapped[str]
     role: Mapped[ImageRole] = mapped_column(enum(ImageRole, "image_role"), default=ImageRole.gallery)
     caption: Mapped[str | None]
+    aspect_ratio: Mapped[float | None] = mapped_column(Numeric(5, 4, asdecimal=False))
     sort_order: Mapped[int] = mapped_column(default=0)
 
 

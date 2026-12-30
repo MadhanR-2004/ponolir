@@ -11,19 +11,19 @@ create function pg_temp.ok(label text, good boolean) returns text language sql a
 create function pg_temp.cat(s text) returns uuid language sql as $$ select id from category where slug = s limit 1 $$;
 create function pg_temp.p(s text) returns uuid language sql as $$ select id from product where slug = s $$;
 
-insert into product(category_id, name, slug, metal, purity, price_paise, sizes) values
- (pg_temp.cat('daily-wear'),'Test ring','test-ring','gold','18K',2450000,'[{"size":"12","quantity":1},{"size":"13","quantity":2,"price_paise":2600000}]');
-insert into product(category_id, name, slug, metal, purity, price_paise, quantity) values (pg_temp.cat('hoops'),'Test hoop','test-hoop','silver','925',890000,5);
+insert into product(category_id, name, slug, price_paise, sizes) values
+ (pg_temp.cat('daily-wear'),'Test ring','test-ring',2450000,'[{"size":"12","quantity":1},{"size":"13","quantity":2,"price_paise":2600000}]');
+insert into product(category_id, name, slug, price_paise, quantity) values (pg_temp.cat('hoops'),'Test hoop','test-hoop',890000,5);
 insert into users(email) values ('a@example.com'); insert into users(phone) values ('+919800000001');
 
 insert into results select pg_temp.rejects(label, format('update product set %s where slug = ''test-ring''', change)) from (values
- ('925 gold','purity=''925'''), ('unknown metal','metal=''brass'''), ('price of zero','price_paise=0'), ('offer price above the price','sale_price_paise=2450000'),
+ ('price of zero','price_paise=0'), ('offer price above the price','sale_price_paise=2450000'),
  ('offer without a price','price_paise=null, sizes=''[]'', sale_price_paise=5'), ('size price without a product price','price_paise=null'),
- ('net weight above gross','gross_weight_g=2, net_weight_g=3'), ('negative weight','gross_weight_g=-1'), ('stock below zero','sizes=''[]'', quantity=-1'),
+ ('stock below zero','sizes=''[]'', quantity=-1'),
  ('same size twice','sizes=''[{"size":"S","quantity":1},{"size":"s","quantity":1}]'''), ('size without a quantity','sizes=''[{"size":"12"}]'''),
  ('size with an unknown field','sizes=''[{"size":"12","quantity":1,"x":1}]'''), ('size quantity as text','sizes=''[{"size":"12","quantity":"1"}]'''),
  ('empty size name','sizes=''[{"size":"","quantity":1}]'''), ('size offer above its price','sizes=''[{"size":"12","quantity":1,"price_paise":5,"sale_price_paise":6}]'''),
- ('sizes that are not a list','sizes=''{}'''), ('unknown occasion','occasions=''{party}'''), ('design code in small letters','design_code=''petal'''),
+ ('sizes that are not a list','sizes=''{}'''), ('unknown occasion','occasions=''{party}'''),
  ('empty name','name='''''), ('name with spaces around it','name='' x '''), ('bad web address','slug=''Test Ring'''), ('publishing without a photo','status=''published''')) x(label, change);
 insert into results select pg_temp.ok('total stock is added up from the sizes', (select quantity=3 from product where slug='test-ring'));
 insert into results select pg_temp.ok('stock without sizes is kept', (select quantity=5 from product where slug='test-hoop'));
@@ -60,12 +60,49 @@ insert into results select pg_temp.rejects(label, stmt) from (values
  ('code for a bad address', $$insert into login_otp(destination,purpose,code_hash,expires_at) values ('nobody','login',repeat('a',64),now()+interval '1 min')$$),
  ('enquiry with no contact', $$insert into enquiry(kind,name,consent_at) values ('general','x',now())$$),
  ('call without a phone', $$insert into enquiry(kind,name,email,consent_at) values ('call','x','a@b.co',now())$$),
- ('product enquiry without a product', $$insert into enquiry(kind,name,email,consent_at) values ('product','x','a@b.co',now())$$),
  ('second row of site settings', $$insert into site_setting(id,store_name,company_name) values (2,'x','x')$$),
  ('unknown homepage section', $$insert into homepage_section(type,name) values ('popup','x')$$)) x(label, stmt);
 insert into category(parent_id,name,slug) values (pg_temp.cat('earrings'),'Daily wear','daily-wear');
 insert into results select pg_temp.ok('same sub-category name under another parent', (select count(*)=2 from category where slug='daily-wear'));
 
+-- orders
+create function pg_temp.u() returns uuid language sql as $$ select id from users where email = 'a@example.com' $$;
+create function pg_temp.o() returns uuid language sql as $$ select id from orders where ship_name = 'Buyer' $$;
+insert into orders(user_id,request_key,expires_at,subtotal_paise,shipping_paise,total_paise,tax_paise,ship_name,ship_phone,ship_line1,ship_city,ship_state,ship_pincode)
+  values (pg_temp.u(), gen_random_uuid(), now()+interval '30 min', 1000, 0, 1000, 29, 'Buyer', '+919800000001', '1 Road', 'Bengaluru', 'Karnataka', '560001');
+insert into order_item(order_id,product_id,name,price_paise,quantity) values (pg_temp.o(), pg_temp.p('test-ring'), 'Test ring', 1000, 1);
+insert into payment(order_id,gateway,gateway_order_id,amount_paise) values (pg_temp.o(),'test','order_1',1000);
+insert into order_event(order_id,status) values (pg_temp.o(),'pending_payment');
+insert into address(user_id,name,phone,line1,city,state,pincode,is_default) values (pg_temp.u(),'x','+919800000001','x','x','Kerala','682001',true);
+insert into cart_item(user_id,product_id,quantity) values (pg_temp.u(),pg_temp.p('test-ring'),1);
+insert into results select pg_temp.ok('orders get a readable number', (select order_number ~ '^PON-[0-9]{6}$' from orders));
+insert into results select pg_temp.rejects(label, stmt) from (values
+ ('total that does not add up', $$update orders set total_paise=999$$),
+ ('order that skips steps', $$update orders set status='shipped', invoice_number='26-27/00001', courier='x'$$),
+ ('paid order without an invoice number', $$update orders set status='confirmed'$$),
+ ('unpaid order without an end', $$update orders set expires_at=null$$),
+ ('tracking link that is not https', $$update orders set tracking_url='http://x.test'$$),
+ ('unknown state', $$update orders set ship_state='Atlantis'$$),
+ ('bad pincode', $$update address set pincode='012345'$$),
+ ('second default address', $$insert into address(user_id,name,phone,line1,city,state,pincode,is_default) values (pg_temp.u(),'x','+919800000001','x','x','Kerala','682001',true)$$),
+ ('same piece twice in a bag', $$insert into cart_item(user_id,product_id,quantity) values (pg_temp.u(),pg_temp.p('test-ring'),1)$$),
+ ('eleven of one piece', $$update cart_item set quantity=11$$),
+ ('payment marked paid without its number', $$update payment set status='captured', paid_at=now()$$),
+ ('same payment twice', $$insert into payment(order_id,gateway,gateway_order_id,amount_paise) values (pg_temp.o(),'test','order_1',1000)$$),
+ ('refund of money that was not paid', $$insert into refund(payment_id,amount_paise,reason) select id,1,'x' from payment$$),
+ ('changing the history of an order', $$update order_event set note='x'$$),
+ ('deleting a product that was ordered', $$delete from product where slug='test-ring'$$),
+ ('deleting a customer who ordered', $$delete from users where email='a@example.com'$$),
+ ('photo shape that is far too tall', $$insert into product_image(product_id,image_key,image_alt,role,aspect_ratio) select id,'media/2026/01/'||repeat('a',32)||'.jpg','x','gallery',0.1 from product where slug='test-ring'$$),
+ ('GST number in the wrong form', $$update site_setting set gstin='123'$$)) x(label, stmt);
+update payment set status='captured', paid_at=now(), gateway_payment_id='pay_1';
+update orders set status='confirmed', invoice_number='26-27/00001', expires_at=null;
+insert into refund(payment_id,amount_paise,reason) select id,600,'x' from payment;
+insert into results select pg_temp.rejects(label, stmt) from (values
+ ('refunds above the payment', $$insert into refund(payment_id,amount_paise,reason) select id,401,'x' from payment$$),
+ ('order that goes back', $$update orders set status='pending_payment', expires_at=now()$$),
+ ('sent without a courier', $$update orders set status='packed'; update orders set status='shipped'$$)) x(label, stmt);
+
 insert into results select pg_temp.ok('every table with updated_at has its trigger', not exists (select 1 from information_schema.columns c where c.table_schema='public' and c.column_name='updated_at' and not exists (select 1 from pg_trigger t where t.tgrelid=format('public.%I',c.table_name)::regclass and t.tgname=c.table_name||'_updated_at')));
 insert into results select pg_temp.ok('every link has an index', not exists (select 1 from pg_constraint c where c.contype='f' and c.connamespace='public'::regnamespace and not exists (select 1 from pg_index i where i.indrelid=c.conrelid and i.indkey[0]=c.conkey[1])));
-insert into results select pg_temp.ok('14 tables', (select count(*)=14 from pg_tables where schemaname='public' and tablename <> 'alembic_version'));
+insert into results select pg_temp.ok('21 tables', (select count(*)=21 from pg_tables where schemaname='public' and tablename <> 'alembic_version'));

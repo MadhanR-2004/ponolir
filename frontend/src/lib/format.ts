@@ -1,5 +1,3 @@
-import type { Metal, Purity } from '@/api/types.gen';
-
 const whole = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 const exact = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
@@ -18,7 +16,8 @@ export function toPaise(text: string): number | undefined {
   return Number(r) * 100 + Number(p.padEnd(2, '0'));
 }
 
-const METALS: Record<Metal, string> = { gold: 'Gold', silver: 'Silver', platinum: 'Platinum' };
-
-/** 'gold', '22K' -> '22K Gold' */
-export const metalName = (metal: Metal, purity?: Purity | null) => [purity, METALS[metal]].filter(Boolean).join(' ');
+/** The price after a percentage off. Whole rupees, except for prices under ₹100. */
+export function priceAfter(paise: number, percent: number): number {
+  const exact = (paise * (100 - percent)) / 100;
+  return paise < 10_000 ? Math.round(exact) : Math.round(exact / 100) * 100;
+}

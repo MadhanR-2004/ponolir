@@ -66,6 +66,7 @@ function AskCode({ reset, done, back }: { reset?: boolean; done: (to: string) =>
       {reset && <p>We will send a code to your email. Use it to choose a password, for a new or an existing account.</p>}
       <Field
         name="contact"
+        required
         label={reset ? 'Email' : 'Mobile number or email'}
         type={reset ? 'email' : 'text'}
         autoComplete={reset ? 'email' : 'username'}
@@ -118,7 +119,7 @@ function EnterCode({ to, done, back }: { to: string; done: (u?: UserOut) => void
   return (
     <form className="form" {...form}>
       <p>We sent a code to {to}. It works for 5 minutes.</p>
-      <Field {...CODE} autoFocus error={errors.code} />
+      <Field {...CODE} required autoFocus error={errors.code} />
       <General text={errors['']} />
       <button className="btn wide" disabled={busy}>
         Sign in
@@ -141,8 +142,8 @@ function WithPassword({ done, reset }: { done: (u?: UserOut) => void; reset: () 
   });
   return (
     <form className="form" {...form}>
-      <Field name="email" type="email" label="Email" autoComplete="username" error={errors.email} />
-      <Field name="password" type="password" label="Password" autoComplete="current-password" error={errors.password} />
+      <Field name="email" required type="email" label="Email" autoComplete="username" error={errors.email} />
+      <Field name="password" required type="password" label="Password" autoComplete="current-password" error={errors.password} />
       <General text={errors['']} />
       <button className="btn wide" disabled={busy}>
         Sign in
@@ -166,10 +167,11 @@ function NewPassword({ to, done, back }: { to: string; done: (u?: UserOut) => vo
   return (
     <form className="form" {...form}>
       <p>We sent a code to {to}. It works for 5 minutes.</p>
-      <Field {...CODE} autoFocus error={errors.code} />
+      <Field {...CODE} required autoFocus error={errors.code} />
       <Field name="name" label="Your name (optional)" autoComplete="name" error={errors.name} />
       <Field
         name="password"
+        required
         type="password"
         label="New password"
         autoComplete="new-password"

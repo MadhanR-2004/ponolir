@@ -3,7 +3,7 @@ import { type ReactNode, useState } from 'react';
 import type { z } from 'zod';
 import { RecordForm } from './RecordForm';
 import type { FieldSpec, Values } from './fields';
-import { Head, Modal, Waiting } from './ui';
+import { Confirm, Head, Modal, Waiting } from './ui';
 import { act, useLoad } from './useLoad';
 
 type Answer<T> = Promise<{ data?: T; error?: unknown }>;
@@ -15,7 +15,6 @@ interface Props<T extends { id: string }, S extends z.ZodType> {
   schema: S;
   fields: (rows: T[], row?: T) => FieldSpec[];
   columns: { name: string; show: (row: T, rows: T[]) => ReactNode }[];
-  sort?: (rows: T[]) => T[];
   label: (row: T, rows: T[]) => string;
   load: () => Answer<T[]>;
   add: (body: z.output<S>) => Answer<T>;
@@ -28,13 +27,13 @@ interface Props<T extends { id: string }, S extends z.ZodType> {
   intro?: string;
 }
 
-/** A table with add, edit and remove. Used for categories, collections and pages. */
+/** A table with add, edit and remove. Used for collections. */
 export function Crud<T extends { id: string }, S extends z.ZodType>(p: Props<T, S>) {
   const { data, error, reload } = useLoad(p.load);
   const [open, setOpen] = useState<T | 'new'>();
-  const [problem, setProblem] = useState('');
+  const [removing, setRemoving] = useState<T>();
   if (!data) return <Waiting error={error} />;
-  const rows = p.sort ? p.sort(data) : data;
+  const rows = data;
   const row = open === 'new' ? undefined : open;
 
   return (
@@ -45,11 +44,6 @@ export function Crud<T extends { id: string }, S extends z.ZodType>(p: Props<T, 
         </button>
       </Head>
       {p.intro && <p className="quiet" style={{ marginBottom: 20 }}>{p.intro}</p>}
-      {problem && (
-        <p className="wrong" role="alert" style={{ marginBottom: 16 }}>
-          {problem}
-        </p>
-      )}
       <div className="table-box">
         <table>
           <thead>
@@ -76,14 +70,7 @@ export function Crud<T extends { id: string }, S extends z.ZodType>(p: Props<T, 
                 ))}
                 <td className="end">
                   {p.more?.(r)}{' '}
-                  <button
-                    className="btn small danger"
-                    onClick={async () => {
-                      if (!confirm(`Remove "${p.label(r, rows)}"?`)) return;
-                      setProblem(await act(p.remove(r.id)));
-                      reload();
-                    }}
-                  >
+                  <button className="btn small danger" onClick={() => setRemoving(r)}>
                     Remove
                   </button>
                 </td>
@@ -103,11 +90,24 @@ export function Crud<T extends { id: string }, S extends z.ZodType>(p: Props<T, 
             save={(body) => (row ? p.edit(row.id, body) : p.add(body))}
             done={() => {
               setOpen(undefined);
-              setProblem('');
               reload();
             }}
           />
         </Modal>
+      )}
+      {removing && (
+        <Confirm
+          title={`Remove this ${p.one}?`}
+          yes="Remove"
+          close={() => setRemoving(undefined)}
+          run={async () => {
+            const wrong = await act(p.remove(removing.id));
+            if (!wrong) reload();
+            return wrong;
+          }}
+        >
+          <strong>{p.label(removing, rows)}</strong> will be removed for good.
+        </Confirm>
       )}
     </>
   );

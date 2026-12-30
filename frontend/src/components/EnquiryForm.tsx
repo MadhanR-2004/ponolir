@@ -7,12 +7,12 @@ import { zEnquiryIn } from '@/api/zod.gen';
 import { useSession } from '@/lib/session';
 import { useForm } from '@/lib/useForm';
 import { Field } from './Field';
+import { Star, StarNote } from './Star';
 
 interface Props {
   kind: EnquiryKind;
-  productId?: string;
-  sizes?: string[];
-  size?: string;
+  /** Already written in the message box */
+  message?: string;
 }
 
 const day = (add: number) => {
@@ -20,8 +20,8 @@ const day = (add: number) => {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 };
 
-/** One form for a question about a piece, a call, and anything else. */
-export function EnquiryForm({ kind, productId, sizes = [], size }: Props) {
+/** One form for a call and for a message. */
+export function EnquiryForm({ kind, message }: Props) {
   const user = useSession();
   const [number, setNumber] = useState<number>();
   const { form, errors, busy } = useForm({
@@ -31,7 +31,6 @@ export function EnquiryForm({ kind, productId, sizes = [], size }: Props) {
       return {
         ...Object.fromEntries(f),
         kind,
-        productId,
         consent: f.get('consent') === 'on',
         preferredAt: at ? new Date(at).toISOString() : undefined,
       };
@@ -46,23 +45,15 @@ export function EnquiryForm({ kind, productId, sizes = [], size }: Props) {
         Thank you. We have your message and will contact you soon. Your reference number is {number}.
       </div>
     );
-  const other = Object.entries(errors).filter(([k]) => ['', 'productId', 'kind'].includes(k));
+  const other = Object.entries(errors).filter(([k]) => ['', 'kind'].includes(k));
   return (
     <form className="form" key={user?.id} {...form}>
-      {sizes.length > 0 && (
-        <Field
-          as="select"
-          name="size"
-          label="Size"
-          defaultValue={size ?? ''}
-          options={[{ value: '', label: 'Not sure yet' }, ...sizes.map((s) => ({ value: s, label: s }))]}
-          error={errors.size}
-        />
-      )}
-      <Field name="name" label="Your name" autoComplete="name" defaultValue={user?.name ?? ''} error={errors.name} />
+      <StarNote />
+      <Field name="name" required label="Your name" autoComplete="name" defaultValue={user?.name ?? ''} error={errors.name} />
       <div className="two">
         <Field
           name="phone"
+          required={kind === 'call'}
           type="tel"
           label="Mobile number"
           autoComplete="tel"
@@ -71,6 +62,7 @@ export function EnquiryForm({ kind, productId, sizes = [], size }: Props) {
         />
         <Field
           name="email"
+          hint={kind === 'call' ? undefined : 'Fill in the mobile number, the email or both'}
           type="email"
           label={kind === 'call' ? 'Email (optional)' : 'Email'}
           autoComplete="email"
@@ -92,19 +84,20 @@ export function EnquiryForm({ kind, productId, sizes = [], size }: Props) {
       <Field
         as="textarea"
         name="message"
-        label={kind === 'general' ? 'Message' : 'Message (optional)'}
+        label="Message (optional)"
         maxLength={2000}
+        defaultValue={message}
         error={errors.message}
       />
       <div>
         <label className="tick">
-          <input type="checkbox" name="consent" aria-invalid={!!errors.consent} />
+          <input type="checkbox" name="consent" aria-required aria-invalid={!!errors.consent} />
           <span>
             You may use these details to answer me. See our{' '}
             <Link href="/pages/privacy" className="underlined" target="_blank">
               privacy page
             </Link>
-            .
+            .<Star />
           </span>
         </label>
         {errors.consent && <span className="wrong">Please tick this so we may contact you</span>}
@@ -115,7 +108,7 @@ export function EnquiryForm({ kind, productId, sizes = [], size }: Props) {
         </p>
       ))}
       <button className="btn wide" disabled={busy}>
-        {busy ? 'Sending' : kind === 'call' ? 'Book the call' : 'Send enquiry'}
+        {busy ? 'Sending' : kind === 'call' ? 'Book the call' : 'Send message'}
       </button>
     </form>
   );

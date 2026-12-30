@@ -1,12 +1,19 @@
 'use client';
-import { type ReactNode, useId, useState } from 'react';
-import { startUpload } from '@/api/sdk.gen';
-import type { UploadIn } from '@/api/types.gen';
-import { zUploadIn } from '@/api/zod.gen';
-import { type FieldErrors, check, errorsFrom } from '@/lib/forms';
+import { type ReactNode, useContext, useId, useState } from 'react';
+import type { FieldErrors } from '@/lib/forms';
 import { toPaise } from '@/lib/format';
-import { type FieldSpec, type Values, newItem } from './fields';
+import { AdjustPhoto } from './AdjustPhoto';
+import { CategoryBox } from './CategoryBox';
+import { PiecesButton } from './PiecesButton';
+import { PlaceBox } from './PlaceBox';
+import { TextTools } from './TextTools';
+import { OfferBox } from './OfferBox';
+import { type FieldSpec, type Offer, type Values, isEmpty, newItem } from './fields';
+import { Rules, isRequired } from './required';
+import type { Shape } from './shapes';
+import { type Sent, sendPhoto } from './upload';
 import { Select } from '@/components/Select';
+import { Star } from '@/components/Star';
 
 interface Props {
   specs: FieldSpec[];
@@ -45,11 +52,23 @@ interface BoxProps {
 function Box({ spec: s, all, value, set, errors, path }: BoxProps) {
   const id = useId();
   const error = errors[path];
-  const shared = { id, 'aria-invalid': !!error, 'aria-describedby': error || s.hint ? `${id}-note` : undefined };
+  const rules = useContext(Rules);
+  const must = isRequired(s, all, rules, path);
+  const shared = { id, 'aria-required': must || undefined, 'aria-invalid': !!error, 'aria-describedby': error || s.hint ? `${id}-note` : undefined };
   const text = typeof value === 'string' || typeof value === 'number' ? String(value) : '';
   const wrap = (box: ReactNode, group = false) => (
     <div className="field" role={group ? 'group' : undefined} aria-label={group ? s.label : undefined}>
-      {group ? <span className="name">{s.label}</span> : <label htmlFor={id}>{s.label}</label>}
+      {group ? (
+        <span className="name">
+          {s.label}
+          {must && <Star />}
+        </span>
+      ) : (
+        <label htmlFor={id}>
+          {s.label}
+          {must && <Star />}
+        </label>
+      )}
       {box}
       <Note id={`${id}-note`} error={error} hint={s.hint} />
     </div>
@@ -61,7 +80,12 @@ function Box({ spec: s, all, value, set, errors, path }: BoxProps) {
     case 'password':
       return wrap(<input {...shared} type="password" autoComplete="new-password" value={text} onChange={(e) => set(e.target.value)} />);
     case 'textarea':
-      return wrap(<textarea {...shared} rows={s.rows ?? 4} value={text} onChange={(e) => set(e.target.value)} />);
+      return wrap(
+        <>
+          {s.tools && <TextTools box={id} kind={s.tools} set={set} />}
+          <textarea {...shared} rows={s.rows ?? 4} value={text} onChange={(e) => set(e.target.value)} />
+        </>,
+      );
     case 'number':
       return wrap(
         <input
@@ -112,6 +136,10 @@ function Box({ spec: s, all, value, set, errors, path }: BoxProps) {
         />,
       );
     }
+    case 'place':
+      return wrap(<PlaceBox shared={shared} label={s.label} options={s.options} value={text} set={set} />);
+    case 'category':
+      return <CategoryBox rows={s.rows} value={text || null} set={set} error={error} must={must} />;
     case 'ticks': {
       const on = (value as string[] | undefined) ?? [];
       return wrap(
@@ -130,6 +158,51 @@ function Box({ spec: s, all, value, set, errors, path }: BoxProps) {
         true,
       );
     }
+    case 'offer':
+      return (
+        <OfferBox
+          value={value as Offer}
+          set={set}
+          price={(all[s.on] as number | null | undefined) ?? null}
+          error={error}
+          label={s.short ? s.label : undefined}
+        />
+      );
+    case 'choice':
+      return wrap(
+        <div className="choice">
+          {s.options.map((o) => (
+            <label key={o.value}>
+              <input type="radio" name={id} checked={text === o.value} onChange={() => set(o.value)} />
+              <span>
+                {o.label}
+                {o.note && <small>{o.note}</small>}
+              </span>
+            </label>
+          ))}
+        </div>,
+        true,
+      );
+    case 'pieces':
+      return wrap(
+        <div>
+          <PiecesButton collection={s.collections.find((c) => c.value === all[s.of])} saved={s.saved} />
+        </div>,
+        true,
+      );
+    case 'colour':
+      return wrap(
+        <div className="colours">
+          {s.options.map((o) => (
+            <label key={o.value}>
+              <input type="radio" name={id} checked={(text || s.usual) === o.value} onChange={() => set(o.value)} />
+              <span className="swatch" style={{ background: `var(--${o.value})` }} />
+              {o.label}
+            </label>
+          ))}
+        </div>,
+        true,
+      );
     case 'lines':
       return wrap(
         <textarea
@@ -140,19 +213,25 @@ function Box({ spec: s, all, value, set, errors, path }: BoxProps) {
         />,
       );
     case 'image':
-      return wrap(<PhotoBox value={value as Values | null} set={set} errors={errors} path={path} />, true);
+      return wrap(<PhotoBox shape={s.shape} value={value as Values | null} set={set} errors={errors} path={path} />, true);
     case 'group':
       return (
         <div className="group-box" role="group" aria-label={s.label}>
-          <span className="title">{s.label}</span>
+          <span className="title">
+            {s.label}
+            {must && <Star />}
+          </span>
           {s.hint && <span className="quiet">{s.hint}</span>}
-          <Boxes specs={s.fields} values={(value as Values | null) ?? {}} onChange={set} errors={errors} prefix={`${path}.`} />
+          {/* A group that may stay empty asks for nothing until something is written in it. */}
+          <Rules.Provider value={must || !isEmpty(value) ? rules : undefined}>
+            <Boxes specs={s.fields} values={(value as Values | null) ?? {}} onChange={set} errors={errors} prefix={`${path}.`} />
+          </Rules.Provider>
           {error && <span className="wrong">{error}</span>}
         </div>
       );
     case 'list':
     case 'photos':
-      return <Items spec={s} value={(value as Values[] | null) ?? []} set={set} errors={errors} path={path} />;
+      return <Items spec={s} value={(value as Values[] | null) ?? []} set={set} errors={errors} path={path} must={must} />;
   }
 }
 
@@ -171,12 +250,13 @@ const localTime = (iso: string) => {
 };
 
 /** A list whose rows can be added, moved and removed. Photos are a list too, filled by uploading. */
-function Items(p: { spec: FieldSpec & { type: 'list' | 'photos' }; value: Values[]; set: (v: Values[]) => void; errors: FieldErrors; path: string }) {
+function Items(p: { spec: FieldSpec & { type: 'list' | 'photos' }; value: Values[]; set: (v: Values[]) => void; errors: FieldErrors; path: string; must: boolean }) {
   const { spec: s, value, set, errors, path } = p;
   // Rows keep their own number, so a box never shows the text of the row that was above it.
   const [keys, setKeys] = useState(() => value.map((_, i) => i));
   const [next, setNext] = useState(value.length);
   const fields = s.fields ?? [];
+  const table = s.type === 'list' && s.table;
 
   const add = (rows: Values[]) => {
     set([...value, ...rows]);
@@ -199,18 +279,22 @@ function Items(p: { spec: FieldSpec & { type: 'list' | 'photos' }; value: Values
   };
 
   return (
-    <div className="group-box" role="group" aria-label={s.label}>
-      <span className="title">{s.label}</span>
+    <div className={`group-box ${table ? 'table' : ''}`} role="group" aria-label={s.label}>
+      <span className="title">
+        {s.label}
+        {p.must && <Star />}
+      </span>
       {s.hint && <span className="quiet">{s.hint}</span>}
       {value.map((row, i) => {
         const change = (v: Values) => set(value.map((x, n) => (n === i ? v : x)));
         const at = `${path}[${i}]`;
         const wrong = errors[at] ?? errors[`${at}.key`];
+        const shape = s.type === 'photos' ? (typeof s.shape === 'function' ? s.shape(row) : s.shape) : undefined;
         const boxes = (
           <div className="cells">
             {s.type === 'photos' && (
               <Box
-                spec={{ type: 'text', name: 'alt', label: 'What the photo shows' }}
+                spec={{ type: 'text', name: 'alt', label: 'What the photo shows', must: false }}
                 all={row}
                 value={row.alt}
                 set={(alt) => change({ ...row, alt })}
@@ -223,9 +307,9 @@ function Items(p: { spec: FieldSpec & { type: 'list' | 'photos' }; value: Values
         );
         return (
           <div key={keys[i]} className="item">
-            {s.type === 'photos' ? (
+            {shape ? (
               <div className="with-photo">
-                <Thumb url={row.url as string} />
+                <Thumb url={row.url as string} shape={shape} />
                 {boxes}
               </div>
             ) : (
@@ -233,11 +317,18 @@ function Items(p: { spec: FieldSpec & { type: 'list' | 'photos' }; value: Values
             )}
             {wrong && <span className="wrong">{wrong}</span>}
             <div className="move">
-              <button type="button" className="btn outline small" disabled={i === 0} onClick={() => move(i, i - 1)}>
-                Move up
+              {shape && <AdjustPhoto photo={row as unknown as Sent} shape={shape} done={(made) => change({ ...row, ...made })} />}
+              <button type="button" className="btn outline small" aria-label="Move up" disabled={i === 0} onClick={() => move(i, i - 1)}>
+                {table ? '↑' : 'Move up'}
               </button>
-              <button type="button" className="btn outline small" disabled={i === value.length - 1} onClick={() => move(i, i + 1)}>
-                Move down
+              <button
+                type="button"
+                className="btn outline small"
+                aria-label="Move down"
+                disabled={i === value.length - 1}
+                onClick={() => move(i, i + 1)}
+              >
+                {table ? '↓' : 'Move down'}
               </button>
               <button type="button" className="btn small danger" onClick={() => drop(i)}>
                 Remove
@@ -266,32 +357,33 @@ function Items(p: { spec: FieldSpec & { type: 'list' | 'photos' }; value: Values
 }
 
 // A plain <img>: the photo may exist only in this browser until the form is saved.
-function Thumb({ url }: { url?: string }) {
+function Thumb({ url, shape }: { url?: string; shape: Shape }) {
   return (
-    <div className="photo">
+    <div className={`photo ${shape.ratio > 1.5 ? 'wide' : ''}`} style={{ aspectRatio: shape.ratio }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {url && <img src={url} alt="" style={{ width: '100%', height: '100%' }} />}
     </div>
   );
 }
 
-function PhotoBox({ value, set, errors, path }: { value: Values | null; set: (v: unknown) => void; errors: FieldErrors; path: string }) {
+function PhotoBox({ shape, value, set, errors, path }: { shape: Shape; value: Values | null; set: (v: unknown) => void; errors: FieldErrors; path: string }) {
   return (
     <div className="photo-field">
-      <Thumb url={value?.url as string | undefined} />
+      <Thumb url={value?.url as string | undefined} shape={shape} />
       <div>
         <Upload many={1} label={value ? 'Replace photo' : 'Choose photo'} done={([f]) => set({ alt: value?.alt ?? '', ...f })} />
         {value && (
           <>
             <Box
-              spec={{ type: 'text', name: 'alt', label: 'What the photo shows' }}
+              spec={{ type: 'text', name: 'alt', label: 'What the photo shows', must: false }}
               all={value}
               value={value.alt}
               set={(alt) => set({ ...value, alt })}
               errors={errors}
               path={`${path}.alt`}
             />
-            <div>
+            <div className="move">
+              <AdjustPhoto photo={value as unknown as Sent} shape={shape} done={(made) => set({ ...value, ...made })} />
               <button type="button" className="btn small danger" onClick={() => set(null)}>
                 Remove photo
               </button>
@@ -305,20 +397,9 @@ function PhotoBox({ value, set, errors, path }: { value: Values | null; set: (v:
 }
 
 /** Sends photos straight from the browser to the photo storage, and hands back their keys. */
-function Upload({ many, label, done }: { many: number; label: string; done: (found: { key: string; url: string }[]) => void }) {
+function Upload({ many, label, done }: { many: number; label: string; done: (found: Sent[]) => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-
-  async function one(file: File): Promise<{ key: string; url: string }> {
-    const { data: body, errors } = check(zUploadIn, { mimeType: file.type, sizeBytes: file.size });
-    if (errors)
-      throw new Error(errors.mimeType ? `${file.name}: use a JPG, PNG, WebP or AVIF photo` : `${file.name} is larger than 15 MB`);
-    const { data, error: refused } = await startUpload({ body: body as UploadIn });
-    if (!data) throw new Error(Object.values(errorsFrom(refused))[0]);
-    const sent = await fetch(data.url, { method: 'PUT', body: file, headers: data.headers });
-    if (!sent.ok) throw new Error(`${file.name} could not be uploaded. Please try again`);
-    return { key: data.key, url: URL.createObjectURL(file) };
-  }
 
   return (
     <div>
@@ -336,7 +417,7 @@ function Upload({ many, label, done }: { many: number; label: string; done: (fou
             if (!files.length) return;
             setBusy(true);
             setError('');
-            const results = await Promise.allSettled(files.map(one));
+            const results = await Promise.allSettled(files.map(sendPhoto));
             const good = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
             const bad = results.find((r) => r.status === 'rejected');
             if (good.length) done(good);

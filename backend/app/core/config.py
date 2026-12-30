@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import EmailStr, SecretStr, ValidationError, model_validator
+from pydantic import EmailStr, Field, SecretStr, ValidationError, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -42,6 +42,13 @@ class Settings(BaseSettings):
     smtp_username: str | None = None
     smtp_password: SecretStr | None = None
 
+    # none: a pretend payment window in development, and no payments in production
+    payment_provider: Literal["razorpay", "test"] | None = None
+    razorpay_key_id: str | None = None
+    razorpay_key_secret: SecretStr | None = None
+    razorpay_webhook_secret: SecretStr | None = None
+    unpaid_order_minutes: int = Field(default=30, ge=10, le=1440)
+
     admin_session_hours: int = 12
     customer_session_days: int = 30
     otp_minutes: int = 5
@@ -59,6 +66,16 @@ class Settings(BaseSettings):
         }.get(self.email_provider, [])
         if missing := [f"PONOLIR_{n.upper()}" for n in needed if not getattr(self, n)]:
             raise ValueError(f"PONOLIR_EMAIL_PROVIDER={self.email_provider} also needs {', '.join(missing)}")
+        return self
+
+    @model_validator(mode="after")
+    def _payment_is_complete(self):
+        if self.payment_provider == "razorpay":
+            needed = ["razorpay_key_id", "razorpay_key_secret"] + (["razorpay_webhook_secret"] * self.is_production)
+            if missing := [f"PONOLIR_{n.upper()}" for n in needed if not getattr(self, n)]:
+                raise ValueError(f"PONOLIR_PAYMENT_PROVIDER=razorpay also needs {', '.join(missing)}")
+        if self.payment_provider == "test" and self.is_production:
+            raise ValueError("PONOLIR_PAYMENT_PROVIDER cannot be test in production")
         return self
 
     @model_validator(mode="after")

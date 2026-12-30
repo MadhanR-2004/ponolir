@@ -4,6 +4,7 @@ import asyncpg
 from conftest import RULES_URL, command
 from sqlalchemy import inspect
 
+import app.models  # noqa: F401  (loads every table)
 from app.db.base import Base
 from app.db.session import get_engine
 
@@ -50,7 +51,7 @@ async def test_the_database_enforces_its_own_rules():
         await work.rollback()
         await c.close()
     assert [x for x in lines if not x.startswith("PASS")] == []
-    assert len(lines) == 54
+    assert len(lines) == 70
 
 
 def test_autogenerate_has_nothing_to_suggest():

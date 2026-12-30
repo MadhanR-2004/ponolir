@@ -33,7 +33,7 @@ function One({ s, first }: { s: Section; first: boolean }) {
     case 'product_rail':
       return <Shelf {...s.content} products={s.products} badge={s.content.collectionId ? 'none' : 'new'} />;
     case 'offers':
-      return <Shelf {...s.content} products={s.products} badge="offer" background="sandal" />;
+      return <Shelf {...s.content} products={s.products} badge="offer" background={s.content.background ?? 'sandal'} />;
     case 'story':
       return <Story s={s} />;
     case 'image_band':
@@ -140,7 +140,7 @@ function Ticker({ s: { content: c } }: { s: TickerSection }) {
   const times = Math.max(1, Math.ceil(12 / c.items.length));
   const row = Array.from({ length: times }, () => c.items).flat();
   return (
-    <section className={`ticker ${c.dark ? 'dark' : ''}`} aria-label={[...new Set(c.items)].join(', ')}>
+    <section className={`ticker ${c.dark ? 'dark' : `bg-${c.background ?? 'pearl'}`}`} aria-label={[...new Set(c.items)].join(', ')}>
       <div aria-hidden="true">
         {[0, 1].map((n) => (
           <ul key={n}>
@@ -156,7 +156,7 @@ function Ticker({ s: { content: c } }: { s: TickerSection }) {
 
 function Categories({ s: { content: c, categories } }: { s: CategoryGridSection }) {
   return (
-    <section className="section tight bg-sage">
+    <section className={`section tight bg-${c.background ?? 'sage'}`}>
       <div className="wrap">
         <Head {...c} />
         <div className="grid">
@@ -208,7 +208,7 @@ function Shelf({ background = 'pearl', products, badge, note, ...head }: ShelfPr
 function Story({ s: { content: c } }: { s: StorySection }) {
   const photos = c.images ?? [];
   return (
-    <section className="section roomy bg-blush">
+    <section className={`section roomy bg-${c.background ?? 'blush'}`}>
       <div className={`wrap story ${photos.length ? 'split' : ''}`}>
         {photos.length > 0 && (
           <div className="pair">
@@ -252,7 +252,7 @@ function Band({ s: { content: c } }: { s: ImageBandSection }) {
 
 function Occasions({ s: { content: c } }: { s: OccasionsSection }) {
   return (
-    <section className="section bg-pearl">
+    <section className={`section bg-${c.background ?? 'pearl'}`}>
       <div className="wrap">
         <Head eyebrow={c.eyebrow} title={c.title} />
         <div className="moments">
@@ -274,7 +274,7 @@ function Occasions({ s: { content: c } }: { s: OccasionsSection }) {
 
 function Commitments({ s: { content: c } }: { s: CommitmentsSection }) {
   return (
-    <section className="section roomy bg-sage">
+    <section className={`section roomy bg-${c.background ?? 'sage'}`}>
       <div className={`wrap commit ${c.image ? 'split' : ''}`}>
         {c.image && <Photo image={c.image} sizes="(max-width: 900px) 125vw, 765px" className="drift" />}
         <div>

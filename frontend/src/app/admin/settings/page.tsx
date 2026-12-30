@@ -1,11 +1,13 @@
 'use client';
 import { type Panel, RecordForm } from '@/admin/RecordForm';
+import type { Option } from '@/admin/fields';
+import { placeOptions } from '@/admin/options';
 import { Head, Waiting } from '@/admin/ui';
 import { useLoad } from '@/admin/useLoad';
-import { editSettings, settings } from '@/api/sdk.gen';
+import { editSettings, listCategories, listCollections, listPages, settings } from '@/api/sdk.gen';
 import { zSettingsIn } from './schema';
 
-const PANELS: Panel[] = [
+const panels = (places: Option[]): Panel[] => [
   {
     title: 'The shop',
     fields: [
@@ -22,7 +24,17 @@ const PANELS: Panel[] = [
     fields: [
       { type: 'text', name: 'priceNote', label: 'Line under the price' },
       { type: 'lines', name: 'trustLine', label: 'Promises under the buttons', hint: 'One on each line, up to 6', max: 6 },
-      { type: 'textarea', name: 'shippingText', label: 'Shipping and returns' },
+      { type: 'textarea', name: 'shippingText', label: 'Shipping' },
+    ],
+  },
+  {
+    title: 'Orders',
+    fields: [
+      { type: 'money', name: 'shippingFeePaise', label: 'Shipping in rupees', hint: '0 means free for every order' },
+      { type: 'money', name: 'freeShippingAbovePaise', label: 'Free shipping from', hint: 'Orders of this amount or more ship free. Empty: no such limit' },
+      { type: 'number', name: 'gstRate', label: 'GST in percent', hint: 'Already inside your prices. Ask your accountant. 0 shows no GST on orders' },
+      { type: 'text', name: 'hsnCode', label: 'HSN code', hint: '4 to 8 digits, from your accountant' },
+      { type: 'text', name: 'gstin', label: 'GST number of the shop' },
     ],
   },
   {
@@ -43,8 +55,8 @@ const PANELS: Panel[] = [
             add: 'Add link',
             max: 12,
             fields: [
-              { type: 'text', name: 'label', label: 'Words' },
-              { type: 'text', name: 'url', label: 'Goes to' },
+              { type: 'text', name: 'label', label: 'Words to click' },
+              { type: 'place', name: 'url', label: 'Opens', options: places },
             ],
           },
         ],
@@ -54,12 +66,17 @@ const PANELS: Panel[] = [
 ];
 
 export default function Settings() {
-  const { data, error } = useLoad(settings);
+  const { data, error } = useLoad(async () => {
+    const [now, categories, collections, pages] = await Promise.all([settings(), listCategories(), listCollections(), listPages()]);
+    if (!now.data || !categories.data || !collections.data || !pages.data)
+      return { error: now.error ?? categories.error ?? collections.error ?? pages.error ?? {} };
+    return { data: { now: now.data, places: placeOptions(categories.data, collections.data, pages.data) } };
+  });
   if (!data) return <Waiting error={error} />;
   return (
     <>
       <Head title="Settings" />
-      <RecordForm panels={PANELS} schema={zSettingsIn} initial={{ ...data }} save={(body) => editSettings({ body })} />
+      <RecordForm panels={panels(data.places)} schema={zSettingsIn} initial={{ ...data.now }} save={(body) => editSettings({ body })} />
     </>
   );
 }

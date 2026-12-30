@@ -16,6 +16,7 @@ interface Props {
   className?: string;
   'aria-label'?: string;
   'aria-invalid'?: boolean;
+  'aria-required'?: boolean;
   'aria-describedby'?: string;
 }
 

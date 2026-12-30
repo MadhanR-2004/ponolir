@@ -1,13 +1,13 @@
 import uuid
 from datetime import datetime
-from decimal import Decimal
 from typing import Annotated, Self
 
 from pydantic import AwareDatetime, Field, StringConstraints, computed_field, model_validator
 
-from app.models.enums import PURITIES, ImageRole, Metal, Occasion, PublishStatus, Purity
+from app.models.enums import ImageRole, Occasion, PublishStatus
 from app.schemas.base import (
     ApiModel,
+    AspectRatio,
     Image,
     ImageKey,
     LongText,
@@ -18,14 +18,12 @@ from app.schemas.base import (
     SortOrder,
     Stock,
     Text,
-    Weight,
     bad,
     image,
     partial,
 )
 
 SizeName = Annotated[str, StringConstraints(min_length=1, max_length=40, pattern=r"^[^\x00-\x1f\x7f]*$")]
-DesignCode = Annotated[str, StringConstraints(to_upper=True, max_length=60, pattern=r"^[A-Za-z0-9][A-Za-z0-9-]*$")]
 
 
 # ---- what the admin sends
@@ -47,6 +45,9 @@ class ProductImageIn(ApiModel):
     alt: ShortText = ""
     role: ImageRole = ImageRole.gallery
     caption: ShortText | None = None
+    aspect_ratio: AspectRatio | None = Field(
+        default=None, description="Width divided by height of its frame on the product page. Empty = 4:5"
+    )
 
 
 class ProductIn(ApiModel):
@@ -56,11 +57,6 @@ class ProductIn(ApiModel):
     description: LongText | None = None
     care_notes: LongText | None = None
     status: PublishStatus = PublishStatus.draft
-    metal: Metal
-    purity: Purity | None = None
-    metal_colour: Text | None = None
-    gross_weight_g: Weight | None = None
-    net_weight_g: Weight | None = None
     sizes: list[SizeIn] = Field(default=[], max_length=50)
     quantity: Stock = Field(default=0, description="Added up automatically when there are sizes")
     price_paise: Money | None = Field(default=None, description="Empty = price on request")
@@ -68,15 +64,10 @@ class ProductIn(ApiModel):
     sale_ends_at: AwareDatetime | None = None
     is_new_arrival: bool = False
     occasions: list[Occasion] = Field(default=[], max_length=20)
-    design_code: DesignCode | None = Field(default=None, description="The same for one design in several metals")
     images: list[ProductImageIn] = Field(default=[], max_length=20, description="In the order they are shown")
 
     @model_validator(mode="after")
     def fields_agree(self) -> Self:
-        if self.purity and self.purity not in PURITIES[self.metal]:
-            raise bad("purity", f"{self.purity} is not a purity of {self.metal}")
-        if self.gross_weight_g and self.net_weight_g and self.net_weight_g > self.gross_weight_g:
-            raise bad("netWeightG", "The net weight cannot be more than the gross weight")
         if self.sale_price_paise and (not self.price_paise or self.sale_price_paise >= self.price_paise):
             raise bad("salePricePaise", "The offer price must be lower than the price")
         if self.price_paise is None and any(s.price_paise for s in self.sizes):
@@ -94,7 +85,10 @@ class ProductIn(ApiModel):
         return self
 
 
-ProductPatch = partial(ProductIn, "ProductPatch")
+class ProductPatch(partial(ProductIn, "ProductChanges")):
+    stock_seen: Stock | None = Field(
+        default=None, description="The total stock on the admin's screen, so that a sale in the meantime is not undone"
+    )
 
 
 class CategoryIn(ApiModel):
@@ -126,6 +120,7 @@ CollectionPatch = partial(CollectionIn, "CollectionPatch")
 class ProductImageOut(Image):
     role: ImageRole
     caption: str | None
+    aspect_ratio: float | None
 
 
 class ProductAdminOut(Out):
@@ -137,11 +132,6 @@ class ProductAdminOut(Out):
     description: str | None
     care_notes: str | None
     status: PublishStatus
-    metal: Metal
-    purity: Purity | None
-    metal_colour: str | None
-    gross_weight_g: Decimal | None
-    net_weight_g: Decimal | None
     sizes: list[SizeIn]
     quantity: int
     price_paise: int | None
@@ -149,7 +139,6 @@ class ProductAdminOut(Out):
     sale_ends_at: datetime | None
     is_new_arrival: bool
     occasions: list[Occasion]
-    design_code: str | None
     images: list[ProductImageOut]
     created_at: datetime
     updated_at: datetime
@@ -161,8 +150,6 @@ class ProductRow(Out):
     slug: str
     category: str
     status: PublishStatus
-    metal: Metal
-    purity: Purity | None
     quantity: int
     price_paise: int | None
     sale_price_paise: int | None
@@ -222,8 +209,6 @@ class ProductCard(Out):
     name: str
     slug: str
     image: Image | None
-    metal: Metal
-    purity: Purity | None
     size: str | None  # only when there is a single size
     price_paise: int | None  # empty = "Price on request"
     list_price_paise: int | None  # price before the offer
@@ -246,24 +231,12 @@ class Crumb(Out):
     path: str
 
 
-class DesignOption(Out):
-    """The same design in another metal."""
-
-    slug: str
-    metal: Metal
-    purity: Purity | None
-
-
 class ProductDetail(ProductCard):
     short_description: str | None
     description: str | None
     care_notes: str | None
-    metal_colour: str | None
-    gross_weight_g: Decimal | None
-    net_weight_g: Decimal | None
     available: bool
     sizes: list[SizeOut]
     images: list[ProductImageOut]
     breadcrumb: list[Crumb]
-    options: list[DesignOption]
     related: list[ProductCard]

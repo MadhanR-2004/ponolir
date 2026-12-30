@@ -30,6 +30,7 @@ The API reads these from the environment or from `backend/.env`:
 | `PONOLIR_S3_ACCESS_KEY_ID`, `PONOLIR_S3_SECRET_ACCESS_KEY` | A key that can only use this bucket |
 | `PONOLIR_MEDIA_BASE_URL` | The CDN address of the bucket |
 | `PONOLIR_EMAIL_...` | The email service, see [EMAIL.md](EMAIL.md). Without it nobody can get a sign-in code |
+| `PONOLIR_PAYMENT_PROVIDER`, `PONOLIR_RAZORPAY_...` | Online payment, see [PAYMENTS.md](PAYMENTS.md). Without it nobody can pay |
 
 In production the API refuses to start if Redis, S3 storage, https origins or a real secret key is missing.
 
@@ -42,7 +43,7 @@ The website needs two settings. **Set them before `npm run build`**, because the
 
 ## Photo storage
 
-Admins upload photos from the browser straight to the bucket. The bucket's CORS setting must allow `PUT` with a `Content-Type` header from the website's address. Visitors only need to read photos through the CDN.
+Admins upload photos from the browser straight to the bucket. The bucket's CORS setting must allow `PUT` with a `Content-Type` header from the website's address. Visitors only need to read photos through the CDN. "Adjust photo" in the admin also reads a photo from there, so the bucket or CDN that serves photos must answer `GET` from the website's address with an `Access-Control-Allow-Origin` header.
 
 ## Start it
 
@@ -76,12 +77,12 @@ location / {
 }
 ```
 
-Without a front server, a visitor can fake their address and avoid the per-visitor limits on sign-in codes, enquiries and newsletter sign-ups. The limits per email and per phone number still apply.
+Without a front server, a visitor can fake their address and avoid the per-visitor limits on sign-in codes, messages and newsletter sign-ups. The limits per email and per phone number still apply.
 
 ## Every day
 
 - Back up the database: `pg_dump --format=custom ponolir > ponolir.dump`. Try restoring one before the shop opens.
-- Remove expired sessions and codes: `uv run --no-dev python -m app.cli cleanup`.
+- Remove expired sessions, old codes, and photos that nothing has used for 7 days: `uv run --no-dev python -m app.cli cleanup`.
 
 ## Health checks
 

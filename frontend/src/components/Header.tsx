@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import type { Button } from '@/api/types.gen';
 import { useSession } from '@/lib/session';
-import { SavedCount } from './SavedCount';
+import { BagCount, SavedCount } from './SavedCount';
 
 export function Header({ menu, name }: { menu: Button[]; name: string }) {
   const links = [{ label: 'Home', url: '/' }, ...menu];
@@ -35,7 +35,9 @@ export function Header({ menu, name }: { menu: Button[]; name: string }) {
         {name}
       </Link>
       <div className="tools">
-        <Link href="/search">Search</Link>
+        <Link href="/search" className="not-tiny">
+          Search
+        </Link>
         <Link href="/wishlist" className="wide-only">
           Wishlist
           <SavedCount />
@@ -46,6 +48,10 @@ export function Header({ menu, name }: { menu: Button[]; name: string }) {
           </Link>
         )}
         <Link href={accountUrl}>{account}</Link>
+        <Link href="/bag">
+          Bag
+          <BagCount />
+        </Link>
       </div>
 
       <dialog
@@ -66,6 +72,9 @@ export function Header({ menu, name }: { menu: Button[]; name: string }) {
         </ul>
         <ul className="small" style={{ marginTop: 20 }}>
           <li>
+            <Link href="/search">Search</Link>
+          </li>
+          <li>
             <Link href="/wishlist">
               Wishlist
               <SavedCount />
@@ -74,6 +83,11 @@ export function Header({ menu, name }: { menu: Button[]; name: string }) {
           <li>
             <Link href={accountUrl}>{account}</Link>
           </li>
+          {user && (
+            <li>
+              <Link href="/account/orders">Your orders</Link>
+            </li>
+          )}
           <li>
             <Link href="/book-a-call">Book a call</Link>
           </li>

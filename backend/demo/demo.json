@@ -19,8 +19,6 @@
     "trio-ring",
     "raw-stone-rings"
    ],
-   "metal": "gold",
-   "purity": "22K",
    "price": 38400,
    "offerPercent": 20,
    "sizes": [
@@ -48,8 +46,7 @@
    "shortDescription": "Three slim bands, each with a hand-set stone.",
    "description": "Three slim bands, each with a hand-set stone. Set with moss agate.",
    "firstTwelve": true,
-   "newArrival": true,
-   "designCode": null
+   "newArrival": true
   },
   {
    "name": "Amber Drop Earring",
@@ -57,8 +54,6 @@
    "photos": [
     "amber-earring"
    ],
-   "metal": "silver",
-   "purity": "925",
    "price": 14900,
    "offerPercent": 15,
    "sizes": [],
@@ -70,8 +65,7 @@
    "shortDescription": "A single amber drop on a fine wire frame.",
    "description": "A single amber drop on a fine wire frame. Set with citrine.",
    "firstTwelve": true,
-   "newArrival": true,
-   "designCode": null
+   "newArrival": true
   },
   {
    "name": "Daisy Pendant",
@@ -79,8 +73,6 @@
    "photos": [
     "daisy-pendant"
    ],
-   "metal": "silver",
-   "purity": "925",
    "price": 22500,
    "offerPercent": null,
    "sizes": [],
@@ -92,8 +84,7 @@
    "shortDescription": "A small daisy that sits close to the collarbone.",
    "description": "A small daisy that sits close to the collarbone. Set with sapphire.",
    "firstTwelve": true,
-   "newArrival": true,
-   "designCode": null
+   "newArrival": true
   },
   {
    "name": "Stone-Set Trio",
@@ -101,8 +92,6 @@
    "photos": [
     "raw-stone-rings"
    ],
-   "metal": "silver",
-   "purity": "925",
    "price": 54000,
    "offerPercent": null,
    "sizes": [
@@ -122,8 +111,7 @@
    "shortDescription": "Raw stones, left as they were found and set by hand.",
    "description": "Raw stones, left as they were found and set by hand. Set with raw stones.",
    "firstTwelve": true,
-   "newArrival": true,
-   "designCode": null
+   "newArrival": true
   },
   {
    "name": "Shalini Jhumka",
@@ -131,8 +119,6 @@
    "photos": [
     "jhumka"
    ],
-   "metal": "gold",
-   "purity": "22K",
    "price": 48000,
    "offerPercent": 25,
    "sizes": [],
@@ -144,8 +130,7 @@
    "shortDescription": "A light jhumka with pearl drops.",
    "description": "A light jhumka with pearl drops. Set with pearl.",
    "firstTwelve": true,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Petal Ring",
@@ -157,8 +142,6 @@
     "amber-earring",
     "daisy-pendant"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 24500,
    "offerPercent": 10,
    "sizes": [
@@ -199,7 +182,6 @@
    "description": "One petal, folded over a slim band. Made light enough to wear every day and finished by hand in Jaipur.",
    "firstTwelve": true,
    "newArrival": false,
-   "designCode": "PETAL",
    "worn": {
     "photo": "bead-flowers",
     "caption": "Internal diameter\nSize 12 · 18 mm"
@@ -211,8 +193,6 @@
    "photos": [
     "turquoise-ring"
    ],
-   "metal": "silver",
-   "purity": "925",
    "price": 8900,
    "offerPercent": null,
    "sizes": [],
@@ -223,8 +203,7 @@
    "shortDescription": "A hoop as fine as thread.",
    "description": "A hoop as fine as thread.",
    "firstTwelve": true,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Three-bead Chain",
@@ -232,8 +211,6 @@
    "photos": [
     "bead-flowers"
    ],
-   "metal": "gold",
-   "purity": "22K",
    "price": 62000,
    "offerPercent": null,
    "sizes": [
@@ -252,11 +229,10 @@
     "bridal",
     "gifting"
    ],
-   "shortDescription": "Three beads on a fine gold chain.",
-   "description": "Three beads on a fine gold chain.",
+   "shortDescription": "Three beads on a fine chain.",
+   "description": "Three beads on a fine chain.",
    "firstTwelve": true,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Half-moon Ring",
@@ -264,8 +240,6 @@
    "photos": [
     "amber-earring"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 21900,
    "offerPercent": null,
    "sizes": [
@@ -289,8 +263,7 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": true,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Bead Band",
@@ -298,8 +271,6 @@
    "photos": [
     "turquoise-ring"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 18400,
    "offerPercent": null,
    "sizes": [
@@ -323,8 +294,7 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": true,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Solitaire Ring",
@@ -332,8 +302,6 @@
    "photos": [
     "jhumka"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 68200,
    "offerPercent": null,
    "sizes": [
@@ -357,8 +325,7 @@
    "shortDescription": null,
    "description": "Set with 0.15 ct diamond.",
    "firstTwelve": true,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Twin Band",
@@ -366,8 +333,6 @@
    "photos": [
     "daisy-pendant"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 32000,
    "offerPercent": null,
    "sizes": [
@@ -391,8 +356,7 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": true,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Petal Stud",
@@ -400,8 +364,6 @@
    "photos": [
     "amber-earring"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 18500,
    "offerPercent": null,
    "sizes": [],
@@ -413,8 +375,7 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Thread Hoop Small",
@@ -422,8 +383,6 @@
    "photos": [
     "daisy-pendant"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 24500,
    "offerPercent": null,
    "sizes": [],
@@ -434,8 +393,7 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Pearl Drop",
@@ -443,8 +401,6 @@
    "photos": [
     "turquoise-ring"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 32000,
    "offerPercent": null,
    "sizes": [],
@@ -456,8 +412,7 @@
    "shortDescription": null,
    "description": "Set with freshwater pearl.",
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Solitaire Stud",
@@ -465,8 +420,6 @@
    "photos": [
     "trio-ring"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 44800,
    "offerPercent": null,
    "sizes": [],
@@ -477,8 +430,7 @@
    "shortDescription": null,
    "description": "Set with 0.1 ct diamond.",
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Thread Hoop Medium",
@@ -486,8 +438,6 @@
    "photos": [
     "jhumka"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 28900,
    "offerPercent": null,
    "sizes": [],
@@ -499,8 +449,7 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Bead Stud",
@@ -508,8 +457,6 @@
    "photos": [
     "bead-flowers"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 14200,
    "offerPercent": null,
    "sizes": [],
@@ -520,8 +467,7 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Line Drop",
@@ -529,8 +475,6 @@
    "photos": [
     "amber-earring"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 36500,
    "offerPercent": null,
    "sizes": [],
@@ -542,8 +486,7 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Wide Hoop",
@@ -551,8 +494,6 @@
    "photos": [
     "raw-stone-rings"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 41200,
    "offerPercent": null,
    "sizes": [],
@@ -563,8 +504,7 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Half-moon Stud",
@@ -572,8 +512,6 @@
    "photos": [
     "petal-ring"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 22400,
    "offerPercent": null,
    "sizes": [],
@@ -585,8 +523,7 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Pavé Stud",
@@ -594,8 +531,6 @@
    "photos": [
     "turquoise-ring"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": null,
    "offerPercent": null,
    "sizes": [],
@@ -606,8 +541,7 @@
    "shortDescription": null,
    "description": "Set with 0.18 ct diamond.",
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Textured Hoop",
@@ -615,8 +549,6 @@
    "photos": [
     "daisy-pendant"
    ],
-   "metal": "gold",
-   "purity": "18K",
    "price": 34800,
    "offerPercent": null,
    "sizes": [],
@@ -628,8 +560,7 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Shalini Drop",
@@ -637,8 +568,6 @@
    "photos": [
     "trio-ring"
    ],
-   "metal": "gold",
-   "purity": "22K",
    "price": 48000,
    "offerPercent": null,
    "sizes": [],
@@ -649,8 +578,7 @@
    "shortDescription": null,
    "description": "Set with pearl.",
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Raw Stone Bracelet",
@@ -658,8 +586,6 @@
    "photos": [
     "raw-stone-rings"
    ],
-   "metal": "silver",
-   "purity": "925",
    "price": 26800,
    "offerPercent": null,
    "sizes": [],
@@ -670,8 +596,7 @@
    "shortDescription": null,
    "description": "Set with raw stones.",
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
    "name": "Bead Bangle",
@@ -679,8 +604,6 @@
    "photos": [
     "bead-flowers"
    ],
-   "metal": "gold",
-   "purity": "22K",
    "price": 88500,
    "offerPercent": null,
    "sizes": [
@@ -700,17 +623,14 @@
    "shortDescription": null,
    "description": null,
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": null
+   "newArrival": false
   },
   {
-   "name": "Petal Ring 22K",
+   "name": "Petal Ring Wide",
    "category": "rings/daily-wear",
    "photos": [
     "petal-ring"
    ],
-   "metal": "gold",
-   "purity": "22K",
    "price": 31800,
    "offerPercent": null,
    "sizes": [
@@ -750,17 +670,14 @@
    "shortDescription": "One petal, folded over a slim band.",
    "description": "One petal, folded over a slim band. Made light enough to wear every day and finished by hand in Jaipur.",
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": "PETAL"
+   "newArrival": false
   },
   {
-   "name": "Petal Ring Silver",
+   "name": "Petal Ring Slim",
    "category": "rings/daily-wear",
    "photos": [
     "petal-ring"
    ],
-   "metal": "silver",
-   "purity": "925",
    "price": 8900,
    "offerPercent": null,
    "sizes": [
@@ -800,8 +717,7 @@
    "shortDescription": "One petal, folded over a slim band.",
    "description": "One petal, folded over a slim band. Made light enough to wear every day and finished by hand in Jaipur.",
    "firstTwelve": false,
-   "newArrival": false,
-   "designCode": "PETAL"
+   "newArrival": false
   }
  ],
  "categoryPhotos": {
@@ -811,7 +727,7 @@
   "wristwear": "raw-stone-rings"
  },
  "categoryText": {
-  "earrings": "Everyday earrings for pierced lobes — made light enough to forget, in 18K gold and 925 silver, with secure push-backs."
+  "earrings": "Everyday earrings for pierced lobes — made light enough to forget, with secure push-backs."
  },
  "homepage": {
   "Hero": {
@@ -846,10 +762,8 @@
  "pages": {
   "care": "Wipe with a dry cotton cloth after wear. Keep away from perfume, chlorine and salt water. Free annual cleaning at our Bengaluru atelier for the life of the piece.",
   "shipping": "Free shipping across India. Every piece ships from Bengaluru.",
-  "returns": "Returns are accepted within 15 days of delivery.",
   "size-guide": "Our rings use Indian ring sizes. If you are between two sizes, or not sure, book a call and we will help you measure.",
   "the-makers": "Each piece is made one at a time in Jaipur and passes through four hands before it ships. Our stones come from Jaipur cutters we have worked with for eight years.",
-  "hallmarking": "Every gold piece carries a BIS HUID, a six-character code laser-marked on the piece. Certificates for diamonds above 0.20 ct ship with the piece.",
-  "contact": "Bengaluru & Jaipur. Use Book a call, or send us an enquiry from any product page."
+  "contact": "Bengaluru & Jaipur. Use Book a call, or write to us here."
  }
 }

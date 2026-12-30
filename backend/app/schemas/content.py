@@ -1,10 +1,27 @@
 import uuid
 from datetime import datetime
+from typing import Annotated
 
-from pydantic import Field
+from pydantic import AfterValidator, Field, StringConstraints
 
 from app.models.enums import PublishStatus
-from app.schemas.base import ApiModel, Button, Email, LongText, Out, Phone, ShortText, Text, partial
+from app.schemas.base import (
+    ApiModel,
+    Button,
+    Email,
+    LongText,
+    Money,
+    MoneyOrZero,
+    Out,
+    Phone,
+    ShortText,
+    Text,
+    partial,
+)
+
+GstRate = Annotated[float, Field(ge=0, le=99), AfterValidator(lambda v: round(v, 2))]
+HsnCode = Annotated[str, StringConstraints(pattern=r"^[0-9]{4,8}$")]
+Gstin = Annotated[str, StringConstraints(to_upper=True, pattern=r"^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z]$")]
 
 
 class PageIn(ApiModel):
@@ -41,6 +58,11 @@ class SettingsIn(ApiModel):
     shipping_text: LongText | None = None
     newsletter_text: ShortText | None = None
     footer_menu: list[FooterColumn] = Field(default=[], max_length=6)
+    shipping_fee_paise: MoneyOrZero = 0
+    free_shipping_above_paise: Money | None = None
+    gst_rate: GstRate = 0
+    hsn_code: HsnCode | None = None
+    gstin: Gstin | None = None
 
 
 SettingsPatch = partial(SettingsIn, "SettingsPatch")
@@ -57,6 +79,11 @@ class SettingsOut(Out):
     shipping_text: str | None
     newsletter_text: str | None
     footer_menu: list[FooterColumn]
+    shipping_fee_paise: int
+    free_shipping_above_paise: int | None
+    gst_rate: float
+    hsn_code: str | None
+    gstin: str | None
 
 
 class SiteInfo(Out):

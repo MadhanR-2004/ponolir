@@ -5,10 +5,7 @@ export const metadata: Metadata = { title: 'Your account', robots: { index: fals
 
 export default function AccountPage() {
   return (
-    <div className="narrow">
-      <h1>
-        Your <em>account</em>
-      </h1>
+    <div className="wrap account">
       <Account />
     </div>
   );

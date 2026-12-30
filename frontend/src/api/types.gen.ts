@@ -5,6 +5,115 @@ export type ClientOptions = {
 };
 
 /**
+ * AddressIn
+ */
+export type AddressIn = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Phone
+     */
+    phone: string;
+    /**
+     * Line1
+     */
+    line1: string;
+    /**
+     * Line2
+     */
+    line2?: string | null;
+    /**
+     * City
+     */
+    city: string;
+    state: IndianState;
+    /**
+     * Pincode
+     */
+    pincode: string;
+    /**
+     * Isdefault
+     */
+    isDefault?: boolean;
+};
+
+/**
+ * AddressOut
+ */
+export type AddressOut = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Phone
+     */
+    phone: string;
+    /**
+     * Line1
+     */
+    line1: string;
+    /**
+     * Line2
+     */
+    line2: string | null;
+    /**
+     * City
+     */
+    city: string;
+    state: IndianState;
+    /**
+     * Pincode
+     */
+    pincode: string;
+    /**
+     * Isdefault
+     */
+    isDefault: boolean;
+};
+
+/**
+ * AddressPatch
+ */
+export type AddressPatch = {
+    /**
+     * Name
+     */
+    name?: string;
+    /**
+     * Phone
+     */
+    phone?: string;
+    /**
+     * Line1
+     */
+    line1?: string;
+    /**
+     * Line2
+     */
+    line2?: string | null;
+    /**
+     * City
+     */
+    city?: string;
+    state?: IndianState;
+    /**
+     * Pincode
+     */
+    pincode?: string;
+    /**
+     * Isdefault
+     */
+    isDefault?: boolean;
+};
+
+/**
  * AdminIn
  *
  * A new admin.
@@ -43,6 +152,135 @@ export type Button = {
 };
 
 /**
+ * CancelIn
+ */
+export type CancelIn = {
+    /**
+     * Reason
+     */
+    reason: string;
+};
+
+/**
+ * CartIn
+ */
+export type CartIn = {
+    /**
+     * Items
+     */
+    items: Array<CartLineIn>;
+};
+
+/**
+ * CartLine
+ */
+export type CartLine = {
+    /**
+     * Id
+     *
+     * Empty for a visitor's bag, which is only kept in the browser
+     */
+    id: string | null;
+    /**
+     * Productid
+     */
+    productId: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Slug
+     */
+    slug: string;
+    /**
+     * Size
+     */
+    size: string | null;
+    image: Image | null;
+    /**
+     * Pricepaise
+     */
+    pricePaise: number | null;
+    /**
+     * Listpricepaise
+     */
+    listPricePaise: number | null;
+    /**
+     * Quantity
+     */
+    quantity: number;
+    /**
+     * Most
+     *
+     * How many can be bought now
+     */
+    most: number;
+    /**
+     * Problem
+     *
+     * Why this line cannot be bought as it is
+     */
+    problem: string | null;
+};
+
+/**
+ * CartLineIn
+ */
+export type CartLineIn = {
+    /**
+     * Productid
+     */
+    productId: string;
+    /**
+     * Size
+     */
+    size?: string | null;
+    /**
+     * Quantity
+     */
+    quantity?: number;
+};
+
+/**
+ * CartOut
+ */
+export type CartOut = {
+    /**
+     * Items
+     */
+    items: Array<CartLine>;
+    /**
+     * Subtotalpaise
+     */
+    subtotalPaise: number;
+    /**
+     * Shippingpaise
+     */
+    shippingPaise: number;
+    /**
+     * Totalpaise
+     */
+    totalPaise: number;
+    /**
+     * Ready
+     *
+     * True when everything in the bag can be bought
+     */
+    ready: boolean;
+};
+
+/**
+ * CartQuantity
+ */
+export type CartQuantity = {
+    /**
+     * Quantity
+     */
+    quantity: number;
+};
+
+/**
  * CategoryGrid
  */
 export type CategoryGrid = {
@@ -59,6 +297,10 @@ export type CategoryGrid = {
      * Categoryids
      */
     categoryIds: Array<string>;
+    /**
+     * Background
+     */
+    background?: 'pearl' | 'blush' | 'sage' | 'lavender' | 'sandal';
 };
 
 /**
@@ -402,6 +644,10 @@ export type Commitments = {
      * Items
      */
     items: Array<Commitment>;
+    /**
+     * Background
+     */
+    background?: 'pearl' | 'blush' | 'sage' | 'lavender' | 'sandal';
 };
 
 /**
@@ -434,32 +680,10 @@ export type Crumb = {
 };
 
 /**
- * DesignOption
- *
- * The same design in another metal.
- */
-export type DesignOption = {
-    /**
-     * Slug
-     */
-    slug: string;
-    metal: Metal;
-    purity: Purity | null;
-};
-
-/**
  * EnquiryIn
  */
 export type EnquiryIn = {
     kind: EnquiryKind;
-    /**
-     * Productid
-     */
-    productId?: string | null;
-    /**
-     * Size
-     */
-    size?: string | null;
     /**
      * Name
      */
@@ -489,7 +713,7 @@ export type EnquiryIn = {
 /**
  * EnquiryKind
  */
-export type EnquiryKind = 'product' | 'call' | 'general';
+export type EnquiryKind = 'call' | 'general';
 
 /**
  * EnquiryOut
@@ -504,18 +728,6 @@ export type EnquiryOut = {
      */
     referenceNo: number;
     kind: EnquiryKind;
-    /**
-     * Productname
-     */
-    productName: string | null;
-    /**
-     * Productslug
-     */
-    productSlug: string | null;
-    /**
-     * Size
-     */
-    size: string | null;
     /**
      * Name
      */
@@ -596,6 +808,25 @@ export type ErrorInfo = {
     fields: {
         [key: string]: string;
     };
+};
+
+/**
+ * EventRow
+ */
+export type EventRow = {
+    status: OrderStatus;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+    /**
+     * Note
+     */
+    note: string | null;
+    /**
+     * By
+     */
+    by: string | null;
 };
 
 /**
@@ -725,9 +956,9 @@ export type ImageBandSection = {
 export type ImageRole = 'gallery' | 'worn';
 
 /**
- * Metal
+ * IndianState
  */
-export type Metal = 'gold' | 'silver' | 'platinum';
+export type IndianState = 'Andaman and Nicobar Islands' | 'Andhra Pradesh' | 'Arunachal Pradesh' | 'Assam' | 'Bihar' | 'Chandigarh' | 'Chhattisgarh' | 'Dadra and Nagar Haveli and Daman and Diu' | 'Delhi' | 'Goa' | 'Gujarat' | 'Haryana' | 'Himachal Pradesh' | 'Jammu and Kashmir' | 'Jharkhand' | 'Karnataka' | 'Kerala' | 'Ladakh' | 'Lakshadweep' | 'Madhya Pradesh' | 'Maharashtra' | 'Manipur' | 'Meghalaya' | 'Mizoram' | 'Nagaland' | 'Odisha' | 'Puducherry' | 'Punjab' | 'Rajasthan' | 'Sikkim' | 'Tamil Nadu' | 'Telangana' | 'Tripura' | 'Uttar Pradesh' | 'Uttarakhand' | 'West Bengal';
 
 /**
  * NewsletterIn
@@ -776,6 +1007,10 @@ export type Occasions = {
      * Tiles
      */
     tiles: Array<OccasionTile>;
+    /**
+     * Background
+     */
+    background?: 'pearl' | 'blush' | 'sage' | 'lavender' | 'sandal';
 };
 
 /**
@@ -814,6 +1049,10 @@ export type Offers = {
      * Note
      */
     note?: string | null;
+    /**
+     * Background
+     */
+    background?: 'pearl' | 'blush' | 'sage' | 'lavender' | 'sandal';
 };
 
 /**
@@ -833,6 +1072,385 @@ export type OffersSection = {
      * Products
      */
     products: Array<ProductCard>;
+};
+
+/**
+ * OrderAdminOut
+ */
+export type OrderAdminOut = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Ordernumber
+     */
+    orderNumber: string;
+    status: OrderStatus;
+    /**
+     * Totalpaise
+     */
+    totalPaise: number;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+    /**
+     * Shipname
+     */
+    shipName: string;
+    /**
+     * Shipcity
+     */
+    shipCity: string;
+    /**
+     * Courier
+     */
+    courier: string | null;
+    /**
+     * Trackingnumber
+     */
+    trackingNumber: string | null;
+    /**
+     * Trackingurl
+     */
+    trackingUrl: string | null;
+    /**
+     * Items
+     */
+    items: Array<OrderItemOut>;
+    /**
+     * Subtotalpaise
+     */
+    subtotalPaise: number;
+    /**
+     * Shippingpaise
+     */
+    shippingPaise: number;
+    /**
+     * Taxpaise
+     */
+    taxPaise: number;
+    /**
+     * Email
+     */
+    email: string | null;
+    /**
+     * Shipphone
+     */
+    shipPhone: string;
+    /**
+     * Shipline1
+     */
+    shipLine1: string;
+    /**
+     * Shipline2
+     */
+    shipLine2: string | null;
+    shipState: IndianState;
+    /**
+     * Shippincode
+     */
+    shipPincode: string;
+    /**
+     * Invoicenumber
+     */
+    invoiceNumber: string | null;
+    /**
+     * Expiresat
+     */
+    expiresAt: string | null;
+    /**
+     * Paymentmethod
+     */
+    paymentMethod: string | null;
+    /**
+     * Paymenterror
+     */
+    paymentError: string | null;
+    /**
+     * Steps
+     */
+    steps: Array<OrderStep>;
+    /**
+     * Refunds
+     */
+    refunds: Array<RefundRow>;
+    /**
+     * Userid
+     */
+    userId: string;
+    /**
+     * Adminnote
+     */
+    adminNote: string | null;
+    /**
+     * Refundablepaise
+     */
+    refundablePaise: number;
+    /**
+     * The step that comes after this one
+     */
+    next: OrderStatus | null;
+    /**
+     * Cancancel
+     */
+    canCancel: boolean;
+    /**
+     * Payments
+     */
+    payments: Array<PaymentRow>;
+    /**
+     * Events
+     */
+    events: Array<EventRow>;
+};
+
+/**
+ * OrderIn
+ */
+export type OrderIn = {
+    /**
+     * Requestkey
+     *
+     * Made by the browser once for each checkout; repeating it is safe
+     */
+    requestKey: string;
+    /**
+     * Addressid
+     */
+    addressId: string;
+    /**
+     * Email
+     */
+    email?: string | null;
+    /**
+     * Totalpaise
+     *
+     * The total the customer saw. A different total is refused
+     */
+    totalPaise: number;
+};
+
+/**
+ * OrderItemOut
+ */
+export type OrderItemOut = {
+    /**
+     * Productid
+     */
+    productId: string;
+    /**
+     * Slug
+     */
+    slug: string | null;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Size
+     */
+    size: string | null;
+    image: Image | null;
+    /**
+     * Pricepaise
+     */
+    pricePaise: number;
+    /**
+     * Quantity
+     */
+    quantity: number;
+};
+
+/**
+ * OrderOut
+ */
+export type OrderOut = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Ordernumber
+     */
+    orderNumber: string;
+    status: OrderStatus;
+    /**
+     * Totalpaise
+     */
+    totalPaise: number;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+    /**
+     * Shipname
+     */
+    shipName: string;
+    /**
+     * Shipcity
+     */
+    shipCity: string;
+    /**
+     * Courier
+     */
+    courier: string | null;
+    /**
+     * Trackingnumber
+     */
+    trackingNumber: string | null;
+    /**
+     * Trackingurl
+     */
+    trackingUrl: string | null;
+    /**
+     * Items
+     */
+    items: Array<OrderItemOut>;
+    /**
+     * Subtotalpaise
+     */
+    subtotalPaise: number;
+    /**
+     * Shippingpaise
+     */
+    shippingPaise: number;
+    /**
+     * Taxpaise
+     */
+    taxPaise: number;
+    /**
+     * Email
+     */
+    email: string | null;
+    /**
+     * Shipphone
+     */
+    shipPhone: string;
+    /**
+     * Shipline1
+     */
+    shipLine1: string;
+    /**
+     * Shipline2
+     */
+    shipLine2: string | null;
+    shipState: IndianState;
+    /**
+     * Shippincode
+     */
+    shipPincode: string;
+    /**
+     * Invoicenumber
+     */
+    invoiceNumber: string | null;
+    /**
+     * Expiresat
+     */
+    expiresAt: string | null;
+    /**
+     * Paymentmethod
+     */
+    paymentMethod: string | null;
+    /**
+     * Paymenterror
+     */
+    paymentError: string | null;
+    /**
+     * Steps
+     */
+    steps: Array<OrderStep>;
+    /**
+     * Refunds
+     */
+    refunds: Array<RefundOut>;
+};
+
+/**
+ * OrderPatch
+ */
+export type OrderPatch = {
+    status?: OrderStatus;
+    /**
+     * Courier
+     */
+    courier?: string | null;
+    /**
+     * Trackingnumber
+     */
+    trackingNumber?: string | null;
+    /**
+     * Trackingurl
+     */
+    trackingUrl?: string | null;
+    /**
+     * Adminnote
+     */
+    adminNote?: string | null;
+};
+
+/**
+ * OrderRow
+ */
+export type OrderRow = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Ordernumber
+     */
+    orderNumber: string;
+    status: OrderStatus;
+    /**
+     * Totalpaise
+     */
+    totalPaise: number;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+    /**
+     * Shipname
+     */
+    shipName: string;
+    /**
+     * Shipcity
+     */
+    shipCity: string;
+    /**
+     * Courier
+     */
+    courier: string | null;
+    /**
+     * Trackingnumber
+     */
+    trackingNumber: string | null;
+    /**
+     * Trackingurl
+     */
+    trackingUrl: string | null;
+    /**
+     * Items
+     */
+    items: Array<OrderItemOut>;
+};
+
+/**
+ * OrderStatus
+ */
+export type OrderStatus = 'pending_payment' | 'confirmed' | 'packed' | 'shipped' | 'delivered' | 'cancelled';
+
+/**
+ * OrderStep
+ */
+export type OrderStep = {
+    status: OrderStatus;
+    /**
+     * Createdat
+     */
+    createdAt: string;
 };
 
 /**
@@ -905,6 +1523,28 @@ export type PageEnquiryOut = {
      * Items
      */
     items: Array<EnquiryOut>;
+    /**
+     * Total
+     */
+    total: number;
+    /**
+     * Page
+     */
+    page: number;
+    /**
+     * Limit
+     */
+    limit: number;
+};
+
+/**
+ * Page[OrderRow]
+ */
+export type PageOrderRow = {
+    /**
+     * Items
+     */
+    items: Array<OrderRow>;
     /**
      * Total
      */
@@ -1008,6 +1648,26 @@ export type PageUserRow = {
 };
 
 /**
+ * PaidIn
+ *
+ * What the payment window hands back after a payment.
+ */
+export type PaidIn = {
+    /**
+     * Gatewayorderid
+     */
+    gatewayOrderId: string;
+    /**
+     * Paymentid
+     */
+    paymentId: string;
+    /**
+     * Signature
+     */
+    signature: string;
+};
+
+/**
  * PasswordLogin
  */
 export type PasswordLogin = {
@@ -1046,6 +1706,103 @@ export type PasswordSet = {
 };
 
 /**
+ * PayOut
+ *
+ * What the payment window needs.
+ */
+export type PayOut = {
+    gateway: PaymentGateway;
+    /**
+     * Publickey
+     */
+    publicKey: string | null;
+    /**
+     * Gatewayorderid
+     */
+    gatewayOrderId: string;
+    /**
+     * Amountpaise
+     */
+    amountPaise: number;
+    /**
+     * Secondsleft
+     */
+    secondsLeft: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Email
+     */
+    email: string | null;
+    /**
+     * Phone
+     */
+    phone: string;
+};
+
+/**
+ * PaymentGateway
+ */
+export type PaymentGateway = 'razorpay' | 'test';
+
+/**
+ * PaymentRow
+ */
+export type PaymentRow = {
+    /**
+     * Id
+     */
+    id: string;
+    gateway: PaymentGateway;
+    /**
+     * Gatewayorderid
+     */
+    gatewayOrderId: string;
+    /**
+     * Gatewaypaymentid
+     */
+    gatewayPaymentId: string | null;
+    status: PaymentStatus;
+    /**
+     * Amountpaise
+     */
+    amountPaise: number;
+    /**
+     * Method
+     */
+    method: string | null;
+    /**
+     * Error
+     */
+    error: string | null;
+    /**
+     * Paidat
+     */
+    paidAt: string | null;
+};
+
+/**
+ * PaymentStatus
+ */
+export type PaymentStatus = 'created' | 'captured' | 'failed';
+
+/**
+ * PretendIn
+ */
+export type PretendIn = {
+    /**
+     * Gatewayorderid
+     */
+    gatewayOrderId: string;
+    /**
+     * Accept
+     */
+    accept: boolean;
+};
+
+/**
  * ProductAdminOut
  */
 export type ProductAdminOut = {
@@ -1078,20 +1835,6 @@ export type ProductAdminOut = {
      */
     careNotes: string | null;
     status: PublishStatus;
-    metal: Metal;
-    purity: Purity | null;
-    /**
-     * Metalcolour
-     */
-    metalColour: string | null;
-    /**
-     * Grossweightg
-     */
-    grossWeightG: string | null;
-    /**
-     * Netweightg
-     */
-    netWeightG: string | null;
     /**
      * Sizes
      */
@@ -1120,10 +1863,6 @@ export type ProductAdminOut = {
      * Occasions
      */
     occasions: Array<Occasion>;
-    /**
-     * Designcode
-     */
-    designCode: string | null;
     /**
      * Images
      */
@@ -1155,8 +1894,6 @@ export type ProductCard = {
      */
     slug: string;
     image: Image | null;
-    metal: Metal;
-    purity: Purity | null;
     /**
      * Size
      */
@@ -1204,8 +1941,6 @@ export type ProductDetail = {
      */
     slug: string;
     image: Image | null;
-    metal: Metal;
-    purity: Purity | null;
     /**
      * Size
      */
@@ -1247,18 +1982,6 @@ export type ProductDetail = {
      */
     careNotes: string | null;
     /**
-     * Metalcolour
-     */
-    metalColour: string | null;
-    /**
-     * Grossweightg
-     */
-    grossWeightG: string | null;
-    /**
-     * Netweightg
-     */
-    netWeightG: string | null;
-    /**
      * Available
      */
     available: boolean;
@@ -1274,10 +1997,6 @@ export type ProductDetail = {
      * Breadcrumb
      */
     breadcrumb: Array<Crumb>;
-    /**
-     * Options
-     */
-    options: Array<DesignOption>;
     /**
      * Related
      */
@@ -1301,6 +2020,12 @@ export type ProductImageIn = {
      * Caption
      */
     caption?: string | null;
+    /**
+     * Aspectratio
+     *
+     * Width divided by height of its frame on the product page. Empty = 4:5
+     */
+    aspectRatio?: number | null;
 };
 
 /**
@@ -1320,6 +2045,10 @@ export type ProductImageOut = {
      * Caption
      */
     caption: string | null;
+    /**
+     * Aspectratio
+     */
+    aspectRatio: number | null;
     /**
      * Url
      */
@@ -1351,20 +2080,6 @@ export type ProductIn = {
      */
     careNotes?: string | null;
     status?: PublishStatus;
-    metal: Metal;
-    purity?: Purity | null;
-    /**
-     * Metalcolour
-     */
-    metalColour?: string | null;
-    /**
-     * Grossweightg
-     */
-    grossWeightG?: number | string | null;
-    /**
-     * Netweightg
-     */
-    netWeightG?: number | string | null;
     /**
      * Sizes
      */
@@ -1399,12 +2114,6 @@ export type ProductIn = {
      * Occasions
      */
     occasions?: Array<Occasion>;
-    /**
-     * Designcode
-     *
-     * The same for one design in several metals
-     */
-    designCode?: string | null;
     /**
      * Images
      *
@@ -1438,20 +2147,6 @@ export type ProductPatch = {
      */
     careNotes?: string | null;
     status?: PublishStatus;
-    metal?: Metal;
-    purity?: Purity | null;
-    /**
-     * Metalcolour
-     */
-    metalColour?: string | null;
-    /**
-     * Grossweightg
-     */
-    grossWeightG?: number | string | null;
-    /**
-     * Netweightg
-     */
-    netWeightG?: number | string | null;
     /**
      * Sizes
      */
@@ -1487,17 +2182,17 @@ export type ProductPatch = {
      */
     occasions?: Array<Occasion>;
     /**
-     * Designcode
-     *
-     * The same for one design in several metals
-     */
-    designCode?: string | null;
-    /**
      * Images
      *
      * In the order they are shown
      */
     images?: Array<ProductImageIn>;
+    /**
+     * Stockseen
+     *
+     * The total stock on the admin's screen, so that a sale in the meantime is not undone
+     */
+    stockSeen?: number | null;
 };
 
 /**
@@ -1569,8 +2264,6 @@ export type ProductRow = {
      */
     category: string;
     status: PublishStatus;
-    metal: Metal;
-    purity: Purity | null;
     /**
      * Quantity
      */
@@ -1606,19 +2299,71 @@ export type ProfilePatch = {
 export type PublishStatus = 'draft' | 'published' | 'archived';
 
 /**
- * Purity
+ * RefundIn
  */
-export type Purity = '18K' | '22K' | '925' | '950';
+export type RefundIn = {
+    /**
+     * Amountpaise
+     */
+    amountPaise: number;
+    /**
+     * Reason
+     */
+    reason: string;
+};
+
+/**
+ * RefundOut
+ */
+export type RefundOut = {
+    /**
+     * Amountpaise
+     */
+    amountPaise: number;
+    status: RefundStatus;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+};
+
+/**
+ * RefundRow
+ */
+export type RefundRow = {
+    /**
+     * Amountpaise
+     */
+    amountPaise: number;
+    status: RefundStatus;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Reason
+     */
+    reason: string;
+    /**
+     * Gatewayrefundid
+     */
+    gatewayRefundId: string | null;
+};
+
+/**
+ * RefundStatus
+ */
+export type RefundStatus = 'pending' | 'processed' | 'failed';
 
 /**
  * SectionIn
  */
 export type SectionIn = {
     type: SectionType;
-    /**
-     * Name
-     */
-    name: string;
     /**
      * Content
      *
@@ -1627,6 +2372,10 @@ export type SectionIn = {
     content: {
         [key: string]: unknown;
     };
+    /**
+     * Name
+     */
+    name: string;
     /**
      * Sortorder
      */
@@ -1695,6 +2444,21 @@ export type SectionPatch = {
 };
 
 /**
+ * SectionTry
+ */
+export type SectionTry = {
+    type: SectionType;
+    /**
+     * Content
+     *
+     * Checked against the section type
+     */
+    content: {
+        [key: string]: unknown;
+    };
+};
+
+/**
  * SectionType
  */
 export type SectionType = 'hero' | 'ticker' | 'category_grid' | 'product_rail' | 'offers' | 'story' | 'image_band' | 'occasions' | 'commitments';
@@ -1743,6 +2507,26 @@ export type SettingsOut = {
      * Footermenu
      */
     footerMenu: Array<FooterColumn>;
+    /**
+     * Shippingfeepaise
+     */
+    shippingFeePaise: number;
+    /**
+     * Freeshippingabovepaise
+     */
+    freeShippingAbovePaise: number | null;
+    /**
+     * Gstrate
+     */
+    gstRate: number;
+    /**
+     * Hsncode
+     */
+    hsnCode: string | null;
+    /**
+     * Gstin
+     */
+    gstin: string | null;
 };
 
 /**
@@ -1789,6 +2573,26 @@ export type SettingsPatch = {
      * Footermenu
      */
     footerMenu?: Array<FooterColumn>;
+    /**
+     * Shippingfeepaise
+     */
+    shippingFeePaise?: number;
+    /**
+     * Freeshippingabovepaise
+     */
+    freeShippingAbovePaise?: number | null;
+    /**
+     * Gstrate
+     */
+    gstRate?: number;
+    /**
+     * Hsncode
+     */
+    hsnCode?: string | null;
+    /**
+     * Gstin
+     */
+    gstin?: string | null;
 };
 
 /**
@@ -1873,6 +2677,10 @@ export type Story = {
      * Images
      */
     images?: Array<Image>;
+    /**
+     * Background
+     */
+    background?: 'pearl' | 'blush' | 'sage' | 'lavender' | 'sandal';
 };
 
 /**
@@ -1920,6 +2728,12 @@ export type Ticker = {
      * Dark
      */
     dark?: boolean;
+    /**
+     * Background
+     *
+     * Only used when it is not dark
+     */
+    background?: 'pearl' | 'blush' | 'sage' | 'lavender' | 'sandal';
 };
 
 /**
@@ -2072,6 +2886,87 @@ export type VideoCard = {
      * Url
      */
     url: string;
+};
+
+/**
+ * CartLine
+ */
+export type CartLineWritable = {
+    /**
+     * Id
+     *
+     * Empty for a visitor's bag, which is only kept in the browser
+     */
+    id: string | null;
+    /**
+     * Productid
+     */
+    productId: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Slug
+     */
+    slug: string;
+    /**
+     * Size
+     */
+    size: string | null;
+    image: ImageWritable | null;
+    /**
+     * Pricepaise
+     */
+    pricePaise: number | null;
+    /**
+     * Listpricepaise
+     */
+    listPricePaise: number | null;
+    /**
+     * Quantity
+     */
+    quantity: number;
+    /**
+     * Most
+     *
+     * How many can be bought now
+     */
+    most: number;
+    /**
+     * Problem
+     *
+     * Why this line cannot be bought as it is
+     */
+    problem: string | null;
+};
+
+/**
+ * CartOut
+ */
+export type CartOutWritable = {
+    /**
+     * Items
+     */
+    items: Array<CartLineWritable>;
+    /**
+     * Subtotalpaise
+     */
+    subtotalPaise: number;
+    /**
+     * Shippingpaise
+     */
+    shippingPaise: number;
+    /**
+     * Totalpaise
+     */
+    totalPaise: number;
+    /**
+     * Ready
+     *
+     * True when everything in the bag can be bought
+     */
+    ready: boolean;
 };
 
 /**
@@ -2244,6 +3139,10 @@ export type CommitmentsWritable = {
      * Items
      */
     items: Array<Commitment>;
+    /**
+     * Background
+     */
+    background?: 'pearl' | 'blush' | 'sage' | 'lavender' | 'sandal';
 };
 
 /**
@@ -2384,6 +3283,10 @@ export type OccasionsWritable = {
      * Tiles
      */
     tiles: Array<OccasionTileWritable>;
+    /**
+     * Background
+     */
+    background?: 'pearl' | 'blush' | 'sage' | 'lavender' | 'sandal';
 };
 
 /**
@@ -2418,6 +3321,342 @@ export type OffersSectionWritable = {
      * Products
      */
     products: Array<ProductCardWritable>;
+};
+
+/**
+ * OrderAdminOut
+ */
+export type OrderAdminOutWritable = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Ordernumber
+     */
+    orderNumber: string;
+    status: OrderStatus;
+    /**
+     * Totalpaise
+     */
+    totalPaise: number;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+    /**
+     * Shipname
+     */
+    shipName: string;
+    /**
+     * Shipcity
+     */
+    shipCity: string;
+    /**
+     * Courier
+     */
+    courier: string | null;
+    /**
+     * Trackingnumber
+     */
+    trackingNumber: string | null;
+    /**
+     * Trackingurl
+     */
+    trackingUrl: string | null;
+    /**
+     * Items
+     */
+    items: Array<OrderItemOutWritable>;
+    /**
+     * Subtotalpaise
+     */
+    subtotalPaise: number;
+    /**
+     * Shippingpaise
+     */
+    shippingPaise: number;
+    /**
+     * Taxpaise
+     */
+    taxPaise: number;
+    /**
+     * Email
+     */
+    email: string | null;
+    /**
+     * Shipphone
+     */
+    shipPhone: string;
+    /**
+     * Shipline1
+     */
+    shipLine1: string;
+    /**
+     * Shipline2
+     */
+    shipLine2: string | null;
+    shipState: IndianState;
+    /**
+     * Shippincode
+     */
+    shipPincode: string;
+    /**
+     * Invoicenumber
+     */
+    invoiceNumber: string | null;
+    /**
+     * Expiresat
+     */
+    expiresAt: string | null;
+    /**
+     * Paymentmethod
+     */
+    paymentMethod: string | null;
+    /**
+     * Paymenterror
+     */
+    paymentError: string | null;
+    /**
+     * Steps
+     */
+    steps: Array<OrderStep>;
+    /**
+     * Refunds
+     */
+    refunds: Array<RefundRow>;
+    /**
+     * Userid
+     */
+    userId: string;
+    /**
+     * Adminnote
+     */
+    adminNote: string | null;
+    /**
+     * Refundablepaise
+     */
+    refundablePaise: number;
+    /**
+     * The step that comes after this one
+     */
+    next: OrderStatus | null;
+    /**
+     * Cancancel
+     */
+    canCancel: boolean;
+    /**
+     * Payments
+     */
+    payments: Array<PaymentRow>;
+    /**
+     * Events
+     */
+    events: Array<EventRow>;
+};
+
+/**
+ * OrderItemOut
+ */
+export type OrderItemOutWritable = {
+    /**
+     * Productid
+     */
+    productId: string;
+    /**
+     * Slug
+     */
+    slug: string | null;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Size
+     */
+    size: string | null;
+    image: ImageWritable | null;
+    /**
+     * Pricepaise
+     */
+    pricePaise: number;
+    /**
+     * Quantity
+     */
+    quantity: number;
+};
+
+/**
+ * OrderOut
+ */
+export type OrderOutWritable = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Ordernumber
+     */
+    orderNumber: string;
+    status: OrderStatus;
+    /**
+     * Totalpaise
+     */
+    totalPaise: number;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+    /**
+     * Shipname
+     */
+    shipName: string;
+    /**
+     * Shipcity
+     */
+    shipCity: string;
+    /**
+     * Courier
+     */
+    courier: string | null;
+    /**
+     * Trackingnumber
+     */
+    trackingNumber: string | null;
+    /**
+     * Trackingurl
+     */
+    trackingUrl: string | null;
+    /**
+     * Items
+     */
+    items: Array<OrderItemOutWritable>;
+    /**
+     * Subtotalpaise
+     */
+    subtotalPaise: number;
+    /**
+     * Shippingpaise
+     */
+    shippingPaise: number;
+    /**
+     * Taxpaise
+     */
+    taxPaise: number;
+    /**
+     * Email
+     */
+    email: string | null;
+    /**
+     * Shipphone
+     */
+    shipPhone: string;
+    /**
+     * Shipline1
+     */
+    shipLine1: string;
+    /**
+     * Shipline2
+     */
+    shipLine2: string | null;
+    shipState: IndianState;
+    /**
+     * Shippincode
+     */
+    shipPincode: string;
+    /**
+     * Invoicenumber
+     */
+    invoiceNumber: string | null;
+    /**
+     * Expiresat
+     */
+    expiresAt: string | null;
+    /**
+     * Paymentmethod
+     */
+    paymentMethod: string | null;
+    /**
+     * Paymenterror
+     */
+    paymentError: string | null;
+    /**
+     * Steps
+     */
+    steps: Array<OrderStep>;
+    /**
+     * Refunds
+     */
+    refunds: Array<RefundOut>;
+};
+
+/**
+ * OrderRow
+ */
+export type OrderRowWritable = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Ordernumber
+     */
+    orderNumber: string;
+    status: OrderStatus;
+    /**
+     * Totalpaise
+     */
+    totalPaise: number;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+    /**
+     * Shipname
+     */
+    shipName: string;
+    /**
+     * Shipcity
+     */
+    shipCity: string;
+    /**
+     * Courier
+     */
+    courier: string | null;
+    /**
+     * Trackingnumber
+     */
+    trackingNumber: string | null;
+    /**
+     * Trackingurl
+     */
+    trackingUrl: string | null;
+    /**
+     * Items
+     */
+    items: Array<OrderItemOutWritable>;
+};
+
+/**
+ * Page[OrderRow]
+ */
+export type PageOrderRowWritable = {
+    /**
+     * Items
+     */
+    items: Array<OrderRowWritable>;
+    /**
+     * Total
+     */
+    total: number;
+    /**
+     * Page
+     */
+    page: number;
+    /**
+     * Limit
+     */
+    limit: number;
 };
 
 /**
@@ -2497,20 +3736,6 @@ export type ProductAdminOutWritable = {
      */
     careNotes: string | null;
     status: PublishStatus;
-    metal: Metal;
-    purity: Purity | null;
-    /**
-     * Metalcolour
-     */
-    metalColour: string | null;
-    /**
-     * Grossweightg
-     */
-    grossWeightG: string | null;
-    /**
-     * Netweightg
-     */
-    netWeightG: string | null;
     /**
      * Sizes
      */
@@ -2539,10 +3764,6 @@ export type ProductAdminOutWritable = {
      * Occasions
      */
     occasions: Array<Occasion>;
-    /**
-     * Designcode
-     */
-    designCode: string | null;
     /**
      * Images
      */
@@ -2574,8 +3795,6 @@ export type ProductCardWritable = {
      */
     slug: string;
     image: ImageWritable | null;
-    metal: Metal;
-    purity: Purity | null;
     /**
      * Size
      */
@@ -2623,8 +3842,6 @@ export type ProductDetailWritable = {
      */
     slug: string;
     image: ImageWritable | null;
-    metal: Metal;
-    purity: Purity | null;
     /**
      * Size
      */
@@ -2666,18 +3883,6 @@ export type ProductDetailWritable = {
      */
     careNotes: string | null;
     /**
-     * Metalcolour
-     */
-    metalColour: string | null;
-    /**
-     * Grossweightg
-     */
-    grossWeightG: string | null;
-    /**
-     * Netweightg
-     */
-    netWeightG: string | null;
-    /**
      * Available
      */
     available: boolean;
@@ -2693,10 +3898,6 @@ export type ProductDetailWritable = {
      * Breadcrumb
      */
     breadcrumb: Array<Crumb>;
-    /**
-     * Options
-     */
-    options: Array<DesignOption>;
     /**
      * Related
      */
@@ -2720,6 +3921,10 @@ export type ProductImageOutWritable = {
      * Caption
      */
     caption: string | null;
+    /**
+     * Aspectratio
+     */
+    aspectRatio: number | null;
 };
 
 /**
@@ -2762,8 +3967,6 @@ export type ProductRowWritable = {
      */
     category: string;
     status: PublishStatus;
-    metal: Metal;
-    purity: Purity | null;
     /**
      * Quantity
      */
@@ -2804,6 +4007,10 @@ export type StoryWritable = {
      * Images
      */
     images?: Array<ImageWritable>;
+    /**
+     * Background
+     */
+    background?: 'pearl' | 'blush' | 'sage' | 'lavender' | 'sandal';
 };
 
 /**
@@ -3028,14 +4235,6 @@ export type ProductsData = {
          * Onoffer
          */
         onOffer?: boolean;
-        /**
-         * Metal
-         */
-        metal?: Array<Metal> | null;
-        /**
-         * Purity
-         */
-        purity?: Array<Purity> | null;
         /**
          * Occasion
          */
@@ -3453,6 +4652,518 @@ export type UnsaveResponses = {
 };
 
 export type UnsaveResponse = UnsaveResponses[keyof UnsaveResponses];
+
+export type QuoteCartData = {
+    body: CartIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/cart/quote';
+};
+
+export type QuoteCartErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type QuoteCartError = QuoteCartErrors[keyof QuoteCartErrors];
+
+export type QuoteCartResponses = {
+    /**
+     * Successful Response
+     */
+    200: CartOut;
+};
+
+export type QuoteCartResponse = QuoteCartResponses[keyof QuoteCartResponses];
+
+export type ShowCartData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/cart';
+};
+
+export type ShowCartErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type ShowCartError = ShowCartErrors[keyof ShowCartErrors];
+
+export type ShowCartResponses = {
+    /**
+     * Successful Response
+     */
+    200: CartOut;
+};
+
+export type ShowCartResponse = ShowCartResponses[keyof ShowCartResponses];
+
+export type AddToCartData = {
+    body: CartIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/cart';
+};
+
+export type AddToCartErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type AddToCartError = AddToCartErrors[keyof AddToCartErrors];
+
+export type AddToCartResponses = {
+    /**
+     * Successful Response
+     */
+    200: CartOut;
+};
+
+export type AddToCartResponse = AddToCartResponses[keyof AddToCartResponses];
+
+export type RemoveFromCartData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/account/cart/{id}';
+};
+
+export type RemoveFromCartErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type RemoveFromCartError = RemoveFromCartErrors[keyof RemoveFromCartErrors];
+
+export type RemoveFromCartResponses = {
+    /**
+     * Successful Response
+     */
+    200: CartOut;
+};
+
+export type RemoveFromCartResponse = RemoveFromCartResponses[keyof RemoveFromCartResponses];
+
+export type ChangeCartData = {
+    body: CartQuantity;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/account/cart/{id}';
+};
+
+export type ChangeCartErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type ChangeCartError = ChangeCartErrors[keyof ChangeCartErrors];
+
+export type ChangeCartResponses = {
+    /**
+     * Successful Response
+     */
+    200: CartOut;
+};
+
+export type ChangeCartResponse = ChangeCartResponses[keyof ChangeCartResponses];
+
+export type AddressesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/addresses';
+};
+
+export type AddressesErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type AddressesError = AddressesErrors[keyof AddressesErrors];
+
+export type AddressesResponses = {
+    /**
+     * Response Addresses
+     *
+     * Successful Response
+     */
+    200: Array<AddressOut>;
+};
+
+export type AddressesResponse = AddressesResponses[keyof AddressesResponses];
+
+export type AddAddressData = {
+    body: AddressIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/addresses';
+};
+
+export type AddAddressErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type AddAddressError = AddAddressErrors[keyof AddAddressErrors];
+
+export type AddAddressResponses = {
+    /**
+     * Successful Response
+     */
+    201: AddressOut;
+};
+
+export type AddAddressResponse = AddAddressResponses[keyof AddAddressResponses];
+
+export type DeleteAddressData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/account/addresses/{id}';
+};
+
+export type DeleteAddressErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type DeleteAddressError = DeleteAddressErrors[keyof DeleteAddressErrors];
+
+export type DeleteAddressResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteAddressResponse = DeleteAddressResponses[keyof DeleteAddressResponses];
+
+export type EditAddressData = {
+    body: AddressPatch;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/account/addresses/{id}';
+};
+
+export type EditAddressErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type EditAddressError = EditAddressErrors[keyof EditAddressErrors];
+
+export type EditAddressResponses = {
+    /**
+     * Successful Response
+     */
+    200: AddressOut;
+};
+
+export type EditAddressResponse = EditAddressResponses[keyof EditAddressResponses];
+
+export type MyOrdersData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Page
+         */
+        page?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/account/orders';
+};
+
+export type MyOrdersErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type MyOrdersError = MyOrdersErrors[keyof MyOrdersErrors];
+
+export type MyOrdersResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageOrderRow;
+};
+
+export type MyOrdersResponse = MyOrdersResponses[keyof MyOrdersResponses];
+
+export type PlaceOrderData = {
+    body: OrderIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/account/orders';
+};
+
+export type PlaceOrderErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type PlaceOrderError = PlaceOrderErrors[keyof PlaceOrderErrors];
+
+export type PlaceOrderResponses = {
+    /**
+     * Successful Response
+     */
+    201: OrderOut;
+};
+
+export type PlaceOrderResponse = PlaceOrderResponses[keyof PlaceOrderResponses];
+
+export type MyOrderData = {
+    body?: never;
+    path: {
+        /**
+         * Number
+         */
+        number: string;
+    };
+    query?: never;
+    url: '/api/v1/account/orders/{number}';
+};
+
+export type MyOrderErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type MyOrderError = MyOrderErrors[keyof MyOrderErrors];
+
+export type MyOrderResponses = {
+    /**
+     * Successful Response
+     */
+    200: OrderOut;
+};
+
+export type MyOrderResponse = MyOrderResponses[keyof MyOrderResponses];
+
+export type CancelMyOrderData = {
+    body?: never;
+    path: {
+        /**
+         * Number
+         */
+        number: string;
+    };
+    query?: never;
+    url: '/api/v1/account/orders/{number}/cancel';
+};
+
+export type CancelMyOrderErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type CancelMyOrderError = CancelMyOrderErrors[keyof CancelMyOrderErrors];
+
+export type CancelMyOrderResponses = {
+    /**
+     * Successful Response
+     */
+    200: OrderOut;
+};
+
+export type CancelMyOrderResponse = CancelMyOrderResponses[keyof CancelMyOrderResponses];
+
+export type PayOrderData = {
+    body?: never;
+    path: {
+        /**
+         * Number
+         */
+        number: string;
+    };
+    query?: never;
+    url: '/api/v1/account/orders/{number}/pay';
+};
+
+export type PayOrderErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type PayOrderError = PayOrderErrors[keyof PayOrderErrors];
+
+export type PayOrderResponses = {
+    /**
+     * Successful Response
+     */
+    200: PayOut;
+};
+
+export type PayOrderResponse = PayOrderResponses[keyof PayOrderResponses];
+
+export type OrderPaidData = {
+    body: PaidIn;
+    path: {
+        /**
+         * Number
+         */
+        number: string;
+    };
+    query?: never;
+    url: '/api/v1/account/orders/{number}/paid';
+};
+
+export type OrderPaidErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type OrderPaidError = OrderPaidErrors[keyof OrderPaidErrors];
+
+export type OrderPaidResponses = {
+    /**
+     * Successful Response
+     */
+    200: OrderOut;
+};
+
+export type OrderPaidResponse = OrderPaidResponses[keyof OrderPaidResponses];
+
+export type CheckOrderData = {
+    body?: never;
+    path: {
+        /**
+         * Number
+         */
+        number: string;
+    };
+    query?: never;
+    url: '/api/v1/account/orders/{number}/check';
+};
+
+export type CheckOrderErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type CheckOrderError = CheckOrderErrors[keyof CheckOrderErrors];
+
+export type CheckOrderResponses = {
+    /**
+     * Successful Response
+     */
+    200: OrderOut;
+};
+
+export type CheckOrderResponse = CheckOrderResponses[keyof CheckOrderResponses];
+
+export type PaymentWebhookData = {
+    body?: never;
+    headers?: {
+        /**
+         * X-Razorpay-Signature
+         */
+        'x-razorpay-signature'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/v1/payments/webhook';
+};
+
+export type PaymentWebhookErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type PaymentWebhookError = PaymentWebhookErrors[keyof PaymentWebhookErrors];
+
+export type PaymentWebhookResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type PaymentWebhookResponse = PaymentWebhookResponses[keyof PaymentWebhookResponses];
+
+export type PretendPaymentData = {
+    body: PretendIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/payments/pretend';
+};
+
+export type PretendPaymentErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type PretendPaymentError = PretendPaymentErrors[keyof PretendPaymentErrors];
+
+export type PretendPaymentResponses = {
+    /**
+     * Successful Response
+     */
+    200: PaidIn;
+};
+
+export type PretendPaymentResponse = PretendPaymentResponses[keyof PretendPaymentResponses];
 
 export type StartUploadData = {
     body: UploadIn;
@@ -3928,6 +5639,60 @@ export type SetCollectionProductsResponses = {
 
 export type SetCollectionProductsResponse = SetCollectionProductsResponses[keyof SetCollectionProductsResponses];
 
+export type NewArrivalsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/new-arrivals';
+};
+
+export type NewArrivalsErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type NewArrivalsError = NewArrivalsErrors[keyof NewArrivalsErrors];
+
+export type NewArrivalsResponses = {
+    /**
+     * Response New Arrivals
+     *
+     * Successful Response
+     */
+    200: Array<ProductRow>;
+};
+
+export type NewArrivalsResponse = NewArrivalsResponses[keyof NewArrivalsResponses];
+
+export type SetNewArrivalsData = {
+    body: Ids;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/new-arrivals';
+};
+
+export type SetNewArrivalsErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type SetNewArrivalsError = SetNewArrivalsErrors[keyof SetNewArrivalsErrors];
+
+export type SetNewArrivalsResponses = {
+    /**
+     * Response Set New Arrivals
+     *
+     * Successful Response
+     */
+    200: Array<string>;
+};
+
+export type SetNewArrivalsResponse = SetNewArrivalsResponses[keyof SetNewArrivalsResponses];
+
 export type SectionsData = {
     body?: never;
     path?: never;
@@ -4006,6 +5771,51 @@ export type PreviewResponses = {
 };
 
 export type PreviewResponse = PreviewResponses[keyof PreviewResponses];
+
+export type TrySectionData = {
+    body: SectionTry;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/homepage/try';
+};
+
+export type TrySectionErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type TrySectionError = TrySectionErrors[keyof TrySectionErrors];
+
+export type TrySectionResponses = {
+    /**
+     * Response Try Section
+     *
+     * Successful Response
+     */
+    200: ({
+        type: 'hero';
+    } & HeroSection) | ({
+        type: 'ticker';
+    } & TickerSection) | ({
+        type: 'category_grid';
+    } & CategoryGridSection) | ({
+        type: 'product_rail';
+    } & ProductRailSection) | ({
+        type: 'offers';
+    } & OffersSection) | ({
+        type: 'story';
+    } & StorySection) | ({
+        type: 'image_band';
+    } & ImageBandSection) | ({
+        type: 'occasions';
+    } & OccasionsSection) | ({
+        type: 'commitments';
+    } & CommitmentsSection) | null;
+};
+
+export type TrySectionResponse = TrySectionResponses[keyof TrySectionResponses];
 
 export type OrderSectionsData = {
     body: Ids;
@@ -4315,6 +6125,199 @@ export type EditSettingsResponses = {
 };
 
 export type EditSettingsResponse = EditSettingsResponses[keyof EditSettingsResponses];
+
+export type ListOrdersData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Status
+         */
+        status?: OrderStatus | null;
+        /**
+         * Q
+         *
+         * Number, name, phone, email
+         */
+        q?: string | null;
+        /**
+         * Page
+         */
+        page?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/admin/orders';
+};
+
+export type ListOrdersErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type ListOrdersError = ListOrdersErrors[keyof ListOrdersErrors];
+
+export type ListOrdersResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageOrderRow;
+};
+
+export type ListOrdersResponse = ListOrdersResponses[keyof ListOrdersResponses];
+
+export type OrderCountsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/orders/counts';
+};
+
+export type OrderCountsErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type OrderCountsError = OrderCountsErrors[keyof OrderCountsErrors];
+
+export type OrderCountsResponses = {
+    /**
+     * Response Order Counts
+     *
+     * Successful Response
+     */
+    200: {
+        [key in OrderStatus]?: number;
+    };
+};
+
+export type OrderCountsResponse = OrderCountsResponses[keyof OrderCountsResponses];
+
+export type GetOrderData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/orders/{id}';
+};
+
+export type GetOrderErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type GetOrderError = GetOrderErrors[keyof GetOrderErrors];
+
+export type GetOrderResponses = {
+    /**
+     * Successful Response
+     */
+    200: OrderAdminOut;
+};
+
+export type GetOrderResponse = GetOrderResponses[keyof GetOrderResponses];
+
+export type EditOrderData = {
+    body: OrderPatch;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/orders/{id}';
+};
+
+export type EditOrderErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type EditOrderError = EditOrderErrors[keyof EditOrderErrors];
+
+export type EditOrderResponses = {
+    /**
+     * Successful Response
+     */
+    200: OrderAdminOut;
+};
+
+export type EditOrderResponse = EditOrderResponses[keyof EditOrderResponses];
+
+export type CancelOrderData = {
+    body: CancelIn;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/orders/{id}/cancel';
+};
+
+export type CancelOrderErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type CancelOrderError = CancelOrderErrors[keyof CancelOrderErrors];
+
+export type CancelOrderResponses = {
+    /**
+     * Successful Response
+     */
+    200: OrderAdminOut;
+};
+
+export type CancelOrderResponse = CancelOrderResponses[keyof CancelOrderResponses];
+
+export type RefundOrderData = {
+    body: RefundIn;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/admin/orders/{id}/refund';
+};
+
+export type RefundOrderErrors = {
+    /**
+     * Client Error
+     */
+    '4XX': ErrorBody;
+};
+
+export type RefundOrderError = RefundOrderErrors[keyof RefundOrderErrors];
+
+export type RefundOrderResponses = {
+    /**
+     * Successful Response
+     */
+    200: OrderAdminOut;
+};
+
+export type RefundOrderResponse = RefundOrderResponses[keyof RefundOrderResponses];
 
 export type ListUsersData = {
     body?: never;

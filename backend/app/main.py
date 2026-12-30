@@ -1,3 +1,4 @@
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 
@@ -12,13 +13,30 @@ from app.core.middleware import RequestMiddleware
 from app.core.ratelimit import get_redis
 from app.db.session import DB, get_engine
 from app.routes import api, local_media
+from app.services.tidy import tidy_orders
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+log = logging.getLogger("ponolir")
+
+
+async def every_minute() -> None:
+    """Unpaid orders and unsent refunds. Safe when several servers do it at once."""
+    while True:
+        await asyncio.sleep(60)
+        try:
+            await tidy_orders()
+        except Exception:  # the next minute is a new chance
+            log.exception("tidying orders failed")
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    s = get_settings()
+    can_pay = s.payment_provider or not s.is_production
+    minute = asyncio.create_task(every_minute()) if can_pay else None
     yield
+    if minute:
+        minute.cancel()
     await get_engine().dispose()
     if r := get_redis():
         await r.aclose()

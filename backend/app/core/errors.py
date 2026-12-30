@@ -84,6 +84,7 @@ CONSTRAINTS = {
     "users_phone_key": ("phone", "This phone number is already used"),
     "product_category_id_fkey": ("categoryId", "Choose a category that exists"),
     "category_parent_id_fkey": ("parentId", "Choose a category that exists"),
+    "orders_courier_check": ("courier", "Write which courier has the parcel"),
     "users_admin_login_check": ("password", "An admin needs an email and a password"),
 }
 

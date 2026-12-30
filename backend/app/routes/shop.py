@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Query
 from app.core.cache import public_cache
 from app.core.errors import ApiError
 from app.crud.products import ProductQuery
-from app.models.enums import Metal, Occasion, Purity
+from app.models.enums import Occasion
 from app.schemas.base import CategoryPath, Page, Slug
 from app.schemas.content import PageOut, SiteInfo
 from app.schemas.homepage import HomeSection
@@ -61,8 +61,6 @@ async def products(
     collection: Annotated[Slug | None, Query()] = None,
     new_arrivals: Annotated[bool, Query(alias="newArrivals")] = False,
     on_offer: Annotated[bool, Query(alias="onOffer")] = False,
-    metal: Annotated[list[Metal] | None, Query(max_length=3)] = None,
-    purity: Annotated[list[Purity] | None, Query(max_length=4)] = None,
     occasion: Occasion | None = None,
     min_price: Annotated[Price, Query(alias="minPrice")] = None,
     max_price: Annotated[Price, Query(alias="maxPrice")] = None,
@@ -76,15 +74,13 @@ async def products(
     if sort == "relevance" and not q:
         raise ApiError(400, "Sorting by relevance needs a search", "sort")
     query = ProductQuery(
-        metal=metal or (),
-        purity=purity or (),
         occasion=occasion,
         min_price=min_price,
         max_price=max_price,
         q=q,
         new_arrivals=new_arrivals,
         on_offer=on_offer,
-        sort=sort or ("relevance" if q else "newest"),
+        sort=sort or ("relevance" if q else "new_arrivals" if new_arrivals else "newest"),
         limit=limit,
         offset=(page - 1) * limit,
     )

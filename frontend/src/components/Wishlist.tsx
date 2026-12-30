@@ -1,25 +1,19 @@
 'use client';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { wishlist } from '@/api/sdk.gen';
 import type { ProductCard as Product } from '@/api/types.gen';
 import { setSaved, useSaved } from '@/lib/saved';
-import { useSession } from '@/lib/session';
+import { useSignedIn } from '@/lib/session';
 import { ProductCard } from './ProductCard';
 
 export function Wishlist() {
   const ids = useSaved();
-  const user = useSession();
-  const router = useRouter();
+  const user = useSignedIn('/wishlist');
   const [found, setFound] = useState<Product[]>();
   const [failed, setFailed] = useState(false);
   const known = new Map(found?.map((p) => [p.id, p]));
   const missing = ids.some((id) => !known.has(id)) ? ids.join() : '';
-
-  useEffect(() => {
-    if (user === null) router.replace('/sign-in?next=/wishlist');
-  }, [user, router]);
 
   useEffect(() => {
     if (!user || !missing) return;

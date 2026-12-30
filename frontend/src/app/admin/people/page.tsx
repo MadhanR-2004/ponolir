@@ -113,7 +113,7 @@ export default function People() {
                   { type: 'text', name: 'name', label: 'Name' },
                   { type: 'select', name: 'role', label: 'Role', options: ROLES, when: () => !own },
                   { type: 'toggle', name: 'isActive', label: 'May sign in', when: () => !own },
-                  { ...PASSWORD, label: 'New password', hint: '12 characters or more. Leave empty to keep the old one.' },
+                  { ...PASSWORD, must: false, label: 'New password', hint: '12 characters or more. Leave empty to keep the old one.' },
                 ],
               },
             ]}

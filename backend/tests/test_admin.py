@@ -1,3 +1,5 @@
+import uuid
+
 import pytest
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 100
@@ -31,6 +33,29 @@ async def test_a_sub_category_can_have_its_own(admin, web):
     ok(await admin.patch(f"/admin/products/{chain['id']}", json={"categoryId": rows["Chains"]["id"]}))
 
 
+async def test_products_may_share_a_name(admin, web):
+    images = [{"key": await upload(admin), "alt": "Twin ring"}]
+    body = {"categoryId": await category(admin), "name": "Twin Ring", "images": images, "status": "published"}
+    made = [ok(await admin.post("/admin/products", json=body), 201) for _ in range(3)]
+    assert [p["slug"] for p in made] == ["twin-ring", "twin-ring-2", "twin-ring-3"]
+    for p in made:  # each address opens its own piece
+        assert ok(await web.get(f"/products/{p['slug']}"))["id"] == p["id"]
+        ok(await admin.delete(f"/admin/products/{p['id']}"), 204)
+
+
+async def test_a_photo_keeps_its_shape(admin, web):
+    images = [{"key": await upload(admin), "aspectRatio": 0.56254}, {"key": await upload(admin)}]
+    body = {"categoryId": await category(admin), "name": "Tall Ring", "images": images, "status": "published"}
+    p = ok(await admin.post("/admin/products", json=body), 201)
+    path = f"/admin/products/{p['id']}"
+    ok(await admin.patch(path, json={"name": "Taller Ring"}))  # another change leaves the photos alone
+    assert [i["aspectRatio"] for i in ok(await web.get("/products/tall-ring"))["images"]] == [0.5625, None]
+    for wrong in (0.1, 9, "wide"):
+        r = await admin.patch(path, json={"images": [{**images[0], "aspectRatio": wrong}]})
+        assert list(r.json()["error"]["fields"]) == ["images[0].aspectRatio"]
+    ok(await admin.delete(path), 204)
+
+
 async def test_a_new_category_and_product_reach_the_website(admin, web):
     parent = ok(await admin.post("/admin/categories", json={"name": "Brooches"}), 201)
     child = ok(await admin.post("/admin/categories", json={"name": "Pins & Clips", "parentId": parent["id"]}), 201)
@@ -40,7 +65,7 @@ async def test_a_new_category_and_product_reach_the_website(admin, web):
     # a category cannot sit inside its own child
     assert (await admin.patch(f"/admin/categories/{parent['id']}", json={"parentId": child["id"]})).status_code == 400
 
-    body = {"categoryId": child["id"], "name": "Leaf Pin", "metal": "gold", "purity": "22K", "pricePaise": 1000000}
+    body = {"categoryId": child["id"], "name": "Leaf Pin", "pricePaise": 1000000}
     product = ok(await admin.post("/admin/products", json=body), 201)
     path = f"/admin/products/{product['id']}"
     assert (product["slug"], product["status"]) == ("leaf-pin", "draft")
@@ -78,7 +103,7 @@ async def test_a_new_category_and_product_reach_the_website(admin, web):
     ok(await admin.delete(f"/admin/categories/{again['id']}"), 204)
 
 
-GOOD = {"name": "Test", "metal": "gold", "purity": "18K", "pricePaise": 100000}
+GOOD = {"name": "Test", "pricePaise": 100000}
 
 
 @pytest.mark.parametrize(
@@ -86,15 +111,12 @@ GOOD = {"name": "Test", "metal": "gold", "purity": "18K", "pricePaise": 100000}
     [
         ({"name": ""}, "name"),
         ({"name": "x" * 201}, "name"),
-        ({"metal": "tin"}, "metal"),
-        ({"metal": "silver"}, "purity"),
         ({"pricePaise": 0}, "pricePaise"),
         ({"pricePaise": -5}, "pricePaise"),
         ({"pricePaise": 10.5}, "pricePaise"),
         ({"salePricePaise": 100000}, "salePricePaise"),
         ({"pricePaise": None, "salePricePaise": 5}, "salePricePaise"),
         ({"quantity": -1}, "quantity"),
-        ({"grossWeightG": "1", "netWeightG": "2"}, "netWeightG"),
         ({"sizes": [{"size": "12", "quantity": 1}, {"size": "12", "quantity": 1}]}, "sizes"),
         ({"sizes": [{"size": "12"}]}, "sizes[0].quantity"),
         ({"sizes": [{"size": "12", "quantity": 1, "salePricePaise": 5}]}, "sizes[0].salePricePaise"),
@@ -116,13 +138,11 @@ async def test_an_edit_is_checked_against_what_is_already_saved(admin):
     path = f"/admin/products/{ok(await admin.post('/admin/products', json=body), 201)['id']}"
     for change, field in (
         ({"pricePaise": 80000}, "salePricePaise"),
-        ({"metal": "platinum"}, "purity"),
         ({"name": None}, "name"),
     ):
         r = await admin.patch(path, json=change)
         assert (r.status_code, r.json()["error"]["field"]) == (400, field), r.text
     assert ok(await admin.get(path))["pricePaise"] == 100000
-    ok(await admin.patch(path, json={"metal": "platinum", "purity": "950"}))
 
 
 async def test_homepage_changes_stay_private_until_published(admin, web):
@@ -147,6 +167,21 @@ async def test_homepage_changes_stay_private_until_published(admin, web):
     ):
         r = await admin.patch(path, json={"content": content})
         assert (r.status_code, r.json()["error"]["field"]) == (400, field), r.text
+
+
+async def test_a_section_can_be_tried_without_saving(admin, web):
+    before = ok(await admin.get("/admin/homepage"))
+    rail = {"type": "product_rail", "content": {"title": "Just in", "limit": 2}}
+    shown = ok(await admin.post("/admin/homepage/try", json=rail))
+    assert shown["content"]["title"] == "Just in" and len(shown["products"]) == 2
+    empty = ok(await admin.post("/admin/collections", json={"name": "Nothing yet"}), 201)
+    rail["content"]["collectionId"] = empty["id"]
+    assert ok(await admin.post("/admin/homepage/try", json=rail)) is None
+    wrong = await admin.post("/admin/homepage/try", json={"type": "hero", "content": {"title": ""}})
+    assert wrong.json()["error"]["field"] == "content.title"
+    assert (await web.post("/admin/homepage/try", json=rail)).status_code == 401
+    assert ok(await admin.get("/admin/homepage")) == before
+    ok(await admin.delete(f"/admin/collections/{empty['id']}"), 204)
 
 
 async def test_homepage_sections_can_be_added_moved_hidden_and_removed(admin, web):
@@ -247,3 +282,65 @@ async def test_only_real_images_are_accepted(admin):
     assert (await admin.put(ticket["url"].replace("size=10", "size=108"), content=PNG)).status_code == 403
     r = await admin.post("/admin/uploads", json={"mimeType": "image/svg+xml", "sizeBytes": 10})
     assert r.json()["error"]["field"] == "mimeType"
+
+
+async def test_homepage_sections_have_a_colour(admin, web):
+    sections = ok(await admin.get("/admin/homepage"))
+    story = next(s for s in sections if s["type"] == "story")
+    shown = next(s for s in ok(await web.get("/homepage")) if s["id"] == story["id"])
+    assert shown["content"]["background"] == "blush"  # older sections keep the colour they had
+    path = f"/admin/homepage/{story['id']}"
+    r = await admin.patch(path, json={"content": story["content"] | {"background": "neon"}})
+    assert list(r.json()["error"]["fields"]) == ["content.background"]
+    ok(await admin.patch(path, json={"content": story["content"] | {"background": "lavender"}}))
+    ok(await admin.post(f"{path}/publish"))
+    shown = next(s for s in ok(await web.get("/homepage")) if s["id"] == story["id"])
+    assert shown["content"]["background"] == "lavender"
+
+
+async def test_a_removed_category_does_not_block_its_section(admin, web):
+    grid = next(s for s in ok(await admin.get("/admin/homepage")) if s["type"] == "category_grid")
+    path, kept = f"/admin/homepage/{grid['id']}", grid["content"]["categoryIds"]
+    gone = str(uuid.uuid4())
+    ok(
+        await admin.patch(
+            path, json={"content": grid["content"] | {"categoryIds": [*kept, gone], "background": "sandal"}}
+        )
+    )
+    ok(await admin.post(f"{path}/publish"))
+    shown = next(s for s in ok(await web.get("/homepage")) if s["id"] == grid["id"])["content"]
+    assert (shown["categoryIds"], shown["background"]) == (kept, "sandal")
+    r = await admin.patch(path, json={"content": grid["content"] | {"categoryIds": [gone]}})
+    assert r.json()["error"]["fields"] == {"content.categoryIds": "Choose at least one category"}
+    rail = next(s for s in ok(await admin.get("/admin/homepage")) if s["type"] == "product_rail")
+    r = await admin.patch(f"/admin/homepage/{rail['id']}", json={"content": rail["content"] | {"collectionId": gone}})
+    assert list(r.json()["error"]["fields"]) == ["content.collectionId"]
+
+
+async def test_the_admin_chooses_and_arranges_new_arrivals(admin, web):
+    async def shown():
+        return [p["id"] for p in ok(await web.get("/products", params={"newArrivals": True}))["items"]]
+
+    before = [p["id"] for p in ok(await admin.get("/admin/new-arrivals"))]
+    assert before == await shown() and len(before) > 1
+    other = next(
+        p["id"]
+        for p in ok(await admin.get("/admin/products", params={"status": "published"}))["items"]
+        if not p["isNewArrival"]
+    )
+    chosen = [before[-1], other, before[0]]
+    assert ok(await admin.put("/admin/new-arrivals", json={"ids": [*chosen, chosen[0]]})) == chosen
+    assert await shown() == chosen
+    rail = next(
+        s
+        for s in ok(await web.get("/homepage"))
+        if s["type"] == "product_rail" and not s["content"].get("collectionId")
+    )
+    assert [p["id"] for p in rail["products"]] == chosen
+    assert (await admin.put("/admin/new-arrivals", json={"ids": [NOTHING]})).status_code == 400
+    assert (await web.put("/admin/new-arrivals", json={"ids": []})).status_code == 401
+    assert await shown() == chosen
+    ok(await admin.patch(f"/admin/products/{before[1]}", json={"isNewArrival": True}))  # ticked by hand: comes first
+    assert (await shown())[0] == before[1]
+    ok(await admin.put("/admin/new-arrivals", json={"ids": before}))
+    assert await shown() == before

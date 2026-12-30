@@ -6,7 +6,7 @@ import { Head, Mini, Pager, Waiting } from '@/admin/ui';
 import { act, useLoad } from '@/admin/useLoad';
 import { editProduct, listCategories, listProducts } from '@/api/sdk.gen';
 import type { PublishStatus } from '@/api/types.gen';
-import { metalName, rupees } from '@/lib/format';
+import { rupees } from '@/lib/format';
 import { Select } from '@/components/Select';
 
 export default function Products() {
@@ -77,7 +77,6 @@ export default function Products() {
                     <span className="hidden-text">Photo</span>
                   </th>
                   <th>Name</th>
-                  <th>Metal</th>
                   <th className="number">Price</th>
                   <th className="number">In stock</th>
                   <th>Status</th>
@@ -96,7 +95,6 @@ export default function Products() {
                       </Link>
                       <div className="quiet">{p.category}</div>
                     </td>
-                    <td>{metalName(p.metal, p.purity)}</td>
                     <td className="number">
                       {rupees(p.pricePaise)}
                       {p.salePricePaise && <div className="quiet">Offer {rupees(p.salePricePaise)}</div>}

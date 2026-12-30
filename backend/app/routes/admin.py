@@ -6,14 +6,16 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query
 
 from app.core import storage
-from app.models.enums import EnquiryStatus, PublishStatus, UserRole
+from app.models.enums import EnquiryStatus, OrderStatus, PublishStatus, UserRole
 from app.routes.deps import Admin, current_admin
-from app.schemas import content, enquiries, homepage, products, uploads, users
+from app.schemas import content, enquiries, homepage, orders, products, uploads, users
 from app.schemas.base import Ids, Page, Paging
 from app.services.categories import CategoryService
 from app.services.collections import CollectionService
 from app.services.enquiries import EnquiryService
 from app.services.homepage import HomepageService
+from app.services.orders import OrderAdminService
+from app.services.payments import PaymentService
 from app.services.products import ProductService
 from app.services.site import PageService, SiteService
 from app.services.users import UserAdminService
@@ -118,6 +120,18 @@ async def set_collection_products(id: uuid.UUID, data: Ids, s: Collections) -> l
     return await s.set_products(id, data.ids)
 
 
+# ---- new arrivals
+@router.get("/new-arrivals", tags=[C])
+async def new_arrivals(s: Annotated[ProductService, Depends()]) -> list[products.ProductRow]:
+    return await s.new_arrivals()
+
+
+@router.put("/new-arrivals", tags=[C])
+async def set_new_arrivals(data: Ids, s: Annotated[ProductService, Depends()]) -> list[uuid.UUID]:
+    """The pieces shown under New arrivals, in this order. Every other piece leaves it."""
+    return await s.set_new_arrivals(data.ids)
+
+
 # ---- homepage
 Home = Annotated[HomepageService, Depends()]
 H = ["Admin: homepage"]
@@ -132,6 +146,12 @@ async def sections(s: Home):
 async def preview(s: Home) -> list[homepage.HomeSection]:
     """The homepage as it will look once every draft is published."""
     return await s.build(preview=True)
+
+
+@router.post("/homepage/try", tags=H)
+async def try_section(data: homepage.SectionTry, s: Home) -> homepage.HomeSection | None:
+    """One section as visitors would see it, without saving. Empty when it has nothing to show."""
+    return await s.try_out(data)
 
 
 @router.post("/homepage", response_model=homepage.SectionOut, status_code=201, tags=H)
@@ -180,6 +200,53 @@ async def edit_settings(data: content.SettingsPatch, s: Site):
     return await s.update(data)
 
 
+# ---- orders
+Orders = Annotated[OrderAdminService, Depends()]
+Payments = Annotated[PaymentService, Depends()]
+O = ["Admin: orders"]  # noqa: E741
+
+
+@router.get("/orders", tags=O)
+async def list_orders(
+    p: Pages,
+    s: Orders,
+    status: OrderStatus | None = None,
+    q: Annotated[
+        str | None, Query(max_length=80, pattern=r"^[^\x00]*$", description="Number, name, phone, email")
+    ] = None,
+) -> Page[orders.OrderRow]:
+    items, total = await s.search(status, q, p.offset, p.limit)
+    return Page[orders.OrderRow](items=items, total=total, page=p.page, limit=p.limit)
+
+
+@router.get("/orders/counts", tags=O)
+async def order_counts(s: Orders) -> dict[OrderStatus, int]:
+    return await s.counts()
+
+
+@router.get("/orders/{id}", tags=O)
+async def get_order(id: uuid.UUID, s: Orders) -> orders.OrderAdminOut:
+    return await s.detail(id)
+
+
+@router.patch("/orders/{id}", tags=O)
+async def edit_order(id: uuid.UUID, data: orders.OrderPatch, me: Admin, s: Orders) -> orders.OrderAdminOut:
+    """Moves an order to its next step, or changes the courier details and the private note."""
+    return await s.update(me, id, data.model_dump(exclude_unset=True))
+
+
+@router.post("/orders/{id}/cancel", tags=O)
+async def cancel_order(id: uuid.UUID, data: orders.CancelIn, me: Admin, s: Payments) -> orders.OrderAdminOut:
+    """Puts the pieces back in stock and returns the money. Only before the order is sent."""
+    return await s.cancel(me, id, data.reason)
+
+
+@router.post("/orders/{id}/refund", tags=O)
+async def refund_order(id: uuid.UUID, data: orders.RefundIn, me: Admin, s: Payments) -> orders.OrderAdminOut:
+    """Returns part or all of the money, without changing the order."""
+    return await s.refund(me, id, data.amount_paise, data.reason)
+
+
 # ---- people
 Users = Annotated[UserAdminService, Depends()]
 U = ["Admin: people"]
@@ -206,15 +273,15 @@ Enquiries = Annotated[EnquiryService, Depends()]
 E = ["Admin: enquiries"]
 
 
-@router.get("/enquiries", tags=E)
-async def list_enquiries(p: Pages, s: Enquiries, status: EnquiryStatus | None = None) -> Page[enquiries.EnquiryOut]:
+@router.get("/enquiries", response_model=Page[enquiries.EnquiryOut], tags=E)
+async def list_enquiries(p: Pages, s: Enquiries, status: EnquiryStatus | None = None):
     items, total = await s.page(status, p.offset, p.limit)
-    return Page[enquiries.EnquiryOut](items=items, total=total, page=p.page, limit=p.limit)
+    return {"items": items, "total": total, "page": p.page, "limit": p.limit}
 
 
-@router.patch("/enquiries/{id}", tags=E)
-async def edit_enquiry(id: uuid.UUID, data: enquiries.EnquiryPatch, s: Enquiries) -> enquiries.EnquiryOut:
-    return enquiries.EnquiryOut(**await s.set_status(id, data.status))
+@router.patch("/enquiries/{id}", response_model=enquiries.EnquiryOut, tags=E)
+async def edit_enquiry(id: uuid.UUID, data: enquiries.EnquiryPatch, s: Enquiries):
+    return await s.set_status(id, data.status)
 
 
 @router.get("/newsletter", response_model=Page[enquiries.SubscriberOut], tags=E)

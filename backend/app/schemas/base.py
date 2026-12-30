@@ -2,7 +2,6 @@
 
 import uuid
 from copy import copy
-from decimal import Decimal
 from typing import Annotated
 
 import phonenumbers
@@ -82,8 +81,9 @@ Link = Annotated[
 ImageKey = Annotated[
     str, StringConstraints(pattern=r"^media/[0-9]{4}/[0-9]{2}/[0-9a-f]{32}\.(jpg|png|webp|avif)$", max_length=60)
 ]
+AspectRatio = Annotated[float, Field(ge=0.4, le=3), AfterValidator(lambda v: round(v, 4))]  # width / height
 Money = Annotated[int, Field(ge=1, le=10**12)]
-Weight = Annotated[Decimal, Field(gt=0, lt=1_000_000, decimal_places=3)]
+MoneyOrZero = Annotated[int, Field(ge=0, le=10**12)]
 Stock = Annotated[int, Field(ge=0, le=1_000_000)]
 SortOrder = Annotated[int, Field(ge=0, le=100_000)]
 Email = Annotated[EmailStr, Field(max_length=254), AfterValidator(str.lower)]

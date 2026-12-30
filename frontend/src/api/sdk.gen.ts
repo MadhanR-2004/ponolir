@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AddAdminData, AddAdminErrors, AddAdminResponses, AddCategoriesData, AddCategoriesErrors, AddCategoriesResponses, AddCollectionsData, AddCollectionsErrors, AddCollectionsResponses, AddPagesData, AddPagesErrors, AddPagesResponses, AddProductData, AddProductErrors, AddProductResponses, AddSectionData, AddSectionErrors, AddSectionResponses, ArchiveProductData, ArchiveProductErrors, ArchiveProductResponses, CategoriesData, CategoriesErrors, CategoriesResponses, CodeLoginData, CodeLoginErrors, CodeLoginResponses, CollectionData, CollectionErrors, CollectionProductsData, CollectionProductsErrors, CollectionProductsResponses, CollectionResponses, CollectionsData, CollectionsErrors, CollectionsResponses, DeleteCategoriesData, DeleteCategoriesErrors, DeleteCategoriesResponses, DeleteCollectionsData, DeleteCollectionsErrors, DeleteCollectionsResponses, DeletePagesData, DeletePagesErrors, DeletePagesResponses, DeleteSectionData, DeleteSectionErrors, DeleteSectionResponses, DiscardSectionData, DiscardSectionErrors, DiscardSectionResponses, EditCategoriesData, EditCategoriesErrors, EditCategoriesResponses, EditCollectionsData, EditCollectionsErrors, EditCollectionsResponses, EditEnquiryData, EditEnquiryErrors, EditEnquiryResponses, EditMeData, EditMeErrors, EditMeResponses, EditPagesData, EditPagesErrors, EditPagesResponses, EditProductData, EditProductErrors, EditProductResponses, EditSectionData, EditSectionErrors, EditSectionResponses, EditSettingsData, EditSettingsErrors, EditSettingsResponses, EditUserData, EditUserErrors, EditUserResponses, GetProductData, GetProductErrors, GetProductResponses, HomepageData, HomepageErrors, HomepageResponses, ListCategoriesData, ListCategoriesErrors, ListCategoriesResponses, ListCollectionsData, ListCollectionsErrors, ListCollectionsResponses, ListEnquiriesData, ListEnquiriesErrors, ListEnquiriesResponses, ListPagesData, ListPagesErrors, ListPagesResponses, ListProductsData, ListProductsErrors, ListProductsResponses, ListUsersData, ListUsersErrors, ListUsersResponses, LogoutData, LogoutErrors, LogoutResponses, MeData, MeErrors, MeResponses, OrderSectionsData, OrderSectionsErrors, OrderSectionsResponses, PageData, PageErrors, PageResponses, PasswordLoginData, PasswordLoginErrors, PasswordLoginResponses, PreviewData, PreviewErrors, PreviewResponses, ProductData, ProductErrors, ProductResponses, ProductsData, ProductsErrors, ProductsResponses, PublishSectionData, PublishSectionErrors, PublishSectionResponses, SaveData, SaveErrors, SaveResponses, SectionsData, SectionsErrors, SectionsResponses, SendCodeData, SendCodeErrors, SendCodeResponses, SendData, SendErrors, SendResponses, SetCollectionProductsData, SetCollectionProductsErrors, SetCollectionProductsResponses, SetContactData, SetContactErrors, SetContactResponses, SetPasswordData, SetPasswordErrors, SetPasswordResponses, SettingsData, SettingsErrors, SettingsResponses, SiteData, SiteErrors, SiteResponses, StartUploadData, StartUploadErrors, StartUploadResponses, SubscribeData, SubscribeErrors, SubscribeResponses, SubscribersData, SubscribersErrors, SubscribersResponses, UnsaveData, UnsaveErrors, UnsaveResponses, WishlistData, WishlistErrors, WishlistResponses } from './types.gen';
+import type { AddAddressData, AddAddressErrors, AddAddressResponses, AddAdminData, AddAdminErrors, AddAdminResponses, AddCategoriesData, AddCategoriesErrors, AddCategoriesResponses, AddCollectionsData, AddCollectionsErrors, AddCollectionsResponses, AddPagesData, AddPagesErrors, AddPagesResponses, AddProductData, AddProductErrors, AddProductResponses, AddressesData, AddressesErrors, AddressesResponses, AddSectionData, AddSectionErrors, AddSectionResponses, AddToCartData, AddToCartErrors, AddToCartResponses, ArchiveProductData, ArchiveProductErrors, ArchiveProductResponses, CancelMyOrderData, CancelMyOrderErrors, CancelMyOrderResponses, CancelOrderData, CancelOrderErrors, CancelOrderResponses, CategoriesData, CategoriesErrors, CategoriesResponses, ChangeCartData, ChangeCartErrors, ChangeCartResponses, CheckOrderData, CheckOrderErrors, CheckOrderResponses, CodeLoginData, CodeLoginErrors, CodeLoginResponses, CollectionData, CollectionErrors, CollectionProductsData, CollectionProductsErrors, CollectionProductsResponses, CollectionResponses, CollectionsData, CollectionsErrors, CollectionsResponses, DeleteAddressData, DeleteAddressErrors, DeleteAddressResponses, DeleteCategoriesData, DeleteCategoriesErrors, DeleteCategoriesResponses, DeleteCollectionsData, DeleteCollectionsErrors, DeleteCollectionsResponses, DeletePagesData, DeletePagesErrors, DeletePagesResponses, DeleteSectionData, DeleteSectionErrors, DeleteSectionResponses, DiscardSectionData, DiscardSectionErrors, DiscardSectionResponses, EditAddressData, EditAddressErrors, EditAddressResponses, EditCategoriesData, EditCategoriesErrors, EditCategoriesResponses, EditCollectionsData, EditCollectionsErrors, EditCollectionsResponses, EditEnquiryData, EditEnquiryErrors, EditEnquiryResponses, EditMeData, EditMeErrors, EditMeResponses, EditOrderData, EditOrderErrors, EditOrderResponses, EditPagesData, EditPagesErrors, EditPagesResponses, EditProductData, EditProductErrors, EditProductResponses, EditSectionData, EditSectionErrors, EditSectionResponses, EditSettingsData, EditSettingsErrors, EditSettingsResponses, EditUserData, EditUserErrors, EditUserResponses, GetOrderData, GetOrderErrors, GetOrderResponses, GetProductData, GetProductErrors, GetProductResponses, HomepageData, HomepageErrors, HomepageResponses, ListCategoriesData, ListCategoriesErrors, ListCategoriesResponses, ListCollectionsData, ListCollectionsErrors, ListCollectionsResponses, ListEnquiriesData, ListEnquiriesErrors, ListEnquiriesResponses, ListOrdersData, ListOrdersErrors, ListOrdersResponses, ListPagesData, ListPagesErrors, ListPagesResponses, ListProductsData, ListProductsErrors, ListProductsResponses, ListUsersData, ListUsersErrors, ListUsersResponses, LogoutData, LogoutErrors, LogoutResponses, MeData, MeErrors, MeResponses, MyOrderData, MyOrderErrors, MyOrderResponses, MyOrdersData, MyOrdersErrors, MyOrdersResponses, NewArrivalsData, NewArrivalsErrors, NewArrivalsResponses, OrderCountsData, OrderCountsErrors, OrderCountsResponses, OrderPaidData, OrderPaidErrors, OrderPaidResponses, OrderSectionsData, OrderSectionsErrors, OrderSectionsResponses, PageData, PageErrors, PageResponses, PasswordLoginData, PasswordLoginErrors, PasswordLoginResponses, PaymentWebhookData, PaymentWebhookErrors, PaymentWebhookResponses, PayOrderData, PayOrderErrors, PayOrderResponses, PlaceOrderData, PlaceOrderErrors, PlaceOrderResponses, PretendPaymentData, PretendPaymentErrors, PretendPaymentResponses, PreviewData, PreviewErrors, PreviewResponses, ProductData, ProductErrors, ProductResponses, ProductsData, ProductsErrors, ProductsResponses, PublishSectionData, PublishSectionErrors, PublishSectionResponses, QuoteCartData, QuoteCartErrors, QuoteCartResponses, RefundOrderData, RefundOrderErrors, RefundOrderResponses, RemoveFromCartData, RemoveFromCartErrors, RemoveFromCartResponses, SaveData, SaveErrors, SaveResponses, SectionsData, SectionsErrors, SectionsResponses, SendCodeData, SendCodeErrors, SendCodeResponses, SendData, SendErrors, SendResponses, SetCollectionProductsData, SetCollectionProductsErrors, SetCollectionProductsResponses, SetContactData, SetContactErrors, SetContactResponses, SetNewArrivalsData, SetNewArrivalsErrors, SetNewArrivalsResponses, SetPasswordData, SetPasswordErrors, SetPasswordResponses, SettingsData, SettingsErrors, SettingsResponses, ShowCartData, ShowCartErrors, ShowCartResponses, SiteData, SiteErrors, SiteResponses, StartUploadData, StartUploadErrors, StartUploadResponses, SubscribeData, SubscribeErrors, SubscribeResponses, SubscribersData, SubscribersErrors, SubscribersResponses, TrySectionData, TrySectionErrors, TrySectionResponses, UnsaveData, UnsaveErrors, UnsaveResponses, WishlistData, WishlistErrors, WishlistResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -197,6 +197,168 @@ export const save = <ThrowOnError extends boolean = false>(options: Options<Save
 export const unsave = <ThrowOnError extends boolean = false>(options: Options<UnsaveData, ThrowOnError>): RequestResult<UnsaveResponses, UnsaveErrors, ThrowOnError> => (options.client ?? client).delete<UnsaveResponses, UnsaveErrors, ThrowOnError>({ url: '/api/v1/account/wishlist/{product_id}', ...options });
 
 /**
+ * Quote Cart
+ *
+ * Today's prices for a visitor's bag, which is kept in the browser. Nothing is saved.
+ */
+export const quoteCart = <ThrowOnError extends boolean = false>(options: Options<QuoteCartData, ThrowOnError>): RequestResult<QuoteCartResponses, QuoteCartErrors, ThrowOnError> => (options.client ?? client).post<QuoteCartResponses, QuoteCartErrors, ThrowOnError>({
+    url: '/api/v1/cart/quote',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Show Cart
+ */
+export const showCart = <ThrowOnError extends boolean = false>(options?: Options<ShowCartData, ThrowOnError>): RequestResult<ShowCartResponses, ShowCartErrors, ThrowOnError> => (options?.client ?? client).get<ShowCartResponses, ShowCartErrors, ThrowOnError>({ url: '/api/v1/account/cart', ...options });
+
+/**
+ * Add To Cart
+ */
+export const addToCart = <ThrowOnError extends boolean = false>(options: Options<AddToCartData, ThrowOnError>): RequestResult<AddToCartResponses, AddToCartErrors, ThrowOnError> => (options.client ?? client).post<AddToCartResponses, AddToCartErrors, ThrowOnError>({
+    url: '/api/v1/account/cart',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Remove From Cart
+ */
+export const removeFromCart = <ThrowOnError extends boolean = false>(options: Options<RemoveFromCartData, ThrowOnError>): RequestResult<RemoveFromCartResponses, RemoveFromCartErrors, ThrowOnError> => (options.client ?? client).delete<RemoveFromCartResponses, RemoveFromCartErrors, ThrowOnError>({ url: '/api/v1/account/cart/{id}', ...options });
+
+/**
+ * Change Cart
+ */
+export const changeCart = <ThrowOnError extends boolean = false>(options: Options<ChangeCartData, ThrowOnError>): RequestResult<ChangeCartResponses, ChangeCartErrors, ThrowOnError> => (options.client ?? client).patch<ChangeCartResponses, ChangeCartErrors, ThrowOnError>({
+    url: '/api/v1/account/cart/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Addresses
+ */
+export const addresses = <ThrowOnError extends boolean = false>(options?: Options<AddressesData, ThrowOnError>): RequestResult<AddressesResponses, AddressesErrors, ThrowOnError> => (options?.client ?? client).get<AddressesResponses, AddressesErrors, ThrowOnError>({ url: '/api/v1/account/addresses', ...options });
+
+/**
+ * Add Address
+ */
+export const addAddress = <ThrowOnError extends boolean = false>(options: Options<AddAddressData, ThrowOnError>): RequestResult<AddAddressResponses, AddAddressErrors, ThrowOnError> => (options.client ?? client).post<AddAddressResponses, AddAddressErrors, ThrowOnError>({
+    url: '/api/v1/account/addresses',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Address
+ *
+ * Orders keep their own copy of the address.
+ */
+export const deleteAddress = <ThrowOnError extends boolean = false>(options: Options<DeleteAddressData, ThrowOnError>): RequestResult<DeleteAddressResponses, DeleteAddressErrors, ThrowOnError> => (options.client ?? client).delete<DeleteAddressResponses, DeleteAddressErrors, ThrowOnError>({ url: '/api/v1/account/addresses/{id}', ...options });
+
+/**
+ * Edit Address
+ */
+export const editAddress = <ThrowOnError extends boolean = false>(options: Options<EditAddressData, ThrowOnError>): RequestResult<EditAddressResponses, EditAddressErrors, ThrowOnError> => (options.client ?? client).patch<EditAddressResponses, EditAddressErrors, ThrowOnError>({
+    url: '/api/v1/account/addresses/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * My Orders
+ */
+export const myOrders = <ThrowOnError extends boolean = false>(options?: Options<MyOrdersData, ThrowOnError>): RequestResult<MyOrdersResponses, MyOrdersErrors, ThrowOnError> => (options?.client ?? client).get<MyOrdersResponses, MyOrdersErrors, ThrowOnError>({ url: '/api/v1/account/orders', ...options });
+
+/**
+ * Place Order
+ *
+ * Orders everything in the bag and keeps the pieces aside until it is paid. Then call /pay.
+ */
+export const placeOrder = <ThrowOnError extends boolean = false>(options: Options<PlaceOrderData, ThrowOnError>): RequestResult<PlaceOrderResponses, PlaceOrderErrors, ThrowOnError> => (options.client ?? client).post<PlaceOrderResponses, PlaceOrderErrors, ThrowOnError>({
+    url: '/api/v1/account/orders',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * My Order
+ */
+export const myOrder = <ThrowOnError extends boolean = false>(options: Options<MyOrderData, ThrowOnError>): RequestResult<MyOrderResponses, MyOrderErrors, ThrowOnError> => (options.client ?? client).get<MyOrderResponses, MyOrderErrors, ThrowOnError>({ url: '/api/v1/account/orders/{number}', ...options });
+
+/**
+ * Cancel My Order
+ *
+ * Only while it is not paid.
+ */
+export const cancelMyOrder = <ThrowOnError extends boolean = false>(options: Options<CancelMyOrderData, ThrowOnError>): RequestResult<CancelMyOrderResponses, CancelMyOrderErrors, ThrowOnError> => (options.client ?? client).post<CancelMyOrderResponses, CancelMyOrderErrors, ThrowOnError>({ url: '/api/v1/account/orders/{number}/cancel', ...options });
+
+/**
+ * Pay Order
+ *
+ * What the payment window needs. Calling it again gives the same payment, for another try.
+ */
+export const payOrder = <ThrowOnError extends boolean = false>(options: Options<PayOrderData, ThrowOnError>): RequestResult<PayOrderResponses, PayOrderErrors, ThrowOnError> => (options.client ?? client).post<PayOrderResponses, PayOrderErrors, ThrowOnError>({ url: '/api/v1/account/orders/{number}/pay', ...options });
+
+/**
+ * Order Paid
+ */
+export const orderPaid = <ThrowOnError extends boolean = false>(options: Options<OrderPaidData, ThrowOnError>): RequestResult<OrderPaidResponses, OrderPaidErrors, ThrowOnError> => (options.client ?? client).post<OrderPaidResponses, OrderPaidErrors, ThrowOnError>({
+    url: '/api/v1/account/orders/{number}/paid',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Check Order
+ *
+ * Asks the payment service whether the order is paid.
+ */
+export const checkOrder = <ThrowOnError extends boolean = false>(options: Options<CheckOrderData, ThrowOnError>): RequestResult<CheckOrderResponses, CheckOrderErrors, ThrowOnError> => (options.client ?? client).post<CheckOrderResponses, CheckOrderErrors, ThrowOnError>({ url: '/api/v1/account/orders/{number}/check', ...options });
+
+/**
+ * Payment Webhook
+ *
+ * Called by the payment service itself, so a payment is noticed even when the customer's browser was closed.
+ */
+export const paymentWebhook = <ThrowOnError extends boolean = false>(options?: Options<PaymentWebhookData, ThrowOnError>): RequestResult<PaymentWebhookResponses, PaymentWebhookErrors, ThrowOnError> => (options?.client ?? client).post<PaymentWebhookResponses, PaymentWebhookErrors, ThrowOnError>({ url: '/api/v1/payments/webhook', ...options });
+
+/**
+ * Pretend Payment
+ *
+ * Development only: accepts or declines a pretend payment, as the customer would in a real payment window.
+ */
+export const pretendPayment = <ThrowOnError extends boolean = false>(options: Options<PretendPaymentData, ThrowOnError>): RequestResult<PretendPaymentResponses, PretendPaymentErrors, ThrowOnError> => (options.client ?? client).post<PretendPaymentResponses, PretendPaymentErrors, ThrowOnError>({
+    url: '/api/v1/payments/pretend',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
  * Start Upload
  *
  * Gives an address to PUT the photo to, straight from the browser. Then save the key on a product,
@@ -342,6 +504,25 @@ export const setCollectionProducts = <ThrowOnError extends boolean = false>(opti
 });
 
 /**
+ * New Arrivals
+ */
+export const newArrivals = <ThrowOnError extends boolean = false>(options?: Options<NewArrivalsData, ThrowOnError>): RequestResult<NewArrivalsResponses, NewArrivalsErrors, ThrowOnError> => (options?.client ?? client).get<NewArrivalsResponses, NewArrivalsErrors, ThrowOnError>({ url: '/api/v1/admin/new-arrivals', ...options });
+
+/**
+ * Set New Arrivals
+ *
+ * The pieces shown under New arrivals, in this order. Every other piece leaves it.
+ */
+export const setNewArrivals = <ThrowOnError extends boolean = false>(options: Options<SetNewArrivalsData, ThrowOnError>): RequestResult<SetNewArrivalsResponses, SetNewArrivalsErrors, ThrowOnError> => (options.client ?? client).put<SetNewArrivalsResponses, SetNewArrivalsErrors, ThrowOnError>({
+    url: '/api/v1/admin/new-arrivals',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
  * Sections
  */
 export const sections = <ThrowOnError extends boolean = false>(options?: Options<SectionsData, ThrowOnError>): RequestResult<SectionsResponses, SectionsErrors, ThrowOnError> => (options?.client ?? client).get<SectionsResponses, SectionsErrors, ThrowOnError>({ url: '/api/v1/admin/homepage', ...options });
@@ -364,6 +545,20 @@ export const addSection = <ThrowOnError extends boolean = false>(options: Option
  * The homepage as it will look once every draft is published.
  */
 export const preview = <ThrowOnError extends boolean = false>(options?: Options<PreviewData, ThrowOnError>): RequestResult<PreviewResponses, PreviewErrors, ThrowOnError> => (options?.client ?? client).get<PreviewResponses, PreviewErrors, ThrowOnError>({ url: '/api/v1/admin/homepage/preview', ...options });
+
+/**
+ * Try Section
+ *
+ * One section as visitors would see it, without saving. Empty when it has nothing to show.
+ */
+export const trySection = <ThrowOnError extends boolean = false>(options: Options<TrySectionData, ThrowOnError>): RequestResult<TrySectionResponses, TrySectionErrors, ThrowOnError> => (options.client ?? client).post<TrySectionResponses, TrySectionErrors, ThrowOnError>({
+    url: '/api/v1/admin/homepage/try',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 /**
  * Order Sections
@@ -448,6 +643,63 @@ export const settings = <ThrowOnError extends boolean = false>(options?: Options
  */
 export const editSettings = <ThrowOnError extends boolean = false>(options: Options<EditSettingsData, ThrowOnError>): RequestResult<EditSettingsResponses, EditSettingsErrors, ThrowOnError> => (options.client ?? client).patch<EditSettingsResponses, EditSettingsErrors, ThrowOnError>({
     url: '/api/v1/admin/settings',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List Orders
+ */
+export const listOrders = <ThrowOnError extends boolean = false>(options?: Options<ListOrdersData, ThrowOnError>): RequestResult<ListOrdersResponses, ListOrdersErrors, ThrowOnError> => (options?.client ?? client).get<ListOrdersResponses, ListOrdersErrors, ThrowOnError>({ url: '/api/v1/admin/orders', ...options });
+
+/**
+ * Order Counts
+ */
+export const orderCounts = <ThrowOnError extends boolean = false>(options?: Options<OrderCountsData, ThrowOnError>): RequestResult<OrderCountsResponses, OrderCountsErrors, ThrowOnError> => (options?.client ?? client).get<OrderCountsResponses, OrderCountsErrors, ThrowOnError>({ url: '/api/v1/admin/orders/counts', ...options });
+
+/**
+ * Get Order
+ */
+export const getOrder = <ThrowOnError extends boolean = false>(options: Options<GetOrderData, ThrowOnError>): RequestResult<GetOrderResponses, GetOrderErrors, ThrowOnError> => (options.client ?? client).get<GetOrderResponses, GetOrderErrors, ThrowOnError>({ url: '/api/v1/admin/orders/{id}', ...options });
+
+/**
+ * Edit Order
+ *
+ * Moves an order to its next step, or changes the courier details and the private note.
+ */
+export const editOrder = <ThrowOnError extends boolean = false>(options: Options<EditOrderData, ThrowOnError>): RequestResult<EditOrderResponses, EditOrderErrors, ThrowOnError> => (options.client ?? client).patch<EditOrderResponses, EditOrderErrors, ThrowOnError>({
+    url: '/api/v1/admin/orders/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Cancel Order
+ *
+ * Puts the pieces back in stock and returns the money. Only before the order is sent.
+ */
+export const cancelOrder = <ThrowOnError extends boolean = false>(options: Options<CancelOrderData, ThrowOnError>): RequestResult<CancelOrderResponses, CancelOrderErrors, ThrowOnError> => (options.client ?? client).post<CancelOrderResponses, CancelOrderErrors, ThrowOnError>({
+    url: '/api/v1/admin/orders/{id}/cancel',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Refund Order
+ *
+ * Returns part or all of the money, without changing the order.
+ */
+export const refundOrder = <ThrowOnError extends boolean = false>(options: Options<RefundOrderData, ThrowOnError>): RequestResult<RefundOrderResponses, RefundOrderErrors, ThrowOnError> => (options.client ?? client).post<RefundOrderResponses, RefundOrderErrors, ThrowOnError>({
+    url: '/api/v1/admin/orders/{id}/refund',
     ...options,
     headers: {
         'Content-Type': 'application/json',

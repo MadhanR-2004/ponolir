@@ -1,12 +1,13 @@
 'use client';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, use, useState } from 'react';
-import { z } from 'zod';
+import { Suspense, use, useCallback, useEffect, useRef, useState } from 'react';
+import { Preview, type Told } from '@/admin/Preview';
 import { RecordForm } from '@/admin/RecordForm';
 import type { Values } from '@/admin/fields';
-import { categoryOptions } from '@/admin/options';
-import { SECTIONS } from '@/admin/sections';
-import { Head, Waiting } from '@/admin/ui';
+import { categoryOptions, placeOptions } from '@/admin/options';
+import { type Choices, SECTIONS } from '@/admin/sections';
+import { Confirm, Head, Waiting } from '@/admin/ui';
 import { act, useLoad } from '@/admin/useLoad';
 import {
   addSection,
@@ -14,11 +15,14 @@ import {
   editSection,
   listCategories,
   listCollections,
+  listPages,
   publishSection,
   sections,
+  trySection,
 } from '@/api/sdk.gen';
 import type { SectionOut, SectionType } from '@/api/types.gen';
 import { zSectionType } from '@/api/zod.gen';
+import { plain } from '@/components/Rich';
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   return (
@@ -30,82 +34,141 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
 
 function Editor({ id }: { id: string }) {
   const wanted = zSectionType.safeParse(useSearchParams().get('type')).data;
+  const [round, setRound] = useState(0); // a new form after changes are thrown away
   const { data, error, reload } = useLoad(async () => {
-    const [all, categories, collections] = await Promise.all([sections(), listCategories(), listCollections()]);
-    const wrong = all.error ?? categories.error ?? collections.error;
-    if (!all.data || !categories.data || !collections.data) return { error: wrong ?? {} };
+    const [all, categories, collections, pages] = await Promise.all([sections(), listCategories(), listCollections(), listPages()]);
+    if (!all.data || !categories.data || !collections.data || !pages.data)
+      return { error: all.error ?? categories.error ?? collections.error ?? pages.error ?? {} };
     const choices = {
       categories: categoryOptions(categories.data),
       collections: collections.data.map((c) => ({ value: c.id, label: c.name })),
+      places: placeOptions(categories.data, collections.data, pages.data),
     };
-    return { data: { section: all.data.find((s) => s.id === id), choices } };
-  }, id);
+    return { data: { section: all.data.find((s) => s.id === id), choices, round } };
+  }, `${id}${round}`);
   if (!data) return <Waiting error={error} />;
   const type = data.section?.type ?? wanted;
   if (!type || (id !== 'new' && !data.section)) return <Waiting error="This section no longer exists" />;
-  return <SectionForm key={`${data.section?.id}${JSON.stringify(data.section?.draftContent)}`} {...data} type={type} reload={reload} />;
+  return (
+    <SectionForm
+      key={`${data.section?.id}${data.round}`}
+      section={data.section}
+      choices={data.choices}
+      type={type}
+      reload={reload}
+      restart={() => setRound((n) => n + 1)}
+    />
+  );
 }
 
 interface FormProps {
   type: SectionType;
   section?: SectionOut;
-  choices: Parameters<(typeof SECTIONS)['hero']['fields']>[0];
+  choices: Omit<Choices, 'arranged'>;
   reload: () => void;
+  restart: () => void;
 }
 
-function SectionForm({ type, section, choices, reload }: FormProps) {
+function SectionForm({ type, section, choices, reload, restart }: FormProps) {
   const router = useRouter();
-  const [problem, setProblem] = useState('');
+  const [discarding, setDiscarding] = useState(false);
+  const { told, empty, watch, again } = useTry(type);
+  const added = useRef<string>(undefined); // so that a second press never adds the section twice
   const kind = SECTIONS[type];
-  const content = (section?.draftContent ?? section?.content ?? {}) as Values;
-  const run = async (call: Promise<{ error?: unknown }>) => {
-    const wrong = await act(call);
-    setProblem(wrong);
-    if (!wrong) reload();
-  };
+  const fields = kind.fields({ ...choices, arranged: again });
+  const more = fields.filter((f) => f.more);
+
+  async function save(content: Values, now: boolean) {
+    const id = section?.id ?? added.current;
+    const name = (typeof content.title === 'string' && plain(content.title).slice(0, 200)) || kind.name;
+    const result = id
+      ? await editSection({ path: { id }, body: { name, content, ...(now && { isActive: true }) } })
+      : await addSection({ body: { type, name, content } });
+    if (!result.data) return result;
+    added.current = result.data.id;
+    return now ? publishSection({ path: { id: result.data.id } }) : result;
+  }
 
   return (
     <>
-      <Head title={section?.name ?? `Add: ${kind.name.toLowerCase()}`} />
-      {section?.draftContent && (
+      <Link href="/admin/homepage" className="back underlined">
+        Back to the homepage sections
+      </Link>
+      <Head title={section ? kind.name : `Add: ${kind.name.toLowerCase()}`} />
+      {section && (section.draftContent || !section.isActive) && (
         <div className="notice move" style={{ marginBottom: 20, alignItems: 'center' }}>
-          <span>These changes are saved but visitors do not see them yet.</span>
-          <button className="btn small" onClick={() => run(publishSection({ path: { id: section.id } }))}>
-            Publish
-          </button>
-          {Object.keys(section.content).length > 0 && (
-            <button
-              className="btn outline small"
-              onClick={() => confirm('Go back to what visitors see now?') && run(discardSection({ path: { id: section.id } }))}
-            >
+          <span>
+            {section.isActive
+              ? 'You saved changes that visitors do not see yet.'
+              : 'This section is hidden. Save and show it to put it in the shop.'}
+          </span>
+          {section.draftContent && Object.keys(section.content).length > 0 && (
+            <button className="btn outline small" onClick={() => setDiscarding(true)}>
               Throw away changes
             </button>
           )}
         </div>
       )}
-      {problem && (
-        <p className="wrong" role="alert" style={{ marginBottom: 16 }}>
-          {problem}
-        </p>
+      {section && discarding && (
+        <Confirm
+          title="Throw away your changes?"
+          yes="Throw away"
+          close={() => setDiscarding(false)}
+          run={async () => {
+            const wrong = await act(discardSection({ path: { id: section.id } }));
+            if (!wrong) restart();
+            return wrong;
+          }}
+        >
+          This section goes back to what visitors see now. The changes they do not see yet will be lost.
+        </Confirm>
       )}
-      <RecordForm
-        panels={[
-          { fields: [{ type: 'text', name: 'sectionName', label: 'Name in this admin', hint: 'Visitors do not see this' }] },
-          { fields: kind.fields(choices) },
-        ]}
-        schema={z.intersection(z.object({ sectionName: z.string().max(200) }), kind.schema as z.ZodObject)}
-        initial={{ ...(section ? content : kind.start), sectionName: section?.name ?? kind.name }}
-        isNew
-        errorPrefix="content."
-        label={section ? 'Save changes' : 'Save as a draft'}
-        save={(all) => {
-          const { sectionName: name, ...body } = all as Values;
-          return section
-            ? editSection({ path: { id: section.id }, body: { name: name as string, content: body } })
-            : addSection({ body: { type, name: name as string, content: body } });
-        }}
-        done={(saved) => (section ? reload() : router.replace(`/admin/homepage/${saved.id}`))}
-      />
+      <div className="with-preview">
+        <RecordForm
+          panels={[
+            { fields: fields.filter((f) => !f.more) },
+            ...(more.length ? [{ title: 'More options', folded: true, fields: more }] : []),
+          ]}
+          schema={kind.schema}
+          initial={section ? ((section.draftContent ?? section.content) as Values) : kind.start}
+          isNew
+          errorPrefix="content."
+          label="Save and show in the shop"
+          second="Save for later"
+          saved={(button) => (button === 'main' ? 'Saved. Visitors see it now.' : 'Saved. Visitors do not see it yet.')}
+          watch={watch}
+          save={(content, button) => save(content as Values, button === 'main')}
+          done={(saved) => (section ? reload() : router.replace(`/admin/homepage/${saved.id}`))}
+        />
+        <Preview told={told} empty={empty} />
+      </div>
     </>
   );
+}
+
+/** Asks the API how the section looks with what is typed now. Nothing is saved. */
+function useTry(type: SectionType) {
+  const [told, setTold] = useState<Told>();
+  const [empty, setEmpty] = useState('');
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const last = useRef(0);
+  const latest = useRef<Values>({});
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const watch = useCallback(
+    (content: Values) => {
+      clearTimeout(timer.current);
+      latest.current = content;
+      const round = ++last.current;
+      timer.current = setTimeout(async () => {
+        const { data, error } = await trySection({ body: { type, content } }).catch(() => ({ data: undefined, error: {} }));
+        if (round !== last.current) return; // something newer is on its way
+        if (data) setTold({ sections: [data] });
+        setEmpty(
+          data ? '' : error ? 'Fill in the rest of the form to see it here.' : 'There are no pieces to show here yet, so the shop leaves this section out.',
+        );
+      }, 350);
+    },
+    [type],
+  );
+  return { told, empty, watch, again: () => watch(latest.current) };
 }

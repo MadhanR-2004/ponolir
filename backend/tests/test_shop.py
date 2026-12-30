@@ -29,9 +29,10 @@ async def test_product_list_filters_sort_and_pages(web):
     assert (beyond["total"], beyond["items"]) == (15, [])
     assert (await get(web, "/products", category="earrings/hoops"))["total"] == 5
 
-    gold = await get(web, "/products", category="earrings", metal="gold", purity="18K", maxPrice=3000000)
-    assert {p["name"] for p in gold["items"]} == {
+    cheap = await get(web, "/products", category="earrings", maxPrice=3000000)
+    assert {p["name"] for p in cheap["items"]} == {
         "Petal Stud", "Thread Hoop Small", "Thread Hoop Medium", "Bead Stud", "Half-moon Stud",
+        "Thread Hoop", "Amber Drop Earring",
     }  # fmt: skip
     prices = [p["pricePaise"] for p in (await get(web, "/products", category="earrings", sort="price_asc"))["items"]]
     known = [p for p in prices if p is not None]
@@ -41,8 +42,6 @@ async def test_product_list_filters_sort_and_pages(web):
 @pytest.mark.parametrize(
     ("params", "field"),
     [
-        ({"metal": "tin"}, "metal[0]"),
-        ({"purity": "14K"}, "purity[0]"),
         ({"minPrice": -1}, "minPrice"),
         ({"minPrice": 5, "maxPrice": 4}, "minPrice"),
         ({"sort": "random"}, "sort"),
@@ -84,7 +83,6 @@ async def test_product_page(web):
     p = await get(web, "/products/petal-ring")
     assert [c["path"] for c in p["breadcrumb"]] == ["rings", "rings/daily-wear"]
     assert len(p["sizes"]) == 7 and any(not s["available"] for s in p["sizes"])
-    assert {(o["metal"], o["purity"]) for o in p["options"]} == {("gold", "18K"), ("gold", "22K"), ("silver", "925")}
     assert [i["role"] for i in p["images"]].count("worn") == 1
     assert len(p["related"]) == 4 and "petal-ring" not in [r["slug"] for r in p["related"]]
 
@@ -95,7 +93,7 @@ async def test_homepage(web):
     assert "s-maxage" in r.headers["cache-control"]
     assert [s["type"] for s in sections] == [
         "hero", "ticker", "category_grid", "product_rail", "story", "image_band",
-        "product_rail", "offers", "occasions", "commitments", "ticker",
+        "product_rail", "offers", "occasions", "ticker",
     ]  # fmt: skip
     rails = [s for s in sections if s["type"] == "product_rail"]
     assert [p["name"] for p in rails[0]["products"]] == [

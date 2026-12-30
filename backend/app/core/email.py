@@ -5,6 +5,7 @@ import logging
 import smtplib
 import ssl
 import time
+from contextlib import suppress
 from email.message import EmailMessage
 from email.utils import formataddr, formatdate, make_msgid
 from functools import lru_cache
@@ -119,3 +120,13 @@ async def send_email(mailer: Mailer, to: str, subject: str, text: str, html: str
     except (OSError, RuntimeError, smtplib.SMTPException, httpx.HTTPError) as e:
         log.error("email was not sent: %s: %s", type(e).__name__, e)
         raise ApiError(503, "We could not send the email. Please try again in a few minutes") from e
+
+
+async def send_later(to: str, subject: str, text: str, html: str) -> None:
+    """For news about an order. It runs after the answer was sent, and a failed email must not undo anything."""
+    mailer = get_mailer()
+    if mailer is None:
+        log.warning("email not sent, no email service is set: %s", subject)
+        return
+    with suppress(ApiError):  # already written in the log
+        await send_email(mailer, to, subject, text, html)

@@ -46,6 +46,7 @@ class Storage(Protocol):
     def head(self, key: str) -> tuple[str, int, bytes]: ...
     def save(self, key: str, mime: str, data: bytes) -> None: ...
     def delete(self, key: str) -> None: ...
+    def older_than(self, moment: datetime) -> list[str]: ...
 
 
 class S3Storage:
@@ -94,6 +95,13 @@ class S3Storage:
         except (ClientError, BotoCoreError) as e:
             raise StorageError(key) from e
 
+    def older_than(self, moment: datetime) -> list[str]:
+        try:
+            pages = self.client.get_paginator("list_objects_v2").paginate(Bucket=self.bucket, Prefix="media/")
+            return [o["Key"] for page in pages for o in page.get("Contents", []) if o["LastModified"] < moment]
+        except (ClientError, BotoCoreError) as e:
+            raise StorageError("list") from e
+
 
 class LocalStorage:
     def __init__(self):
@@ -121,6 +129,10 @@ class LocalStorage:
 
     def delete(self, key: str) -> None:
         (self.root / key).unlink(missing_ok=True)
+
+    def older_than(self, moment: datetime) -> list[str]:
+        files = [f for f in (self.root / "media").rglob("*") if f.is_file()]
+        return [f.relative_to(self.root).as_posix() for f in files if f.stat().st_mtime < moment.timestamp()]
 
 
 @lru_cache
@@ -158,6 +170,10 @@ async def save(key: str, mime: str, data: bytes) -> None:
 
 async def delete(key: str) -> None:
     await run_in_threadpool(get_storage().delete, key)
+
+
+async def older_than(moment: datetime) -> list[str]:
+    return [k for k in await run_in_threadpool(get_storage().older_than, moment) if KEY.match(k)]
 
 
 async def require_images(keys: Iterable[str | None]) -> None:

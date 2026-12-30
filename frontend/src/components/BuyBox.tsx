@@ -2,24 +2,32 @@
 import Link from 'next/link';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import type { ProductDetail } from '@/api/types.gen';
-import { metalName } from '@/lib/format';
+import { addPiece } from '@/lib/cart';
+import { rupees } from '@/lib/format';
 import { setSaved, useSaved } from '@/lib/saved';
 import { useSession } from '@/lib/session';
-import { EnquiryForm } from './EnquiryForm';
 import { Price } from './Price';
 import { SignIn } from './SignIn';
 
-/** Price, metal, size and the two buttons. `children` is the line under the price. */
+/** Price, size and the two buttons. A piece without a price, or that is sold out, offers a call instead. `children` is the line under the price. */
 export function BuyBox({ product: p, children }: { product: ProductDetail; children: ReactNode }) {
   const [chosen, setChosen] = useState<string>();
   const [failed, setFailed] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [bag, setBag] = useState<'busy' | 'added' | { problem: string }>();
   const [asking, setAsking] = useState(false);
   const user = useSession();
   const saved = useSaved().includes(p.id);
   const size = p.sizes.find((s) => s.size === chosen);
   const price = size ?? p;
+  const onRequest = price.pricePaise === null;
   const soldOut = size ? !size.available : !p.available;
+
+  async function add() {
+    if (p.sizes.length > 0 && !chosen) return setBag({ problem: 'Choose a size first' });
+    setBag('busy');
+    const problem = await addPiece({ productId: p.id, size: chosen, quantity: 1 }).catch(() => 'We could not reach the shop. Please try again');
+    setBag(problem ? { problem } : 'added');
+  }
 
   async function keep(wanted: boolean, justSignedIn = false) {
     if (user === null && !justSignedIn) return setAsking(true);
@@ -41,27 +49,6 @@ export function BuyBox({ product: p, children }: { product: ProductDetail; child
       </div>
       {children}
 
-      {p.options.length > 0 && (
-        <div className="group">
-          <div className="top">
-            <span className="label">Metal · Purity</span>
-          </div>
-          <div className="opts">
-            {p.options.map((o) => (
-              <Link
-                key={o.slug}
-                href={`/products/${o.slug}`}
-                scroll={false}
-                className={`opt ${o.slug === p.slug ? 'on' : ''}`}
-                aria-current={o.slug === p.slug ? 'page' : undefined}
-              >
-                {metalName(o.metal, o.purity)}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-
       {p.sizes.length > 0 && (
         <div className="group">
           <div className="top">
@@ -76,25 +63,37 @@ export function BuyBox({ product: p, children }: { product: ProductDetail; child
                 key={s.size}
                 className={`opt ${s.size === chosen ? 'on' : ''} ${s.available ? '' : 'out'}`}
                 aria-pressed={s.size === chosen}
-                onClick={() => setChosen(s.size === chosen ? undefined : s.size)}
+                onClick={() => {
+                  setChosen(s.size === chosen ? undefined : s.size);
+                  setBag(undefined);
+                }}
               >
                 {s.size}
+                {p.hasMorePrices && s.pricePaise !== null && <small>{rupees(s.pricePaise)}</small>}
                 {!s.available && <span className="hidden-text"> (not in stock)</span>}
               </button>
             ))}
           </div>
         </div>
       )}
-      {soldOut && (
+      {(onRequest || soldOut) && (
         <p role="status" style={{ marginTop: 16 }}>
-          {size ? 'This size is' : 'This piece is'} not in stock now. Ask us and we can make one for you.
+          {onRequest
+            ? 'Book a call and we will tell you the price.'
+            : `${size ? 'This size is' : 'This piece is'} sold out. Book a call and we can make one for you.`}
         </p>
       )}
 
       <div className="buy">
-        <button className="btn" onClick={() => dialog.current?.showModal()}>
-          Enquire about this piece
-        </button>
+        {onRequest || soldOut ? (
+          <Link href={`/book-a-call?piece=${p.slug}`} className="btn">
+            Book a call
+          </Link>
+        ) : (
+          <button className="btn" disabled={bag === 'busy'} onClick={add}>
+            {bag === 'busy' ? 'One moment' : 'Add to bag'}
+          </button>
+        )}
         <button className="btn outline save" aria-pressed={saved} onClick={() => keep(!saved)}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 21S3 15.2 3 8.9A4.9 4.9 0 0 1 12 6.200 4.900 4.900 0 0 1 21 8.900C21 15.200 12 21 12 21Z" />
@@ -102,23 +101,20 @@ export function BuyBox({ product: p, children }: { product: ProductDetail; child
           {saved ? 'Saved' : 'Save'}
         </button>
       </div>
+      <div role="status" className="bag-news">
+        {bag === 'added' && (
+          <p>
+            Added to your bag.{' '}
+            <Link href="/bag" className="underlined">
+              See your bag
+            </Link>
+          </p>
+        )}
+        {typeof bag === 'object' && <p className="wrong">{bag.problem}</p>}
+      </div>
       {failed && <p role="alert">This could not be saved. Your wishlist may be full.</p>}
 
       {asking && <AskSignIn name={p.name} done={() => keep(true, true)} close={() => setAsking(false)} />}
-
-      <dialog
-        ref={dialog}
-        className="modal"
-        aria-labelledby="enquire-title"
-        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-      >
-        <button className="close" aria-label="Close" onClick={() => dialog.current?.close()}>
-          ×
-        </button>
-        <h2 id="enquire-title">Ask about {p.name}</h2>
-        <p className="about">We reply by phone or email, whichever you leave.</p>
-        <EnquiryForm key={chosen} kind="product" productId={p.id} sizes={p.sizes.map((s) => s.size)} size={chosen} />
-      </dialog>
     </>
   );
 }

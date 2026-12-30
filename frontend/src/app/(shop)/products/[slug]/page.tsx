@@ -5,7 +5,6 @@ import { Crumbs } from '@/components/Crumbs';
 import { Gallery } from '@/components/Gallery';
 import { Photo } from '@/components/Photo';
 import { ProductCard } from '@/components/ProductCard';
-import { metalName } from '@/lib/format';
 import { getProduct, getSite } from '@/lib/shop';
 
 interface Props {
@@ -20,8 +19,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: p.image ? { images: [p.image.url] } : undefined,
   };
 }
-
-const grams = (g: string | null) => g && `${Number(g).toLocaleString('en-IN')} g`;
 
 function Fold({ title, open, children }: { title: string; open?: boolean; children: ReactNode }) {
   return (
@@ -51,12 +48,6 @@ export default async function Product({ params }: Props) {
   const worn = p.images.find((i) => i.role === 'worn');
   const [wornLabel, wornText] = (worn?.caption ?? '').split('\n');
   const [wornMain, ...wornRest] = (wornText || wornLabel || '').split(' · ');
-  const facts = [
-    ['Metal', metalName(p.metal, p.purity)],
-    ['Colour', p.metalColour],
-    ['Gross weight', grams(p.grossWeightG)],
-    ['Net weight', grams(p.netWeightG)],
-  ].filter(([, value]) => value);
 
   return (
     <>
@@ -82,22 +73,12 @@ export default async function Product({ params }: Props) {
             </ul>
           )}
           {p.description && <Fold title="Description">{p.description}</Fold>}
-          <Fold title="Materials & weight">
-            <dl>
-              {facts.map(([name, value]) => (
-                <div key={name} style={{ display: 'contents' }}>
-                  <dt>{name}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Fold>
           {p.careNotes && (
             <Fold title="Care" open>
               {p.careNotes}
             </Fold>
           )}
-          {settings.shippingText && <Fold title="Shipping & returns">{settings.shippingText}</Fold>}
+          {settings.shippingText && <Fold title="Shipping">{settings.shippingText}</Fold>}
         </div>
       </section>
 

@@ -39,3 +39,24 @@ async def test_s3_upload_check_and_delete(s3):
         await storage.require_images([key])  # not an image: refused and removed
     with pytest.raises(storage.FileMissing):
         s3.head(key)
+
+
+async def test_photos_that_nothing_uses_are_removed():
+    import os
+
+    from app.core import storage
+    from app.db.session import get_sessionmaker
+    from app.services.tidy import remove_unused_photos
+
+    store = storage.get_storage()
+    async with get_sessionmaker()() as db:
+        from sqlalchemy import text
+
+        used = (await db.scalars(text("select image_key from product_image limit 1"))).one()
+        old, new = storage.new_key("image/jpeg"), storage.new_key("image/jpeg")
+        for key in (old, new):
+            store.save(key, "image/jpeg", b"x")
+        for key in (old, used):
+            os.utime(store.root / key, (0, 0))
+        assert await remove_unused_photos(db) == 1
+    assert [(store.root / k).exists() for k in (old, new, used)] == [False, True, True]

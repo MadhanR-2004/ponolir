@@ -2,12 +2,12 @@
 
 **Status: agreed on 29 December 2026.** `migrations/versions/0001_tables.py` is built from this file. Agree on changes here first.
 
-14 tables.
+21 tables: the 14 below, and 7 for the bag, orders and payments in [ORDERS.md](ORDERS.md).
 
 **Main decisions**
 
 - Two roles only: customer and admin.
-- No variants. Metal, purity, sizes, stock and price are all in `product`.
+- No variants. Sizes, stock and price are all in `product`.
 - `variant`, `variant_stone` and `inventory_item` are removed.
 - No stone field. Stones are described in the product's text.
 - The admin chooses the new arrivals.
@@ -36,7 +36,7 @@ collection ──< collection_product >── product
 
 users ──< user_session
 users ──< wishlist_item >── product
-users ──< enquiry >── product
+users ──< enquiry
 
 On their own: login_otp, homepage_section, page, site_setting, newsletter_subscriber
 ```
@@ -58,13 +58,11 @@ These are not repeated in the tables below.
 | Enum | Values |
 |---|---|
 | `user_role` | customer, admin |
-| `metal` | gold, silver, platinum |
-| `purity` | 18K, 22K (gold); 925 (silver); 950 (platinum) |
 | `occasion` | everyday, gifting, bridal |
 | `publish_status` | draft, published, archived |
 | `image_role` | gallery, worn |
 | `section_type` | hero, ticker, category_grid, product_rail, offers, story, image_band, occasions, commitments |
-| `enquiry_kind` | product, call, general |
+| `enquiry_kind` | call, general |
 | `enquiry_status` | new, contacted, closed |
 | `otp_purpose` | login, password_reset |
 
@@ -87,16 +85,6 @@ The most important table. One row holds everything about one piece except its ph
 | `description` | text | No | One petal, folded over a slim band. Made light enough to wear every day... | "Description". Mention any stones here |
 | `care_notes` | text | No | Wipe with a dry cotton cloth after wear... | "Care" |
 | `status` | publish_status | Yes | published | Visitors see only published products |
-
-**Metal and weight**
-
-| Field | Type | Required | Example | Where it shows |
-|---|---|---|---|---|
-| `metal` | metal | Yes | gold | Product card, filter |
-| `purity` | purity | No | 18K | Product card, filter |
-| `metal_colour` | text | No | Yellow | "Materials & weight" |
-| `gross_weight_g` | decimal | No | 4.200 | "Materials & weight" |
-| `net_weight_g` | decimal | No | 4.000 | "Materials & weight" |
 
 **Sizes and stock**
 
@@ -124,7 +112,7 @@ A one-of-a-kind piece has a quantity of 1. Earrings and other pieces without siz
 | `sale_price_paise` | whole number | No | 2205000 (₹22,050) | Offer price, with "10% off" worked out automatically. Filled = shown in Offers |
 | `sale_ends_at` | date and time | No | 31 March 2027 | The offer stops by itself. Empty = no end date |
 
-**Prices are typed in by the admin.** They change only when the admin changes them. Nothing is calculated from the gold rate, weight or making charges.
+**Prices are typed in by the admin.** They change only when the admin changes them. Nothing is calculated from a gold rate.
 
 Money is stored in paise to avoid rounding errors. The admin types rupees.
 
@@ -133,18 +121,8 @@ Money is stored in paise to avoid rounding errors. The admin types rupees.
 | Field | Type | Required | Example | Where it shows |
 |---|---|---|---|---|
 | `is_new_arrival` | yes/no | Yes | yes | **Ticked by the admin.** Shows in New arrivals with the "New" badge |
+| `new_arrival_order` | number | Yes | 3 | Its place in New arrivals, arranged by the admin. 0 for a freshly ticked piece, so it comes first |
 | `occasions` | list of occasion | Yes, can be empty | everyday, gifting | "Shop by moment", filter |
-| `design_code` | text | No | PETAL | Joins the same design in other metals. See below |
-
-**The same design in another metal**
-
-The mockup's Petal Ring page has buttons for 18K Gold, 22K Gold and Silver 925. Each metal has its own price, weight and photos, so each is its own product. Give them the same `design_code`, and the buttons link them together:
-
-| name | metal | purity | price | design_code |
-|---|---|---|---|---|
-| Petal Ring | gold | 18K | ₹24,500 | PETAL |
-| Petal Ring 22K | gold | 22K | ₹31,800 | PETAL |
-| Petal Ring Silver | silver | 925 | ₹8,900 | PETAL |
 
 **Filled in by the database**
 
@@ -155,11 +133,9 @@ The mockup's Petal Ring page has buttons for 18K Gold, 22K Gold and Silver 925. 
 **Rules**
 
 - To be published, a product needs at least one photo.
-- The purity must match the metal, so no 925 gold.
 - The offer price must be lower than the price.
-- The net weight cannot be more than the gross weight.
 - The same size cannot be listed twice.
-- Products are archived, not deleted, so old enquiries still make sense.
+- Products are archived, not deleted, so old orders still make sense.
 
 ### 2. product_image
 
@@ -170,6 +146,7 @@ The mockup's Petal Ring page has buttons for 18K Gold, 22K Gold and Silver 925. 
 | `image_alt` | text | Yes | Description of the photo for screen readers and search |
 | `role` | image_role | Yes | gallery = main photos. worn = the "Worn & to scale" band |
 | `caption` | text | No | Words on the photo, such as "Size 12 · 18 mm" |
+| `aspect_ratio` | number | No | Shape of its frame on the product page: width divided by height, from 0.4 to 3. Empty means the usual 4:5 |
 | `sort_order` | number | Yes | The first is the main photo |
 
 ### 3. category
@@ -275,14 +252,12 @@ Only signed-in people have a wishlist. Anyone else is asked to sign in first.
 
 ### 10. enquiry
 
-"Enquire about this piece", "Book a call" and general messages.
+"Book a call" and messages from the Contact page.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `reference_no` | number | Automatic | Starts at 1001. Given to the customer |
 | `kind` | enquiry_kind | Yes | |
-| `product_id` | link to product | No | The piece they asked about |
-| `size` | text | No | The size they chose |
 | `user_id` | link to users | No | Filled if they were signed in |
 | `name` | text | Yes | |
 | `phone` | text | No | |
@@ -292,7 +267,7 @@ Only signed-in people have a wishlist. Anyone else is asked to sign in first.
 | `consent_at` | date and time | Yes | When they agreed to be contacted |
 | `status` | enquiry_status | Yes | Default: new |
 
-**Rules:** a phone or an email is required. A call needs a phone. A product enquiry needs a product.
+**Rules:** a phone or an email is required. A call needs a phone.
 
 ### 11. newsletter_subscriber
 
@@ -326,7 +301,7 @@ What `content` holds for each type. The API checks these fields:
 | Type | Fields in `content` |
 |---|---|
 | hero | eyebrow, title, text, two buttons, background image, top line, bottom line, "Making of" card (image, length, video link) |
-| ticker | list of short texts, background colour |
+| ticker | list of short texts, dark or not |
 | category_grid | eyebrow, title, link, which categories |
 | product_rail | eyebrow, title, link, how many, and which products: new arrivals or a collection |
 | offers | eyebrow, title, link, how many, small print |
@@ -335,9 +310,11 @@ What `content` holds for each type. The API checks these fields:
 | occasions | eyebrow, title, and for each tile: occasion, image, link text |
 | commitments | eyebrow, title, text, image, list of heading and text |
 
+Every type except hero and image_band also has `background`: pearl, blush, sage, lavender or sandal.
+
 ### 13. page
 
-Size guide, Care, Shipping, Returns, The makers, Hallmarking, Contact, Privacy, Terms.
+Size guide, Care, Shipping, Returns, The makers, Contact, Privacy, Terms.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -357,11 +334,16 @@ Always exactly one row.
 | `tagline` | text | No | Footer text |
 | `phone` | text | No | |
 | `email` | text | No | |
-| `price_note` | text | No | "Inclusive of GST · Hallmarked · Free shipping" |
-| `trust_line` | list of text | Yes | Can be an empty list. "BIS Hallmarked", "Certified stones", "15-day returns" |
-| `shipping_text` | text | No | "Shipping & returns" on product pages |
+| `price_note` | text | No | "Inclusive of GST · Free shipping" |
+| `trust_line` | list of text | Yes | Can be an empty list. "Certified stones" |
+| `shipping_text` | text | No | "Shipping" on product pages |
 | `newsletter_text` | text | No | "One quiet note each month." |
 | `footer_menu` | JSON | Yes | Can be an empty list. Footer columns and their links |
+| `shipping_fee_paise` | whole number | Yes | 0 = free |
+| `free_shipping_above_paise` | whole number | No | Orders of this amount or more ship free |
+| `gst_rate` | decimal | Yes | Percent, already inside the prices. 0 = not shown |
+| `hsn_code` | text | No | 4 to 8 digits |
+| `gstin` | text | No | GST number of the shop |
 
 ---
 
@@ -375,12 +357,10 @@ Each rule is checked in three places: the website form, the API and the database
 | Short texts (photo descriptions, captions, short description, tagline) | Up to 300 characters |
 | Long texts (descriptions, page body) | Up to 20,000 characters |
 | Slug | Made from the name. Small letters, digits and single hyphens. If it is taken, a number is added: `petal-ring-2` |
-| Design code | Capital letters, digits and hyphens, up to 60 characters |
 | Email | Valid address, lowercase, up to 254 characters |
 | Phone | Valid number with country code. +91 is added if missing |
 | Password | At least 10 characters for customers, 12 for admins. The database sees only the hash |
 | Price | More than 0 |
-| Weight | More than 0, up to 3 decimals |
 | Quantity | 0 or more |
 | Links | A page on this site, or https, mail or phone links |
 | Images | JPG, PNG, WebP or AVIF, up to 15 MB |
@@ -392,8 +372,8 @@ Each rule is checked in three places: the website form, the API and the database
 | Question | Decision |
 |---|---|
 | Can a size have its own price? | Yes, optional |
-| HUID numbers | Later, with orders |
-| Purity list | 18K, 22K, 925, 950. 14K is one small change if the client needs it |
-| Enquiries | Kept for now. No other table depends on `enquiry`, so it can be removed once payments are live |
+| HUID numbers | Later |
+| Metal, purity and weight | Taken out for now. Describe them in the text of a product when needed |
+| Enquiries | Kept for calls and messages. Pieces are bought, so an enquiry no longer names a product |
 
-**Left out on purpose:** cart, orders, payments, delivery addresses, coupons, returns and HUID numbers (waiting for the payment gateway), and a history of admin changes.
+**Left out on purpose:** coupons, returns, HUID numbers, and a history of admin changes.

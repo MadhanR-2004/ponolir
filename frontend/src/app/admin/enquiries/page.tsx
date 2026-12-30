@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { useState } from 'react';
 import { Head, Pager, Waiting, when } from '@/admin/ui';
 import { act, useLoad } from '@/admin/useLoad';
@@ -8,7 +7,7 @@ import type { EnquiryKind, EnquiryStatus } from '@/api/types.gen';
 import { Select, optionsOf } from '@/components/Select';
 
 const STATUS: Record<EnquiryStatus, string> = { new: 'New', contacted: 'Contacted', closed: 'Closed' };
-const KIND: Record<EnquiryKind, string> = { product: 'About a piece', call: 'Call me', general: 'Message' };
+const KIND: Record<EnquiryKind, string> = { call: 'Call me', general: 'Message' };
 
 export default function Enquiries() {
   const [status, setStatus] = useState<EnquiryStatus | ''>('new');
@@ -19,7 +18,7 @@ export default function Enquiries() {
 
   return (
     <>
-      <Head title="Enquiries" />
+      <Head title="Calls and messages" />
       <div className="tools-row">
         <div className="field">
           <label htmlFor="status">Show</label>
@@ -48,14 +47,6 @@ export default function Enquiries() {
                   <div className="quiet">
                     No. {e.referenceNo}, {when(e.createdAt)}
                   </div>
-                  {e.productName && (
-                    <div>
-                      <Link href={`/products/${e.productSlug}`} target="_blank">
-                        {e.productName}
-                      </Link>
-                      {e.size && `, size ${e.size}`}
-                    </div>
-                  )}
                   {e.preferredAt && <div>Wants a call on {when(e.preferredAt)}</div>}
                   <div>
                     {e.phone && <a href={`tel:${e.phone}`}>{e.phone}</a>} {e.email && <a href={`mailto:${e.email}`}>{e.email}</a>}

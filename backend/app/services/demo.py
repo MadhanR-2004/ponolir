@@ -55,10 +55,6 @@ async def load_demo(db: AsyncSession) -> int:
                 description=p["description"],
                 care_notes=demo["care"],
                 status=PublishStatus.published,
-                metal=p["metal"],
-                purity=p["purity"],
-                gross_weight_g="4.200",
-                net_weight_g="4.000",
                 sizes=[
                     SizeIn(
                         size=s["size"], quantity=s["quantity"], price_paise=s["price"] * 100 if "price" in s else None
@@ -71,7 +67,6 @@ async def load_demo(db: AsyncSession) -> int:
                 sale_ends_at=datetime.fromisoformat(demo["offerEnds"]) if offer else None,
                 is_new_arrival=p["newArrival"],
                 occasions=p["occasions"],
-                design_code=p["designCode"],
                 images=images,
             )
         )

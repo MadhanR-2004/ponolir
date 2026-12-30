@@ -12,7 +12,8 @@ The Ponolir jewellery website: the shop, and the admin screens that run it.
 
 - [Set it up on your computer](docs/SETUP.md)
 - [Put it on a real server](docs/DEPLOYMENT.md)
-- [Every table and field in the database](backend/docs/DATABASE.md)
+- [Set up email](docs/EMAIL.md) and [online payment](docs/PAYMENTS.md)
+- [Every table and field in the database](backend/docs/DATABASE.md), and [the tables for orders and payments](backend/docs/ORDERS.md)
 
 ## Quick start
 
@@ -39,14 +40,15 @@ The shop is at http://localhost:3000, the admin screens at http://localhost:3000
 
 ## What the admin can do
 
-Categories and sub-categories, products with photos, sizes, stock, prices and offer prices, collections, new arrivals, every section of the homepage, pages such as Shipping and Care, shop details, enquiries, newsletter subscribers and other admins.
+Categories and sub-categories, products with photos, sizes, stock, prices and offer prices, collections, new arrivals, every section of the homepage, pages such as Shipping and Care, shop details, orders with packing, tracking, cancelling and refunds, calls and messages, newsletter subscribers and other admins.
 
 ## Before the shop opens
 
 - Set up the email service: [docs/EMAIL.md](docs/EMAIL.md). Until then no codes are sent in production, so new customers cannot join and nobody can reset a password. Admins can still sign in with their email and password.
 - Choose an SMS service and connect it in `backend/app/core/notify.py`. Until then customers can only sign in with an email address, not a mobile number.
-- Write and publish the pages (Privacy, Terms, Shipping, Returns and the others). In a new shop they are empty drafts, so their links show "not found". The demo products fill in all of them except Privacy and Terms.
-- Payments and orders are not built yet. Customers send an enquiry instead.
+- Write and publish the pages (Privacy, Terms, Shipping, Cancellation and refunds, and the others). In a new shop they are empty drafts, so their links show "not found". The demo products fill in all of them except Privacy and Terms.
+- Give every piece a price and stock. A piece without them cannot be bought, and offers "Book a call" instead.
+- Set up Razorpay: [docs/PAYMENTS.md](docs/PAYMENTS.md). Until then nobody can pay on a real server.
 
 ## Making a change
 

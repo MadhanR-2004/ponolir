@@ -1,5 +1,5 @@
 import NextImage from 'next/image';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { Image } from '@/api/types.gen';
 
 interface Props {
@@ -18,9 +18,9 @@ export function Fill({ image, sizes, first, soon, alt }: Props) {
 }
 
 /** A cropped photo box. Without a photo it is an empty tinted box, never a broken picture. */
-export function Photo({ className = '', children, ...props }: Props & { className?: string; children?: ReactNode }) {
+export function Photo({ className = '', style, children, ...props }: Props & { className?: string; style?: CSSProperties; children?: ReactNode }) {
   return (
-    <div className={`photo ${className}`}>
+    <div className={`photo ${className}`} style={style}>
       <Fill {...props} />
       {children}
     </div>

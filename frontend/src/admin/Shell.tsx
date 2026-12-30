@@ -4,17 +4,33 @@ import { usePathname, useRouter } from 'next/navigation';
 import { type ReactNode, useEffect } from 'react';
 import { signOut, useSession } from '@/lib/session';
 
-const MENU = [
-  ['Products', '/admin/products'],
-  ['Categories', '/admin/categories'],
-  ['Collections', '/admin/collections'],
-  ['Homepage', '/admin/homepage'],
-  ['Pages', '/admin/pages'],
-  ['Enquiries', '/admin/enquiries'],
-  ['Newsletter', '/admin/newsletter'],
-  ['People', '/admin/people'],
-  ['Settings', '/admin/settings'],
-] as const;
+const MENU: [string, [string, string][]][] = [
+  ['Sales', [['Orders', '/admin/orders']]],
+  [
+    'Jewellery',
+    [
+      ['Products', '/admin/products'],
+      ['Categories', '/admin/categories'],
+      ['Collections', '/admin/collections'],
+    ],
+  ],
+  [
+    'Website',
+    [
+      ['Homepage', '/admin/homepage'],
+      ['Pages', '/admin/pages'],
+      ['Settings', '/admin/settings'],
+    ],
+  ],
+  [
+    'Customers',
+    [
+      ['Messages', '/admin/enquiries'],
+      ['Newsletter', '/admin/newsletter'],
+      ['People', '/admin/people'],
+    ],
+  ],
+];
 
 /** Decides only what is shown. The API itself refuses everyone who is not an admin. */
 export function Shell({ children }: { children: ReactNode }) {
@@ -36,21 +52,28 @@ export function Shell({ children }: { children: ReactNode }) {
         </Link>
       </div>
     );
-  if (path === '/admin/homepage/preview') return children;
+  if (path === '/admin/frame') return children;
   return (
     <div className="admin">
       <nav className="admin-nav on-dark" aria-label="Admin">
         <Link href="/admin" className="logo">
           Ponolir
         </Link>
-        <ul>
-          {MENU.map(([name, url]) => (
-            <li key={url}>
-              <Link href={url} aria-current={path.startsWith(url) ? 'page' : undefined}>
-                {name}
-              </Link>
+        {MENU.map(([group, items]) => (
+          <ul key={group} aria-label={group}>
+            <li className="label" aria-hidden="true">
+              {group}
             </li>
-          ))}
+            {items.map(([name, url]) => (
+              <li key={url}>
+                <Link href={url} aria-current={path.startsWith(url) ? 'page' : undefined}>
+                  {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ))}
+        <ul>
           <li>
             <Link href="/">See the shop</Link>
           </li>

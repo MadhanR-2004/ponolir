@@ -10,8 +10,6 @@ from app.schemas.base import ApiModel, Email, Message, Out, Phone, Text, bad
 
 class EnquiryIn(ApiModel):
     kind: EnquiryKind
-    product_id: uuid.UUID | None = None
-    size: Text | None = None
     name: Text
     phone: Phone | None = None
     email: Email | None = None
@@ -25,10 +23,6 @@ class EnquiryIn(ApiModel):
             raise bad("phone", "Give a phone number or an email address")
         if self.kind == EnquiryKind.call and not self.phone:
             raise bad("phone", "Give a phone number for the call")
-        if (self.kind == EnquiryKind.product) != (self.product_id is not None):
-            raise bad("productId", "A product enquiry needs a product, and other enquiries have none")
-        if self.size and not self.product_id:
-            raise bad("size", "A size needs a product")
         if self.preferred_at:
             now = datetime.now(UTC)
             if not now < self.preferred_at < now + timedelta(days=90):
@@ -44,9 +38,6 @@ class EnquiryOut(Out):
     id: uuid.UUID
     reference_no: int
     kind: EnquiryKind
-    product_name: str | None
-    product_slug: str | None
-    size: str | None
     name: str
     phone: str | None
     email: str | None

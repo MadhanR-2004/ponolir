@@ -1,8 +1,8 @@
 import uuid
 
-from app.core.errors import ApiError, not_found
-from app.crud.products import CollectionRepository, ProductRepository
-from app.models.products import Collection, Product
+from app.core.errors import not_found
+from app.crud.products import CollectionRepository
+from app.models.products import Collection
 from app.schemas.base import image
 from app.schemas.products import CollectionInfo, ProductRow
 from app.services.base import CrudService
@@ -38,9 +38,7 @@ class CollectionService(CrudService[Collection]):
 
     async def set_products(self, id_: uuid.UUID, ids: list[uuid.UUID]) -> list[uuid.UUID]:
         await self.get(id_)
-        ids = list(dict.fromkeys(ids))
-        if len(await ProductRepository(self.db).all(Product.id.in_(ids))) != len(ids):
-            raise ApiError(400, "Choose products that exist", "ids")
+        ids = await ProductService(self.db).existing(ids)
         await self.repo.set_products(id_, ids)
         await self.db.commit()
         return ids

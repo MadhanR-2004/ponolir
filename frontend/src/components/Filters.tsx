@@ -4,11 +4,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import { type FormEvent, useState, useTransition } from 'react';
 import {
   type Filters as Chosen,
-  METAL_NAMES,
-  METALS,
   OCCASION_NAMES,
   OCCASIONS,
-  PURITIES,
   SORT_NAMES,
   readFilters,
   toAddress,
@@ -24,10 +21,7 @@ export function Filters({ chosen: f, total, first }: { chosen: Chosen; total: nu
   const path = usePathname();
   const go = (next: Chosen) => start(() => router.push(path + toAddress(next), { scroll: false }));
 
-  const chips: [string, Chosen][] = [
-    ...f.metal.map((m): [string, Chosen] => [METAL_NAMES[m], { ...f, metal: f.metal.filter((x) => x !== m) }]),
-    ...f.purity.map((p): [string, Chosen] => [p, { ...f, purity: f.purity.filter((x) => x !== p) }]),
-  ];
+  const chips: [string, Chosen][] = [];
   if (f.occasion) chips.push([OCCASION_NAMES[f.occasion], { ...f, occasion: undefined }]);
   if (f.min !== undefined) chips.push([`Above ${rupees(f.min * 100)}`, { ...f, min: undefined }]);
   if (f.max !== undefined) chips.push([`Under ${rupees(f.max * 100)}`, { ...f, max: undefined }]);
@@ -36,9 +30,8 @@ export function Filters({ chosen: f, total, first }: { chosen: Chosen; total: nu
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const digits = (name: string) => String(form.get(name) ?? '').replace(/[^\d]/g, '');
-    const all = (name: string) => form.getAll(name).map(String);
-    const next = { metal: all('metal'), purity: all('purity'), occasion: all('occasion') };
-    go({ ...readFilters({ ...next, min: digits('min'), max: digits('max') }), sort: f.sort, q: f.q });
+    const occasion = String(form.get('occasion') ?? '');
+    go({ ...readFilters({ occasion, min: digits('min'), max: digits('max') }), sort: f.sort, q: f.q });
     setOpen(false);
   }
 
@@ -59,7 +52,7 @@ export function Filters({ chosen: f, total, first }: { chosen: Chosen; total: nu
             {chips.length > 0 && (
               <Link
                 className="label strong"
-                href={path + toAddress({ metal: [], purity: [], sort: f.sort, q: f.q })}
+                href={path + toAddress({ sort: f.sort, q: f.q })}
                 scroll={false}
               >
                 Clear all
@@ -80,8 +73,6 @@ export function Filters({ chosen: f, total, first }: { chosen: Chosen; total: nu
         </div>
         {open && (
           <form id="filter-panel" className="filter-panel" onSubmit={apply}>
-            <Options name="metal" title="Metal" options={METALS} names={METAL_NAMES} on={f.metal} />
-            <Options name="purity" title="Purity" options={PURITIES} on={f.purity} />
             <fieldset>
               <legend className="label">Occasion</legend>
               <div className="field">
@@ -111,21 +102,5 @@ export function Filters({ chosen: f, total, first }: { chosen: Chosen; total: nu
         )}
       </div>
     </section>
-  );
-}
-
-function Options<T extends string>(p: { name: string; title: string; options: readonly T[]; names?: Record<T, string>; on: T[] }) {
-  return (
-    <fieldset>
-      <legend className="label">{p.title}</legend>
-      <div className="options">
-        {p.options.map((o) => (
-          <label key={o} className="tick">
-            <input type="checkbox" name={p.name} value={o} defaultChecked={p.on.includes(o)} />
-            {p.names?.[o] ?? o}
-          </label>
-        ))}
-      </div>
-    </fieldset>
   );
 }

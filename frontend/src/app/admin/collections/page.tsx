@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { Crud } from '@/admin/Crud';
 import type { Values } from '@/admin/fields';
+import { SHAPES } from '@/admin/shapes';
 import { Mini } from '@/admin/ui';
 import { addCollections, deleteCollections, editCollections, listCollections } from '@/api/sdk.gen';
 import { zCollectionIn } from '@/api/zod.gen';
@@ -39,7 +40,7 @@ export default function Collections() {
       fields={() => [
         { type: 'text', name: 'name', label: 'Name' },
         { type: 'textarea', name: 'description', label: 'Description' },
-        { type: 'image', name: 'image', label: 'Photo' },
+        { type: 'image', name: 'image', label: 'Photo', shape: SHAPES.collection },
         { type: 'number', name: 'sortOrder', label: 'Order', hint: 'Smaller numbers come first' },
         { type: 'toggle', name: 'isActive', label: 'Show in the shop' },
       ]}

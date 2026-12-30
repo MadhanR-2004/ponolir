@@ -94,7 +94,7 @@ function Letters({ text }: { text: string | null }) {
           if (!error) form.reset();
         }}
       >
-        <input name="email" type="email" autoComplete="email" placeholder="Email address" aria-label="Email address" />
+        <input name="email" type="email" autoComplete="email" placeholder="Email address *" aria-label="Email address" aria-required />
         <button disabled={busy}>Join</button>
       </form>
       <p className="answer" role="status">

@@ -40,11 +40,13 @@ class Hero(Heading):
 class Ticker(ApiModel):
     items: list[Text] = Field(min_length=1, max_length=20)
     dark: bool = False
+    background: Background = Field(default="pearl", description="Only used when it is not dark")
 
 
 class CategoryGrid(Heading):
     link: Button | None = None
     category_ids: list[uuid.UUID] = Field(min_length=1, max_length=12)
+    background: Background = "sage"
 
 
 class ProductRail(Heading):
@@ -58,12 +60,14 @@ class Offers(Heading):
     link: Button | None = None
     limit: int = Field(default=4, ge=1, le=12)
     note: ShortText | None = None
+    background: Background = "sandal"
 
 
 class Story(Heading):
     text: Paragraph | None = None
     link: Button | None = None
     images: list[Image] = Field(default=[], max_length=2)
+    background: Background = "blush"
 
 
 class ImageBand(Heading):
@@ -79,6 +83,7 @@ class OccasionTile(ApiModel):
 
 class Occasions(Heading):
     tiles: list[OccasionTile] = Field(min_length=1, max_length=3)
+    background: Background = "pearl"
 
 
 class Commitment(ApiModel):
@@ -90,6 +95,7 @@ class Commitments(Heading):
     text: Paragraph | None = None
     image: Image | None = None
     items: list[Commitment] = Field(min_length=1, max_length=5)
+    background: Background = "sage"
 
 
 Content = Hero | Ticker | CategoryGrid | ProductRail | Offers | Story | ImageBand | Occasions | Commitments
@@ -106,10 +112,13 @@ CONTENT: dict[SectionType, type[ApiModel]] = {
 }
 
 
-class SectionIn(ApiModel):
+class SectionTry(ApiModel):
     type: SectionType
-    name: Text
     content: dict[str, Any] = Field(description="Checked against the section type")
+
+
+class SectionIn(SectionTry):
+    name: Text
     sort_order: SortOrder = 1000
     is_active: bool = True
 

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ProductCard as Product } from '@/api/types.gen';
-import { metalName } from '@/lib/format';
 import { Photo } from './Photo';
 import { Price } from './Price';
 
@@ -22,10 +21,7 @@ export function ProductCard({ product: p, badge = 'offer', soon }: Props) {
       </Photo>
       <div className="text">
         <div className="name">{p.name}</div>
-        <div className="label">
-          {metalName(p.metal, p.purity)}
-          {p.size && ` · Size ${p.size}`}
-        </div>
+        {p.size && <div className="label">Size {p.size}</div>}
         <Price price={p.pricePaise} before={p.listPricePaise} percent={p.offerPercent} from={p.hasMorePrices} />
       </div>
     </Link>

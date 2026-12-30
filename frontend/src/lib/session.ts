@@ -1,7 +1,9 @@
 'use client';
-import { useSyncExternalStore } from 'react';
+import { useRouter } from 'next/navigation';
+import { useEffect, useSyncExternalStore } from 'react';
 import { logout, me } from '@/api/sdk.gen';
 import type { UserOut } from '@/api/types.gen';
+import { joinCart, leaveCart, loadCart } from './cart';
 import { forgetSaved, loadSaved } from './saved';
 
 /** Who is signed in. The real sign-in is a cookie that scripts cannot read; this only remembers to ask the API. */
@@ -26,21 +28,26 @@ function set(next: Session) {
   listeners.forEach((tell) => tell());
 }
 
-/** Loads the wishlist first, so it is complete once we show who is signed in. */
+/** Loads the wishlist and the bag first, so they are complete once we show who is signed in. */
 export async function signedIn(user: UserOut) {
   asked = true;
   hint(true);
-  await loadSaved().catch(() => undefined);
+  await Promise.all([loadSaved().catch(() => undefined), joinCart().catch(() => undefined)]);
   set(user);
 }
 
 async function load() {
   asked = true;
-  if (!hint()) return set(null);
-  const { data } = await me();
+  if (!hint()) {
+    void loadCart();
+    return set(null);
+  }
+  const { data, response } = await me();
   if (data) await signedIn(data);
   else {
-    hint(false);
+    // Only the API's own "no" ends it. A lost connection or a page closed too early must not sign anyone out.
+    if (response?.status === 401) hint(false);
+    void loadCart();
     set(null);
   }
 }
@@ -62,6 +69,17 @@ export async function signOut(): Promise<boolean> {
   if (error) return false;
   hint(false);
   forgetSaved();
+  leaveCart();
   set(null);
   return true;
+}
+
+/** For pages that need an account: visitors go to the sign-in page, and come back to `next` afterwards. */
+export function useSignedIn(next: string): Session {
+  const user = useSession();
+  const router = useRouter();
+  useEffect(() => {
+    if (user === null) router.replace(`/sign-in?next=${next}`);
+  }, [user, router, next]);
+  return user;
 }

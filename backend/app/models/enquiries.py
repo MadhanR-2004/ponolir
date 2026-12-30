@@ -13,8 +13,6 @@ class Enquiry(Timestamps, Base):
     id: Mapped[Id]
     reference_no: Mapped[int] = mapped_column(BigInteger, server_default=FetchedValue())
     kind: Mapped[EnquiryKind] = mapped_column(enum(EnquiryKind, "enquiry_kind"))
-    product_id: Mapped[uuid.UUID | None] = fk("product.id")
-    size: Mapped[str | None]
     user_id: Mapped[uuid.UUID | None] = fk("users.id", "SET NULL")
     name: Mapped[str]
     phone: Mapped[str | None]

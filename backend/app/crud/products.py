@@ -4,7 +4,7 @@ import uuid
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
-from sqlalchemy import delete, select, text
+from sqlalchemy import delete, select, text, update
 
 from app.crud.base import Repository
 from app.models.enums import PublishStatus
@@ -18,8 +18,6 @@ IN_CATEGORY = """p.category_id in (with recursive tree as (
 @dataclass
 class ProductQuery:
     category_id: uuid.UUID | None = None
-    metal: Sequence[str] = ()
-    purity: Sequence[str] = ()
     occasion: str | None = None
     min_price: int | None = None
     max_price: int | None = None
@@ -39,6 +37,7 @@ SORTS = {
     "price_asc": "pp.price_paise asc nulls last, p.id",
     "price_desc": "pp.price_paise desc nulls last, p.id",
     "collection": "cp.sort_order, p.id",
+    "new_arrivals": "p.new_arrival_order, p.created_at desc, p.id",
     "ids": "array_position(cast(:ids as uuid[]), p.id)",
     "relevance": "ts_rank(p.search, websearch_to_tsquery('english', :q)) desc, p.created_at desc, p.id",
 }
@@ -106,10 +105,6 @@ class ProductRepository(Repository[Product]):
 
         if query.category_id:
             add(IN_CATEGORY, category=query.category_id)
-        if query.metal:
-            add("p.metal::text = any(:metal)", metal=list(query.metal))
-        if query.purity:
-            add("p.purity::text = any(:purity)", purity=list(query.purity))
         if query.occasion:
             add("p.occasions @> array[cast(:occasion as occasion)]", occasion=query.occasion)
         if query.min_price is not None:
@@ -137,7 +132,7 @@ class ProductRepository(Repository[Product]):
 
         # Every value is a bound parameter; only fixed text from this file is placed in the SQL.
         source = f"from product p {join} join product_price pp on pp.product_id = p.id"
-        sql = f"""select p.id, p.name, p.slug, p.metal, p.purity, p.is_new_arrival, pp.price_paise, pp.list_price_paise,
+        sql = f"""select p.id, p.name, p.slug, p.is_new_arrival, pp.price_paise, pp.list_price_paise,
               pp.offer_ends_at, pp.has_more_prices, i.image_key, i.image_alt, count(*) over () as total,
               case when jsonb_array_length(p.sizes) = 1 then p.sizes->0->>'size' end as size
             {source} {MAIN_PHOTO} where {" and ".join(where)}
@@ -149,15 +144,22 @@ class ProductRepository(Repository[Product]):
             return [], (await self.cards(replace(query, offset=0, limit=1)))[1]
         return [], 0
 
+    async def new_arrival_ids(self) -> list[uuid.UUID]:
+        rows = select(Product.id).where(Product.is_new_arrival, Product.status != PublishStatus.archived)
+        return list(await self.db.scalars(rows.order_by(Product.new_arrival_order, *self.order_by)))
+
+    async def set_new_arrivals(self, ids: Sequence[uuid.UUID]) -> None:
+        off = update(Product).where(Product.is_new_arrival, Product.id.not_in(ids))
+        await self.db.execute(off.values(is_new_arrival=False, new_arrival_order=0))
+        for n, id_ in enumerate(ids, 1):
+            await self.db.execute(
+                update(Product).where(Product.id == id_).values(is_new_arrival=True, new_arrival_order=n)
+            )
+
     async def published(self, slug: str) -> Product | None:
         return await self.db.scalar(
             select(Product).where(Product.slug == slug, Product.status == PublishStatus.published)
         )
-
-    async def same_design(self, code: str) -> Sequence[Product]:
-        p = Product
-        rows = select(p).where(p.design_code == code, p.status == PublishStatus.published)
-        return (await self.db.scalars(rows.order_by(p.metal, p.purity, p.created_at).limit(12))).all()
 
     async def images(self, product_id: uuid.UUID) -> Sequence[ProductImage]:
         i = ProductImage
@@ -173,6 +175,7 @@ class ProductRepository(Repository[Product]):
                 image_alt=i["alt"],
                 role=i["role"],
                 caption=i["caption"],
+                aspect_ratio=i["aspect_ratio"],
                 sort_order=n,
             )
             for n, i in enumerate(images)
@@ -203,7 +206,7 @@ class ProductRepository(Repository[Product]):
             args["ids"] = list(ids)
         condition = " and ".join(where)
         rows = await self.db.execute(
-            text(f"""select p.id, p.name, p.slug, p.status, p.metal, p.purity, p.quantity, p.price_paise,
+            text(f"""select p.id, p.name, p.slug, p.status, p.quantity, p.price_paise,
               p.sale_price_paise, p.is_new_arrival, c.name as category, i.image_key, i.image_alt
             from product p join category c on c.id = p.category_id {MAIN_PHOTO} where {condition}
             order by p.created_at desc, p.id offset :offset limit :limit"""),  # noqa: S608

@@ -1,6 +1,6 @@
 """python -m app.cli load-demo      adds the products and photos from the design (development only)
 python -m app.cli test-email     sends a test email, to check the email settings
-python -m app.cli cleanup        removes expired sessions and codes; run it once a day
+python -m app.cli cleanup        removes expired sessions, old codes and photos that nothing uses; run it once a day
 python -m app.cli openapi        prints the API description that the website's types are made from"""
 
 import asyncio
@@ -16,6 +16,7 @@ from app.core.errors import ApiError
 from app.crud.users import OtpRepository
 from app.db.session import get_engine, get_sessionmaker
 from app.services.demo import load_demo
+from app.services.tidy import remove_unused_photos, tidy_orders
 
 
 async def demo() -> int:
@@ -25,11 +26,17 @@ async def demo() -> int:
     return count
 
 
-async def cleanup() -> None:
+async def cleanup() -> int:
     async with get_sessionmaker()() as db:
         await OtpRepository(db).remove_expired()
         await db.commit()
+        photos = await remove_unused_photos(db)
+    try:
+        await tidy_orders()
+    except ApiError as e:  # no payment service is set
+        print("Orders were not checked:", e.message)
     await get_engine().dispose()
+    return photos
 
 
 def test_email() -> None:
@@ -54,7 +61,7 @@ def main() -> None:
     elif command == "test-email":
         test_email()
     elif command == "cleanup":
-        asyncio.run(cleanup())
+        print(asyncio.run(cleanup()), "unused photos removed")
     elif command == "openapi":
         from app.main import app as api
 

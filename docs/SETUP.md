@@ -62,11 +62,16 @@ Open http://localhost:3000 for the shop, and http://localhost:3000/admin to sign
 
 Until you set up email, sign-in codes are not sent. They appear in the backend's terminal, in a line that starts with `DEVELOPMENT ONLY`. To send real emails, follow [EMAIL.md](EMAIL.md). Codes for mobile numbers always appear in the terminal.
 
+## 6. Try buying something
+
+Give a product a price and stock, then buy it. Until you set up Razorpay, a pretend payment window opens and no real money moves. To connect Razorpay, follow [PAYMENTS.md](PAYMENTS.md).
+
 ## If something goes wrong
 
 | What you see | What to do |
 |---|---|
 | `password authentication failed` | The password in `PONOLIR_DATABASE_URL` is not the one from step 2 |
+| `role "ponolir" does not exist`, or `gen_random_uuid() does not exist` | You may have more than one PostgreSQL. `pg_lsclusters` lists them with their ports. Use one of version 13 or newer: add `-p` and its port to both commands in step 2, and put that port in `PONOLIR_DATABASE_URL` |
 | `relation "..." does not exist` | Run `uv run alembic upgrade head` |
 | `PONOLIR_SECRET_KEY must be at least 32 characters` | Make a longer key as shown in step 3 |
 | `This shop already has products, so nothing was added` | The demo products are only added to an empty shop |

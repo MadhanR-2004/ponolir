@@ -182,6 +182,7 @@ img {
 }
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a long choice is cut short instead of widening the page */
   gap: 8px;
   align-content: start;
 }
@@ -295,4 +296,25 @@ img {
   padding: 16px 20px;
   background: var(--sage);
   font-weight: 400;
+}
+.back {
+  display: inline-block;
+  margin-bottom: 18px;
+}
+
+/* ---- required fields */
+.star {
+  color: var(--error);
+  font-weight: 500;
+}
+.star-note {
+  display: none;
+  color: var(--plum-soft);
+  font-size: 13px;
+}
+.star-note b {
+  color: var(--error);
+}
+form:has(.star) > .star-note {
+  display: block;
 }
